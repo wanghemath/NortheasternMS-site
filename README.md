@@ -4,6 +4,8 @@
 
 Explore course connections across graduate programs using Northeastern University’s [2026–2027 catalog](https://catalog.northeastern.edu/graduate/). Only courses numbered above 5000 enter the analyses.
 
+- [Executive summary](https://wanghemath.github.io/NortheasternMS-site/pathway-review/executive-summary.html) gives the three leading opportunities for faculty review.
+- [Catalog comparison](https://wanghemath.github.io/NortheasternMS-site/catalog-update/) checks the December web inventory against the two 2026–27 PDFs. Compare cluster votes, change topology thresholds or locate courses and programs by PDF page.
 - [Program and course explorers](https://wanghemath.github.io/NortheasternMS-site/northeastern-complex/) show relationships among MS and PhD programs and their courses.
 - [Clustering](https://wanghemath.github.io/NortheasternMS-site/clustering/) lets you compare 3D projections, consensus clustering and TDA Mapper.
 - [Mathematics and methods](https://wanghemath.github.io/NortheasternMS-site/northeastern-complex/methods.html) explains how to interpret the visualizations.

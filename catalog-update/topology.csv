@@ -1,0 +1,7 @@
+﻿source,title_filter,programs,ms,phd,courses,memberships,applied_math_courses,program_faces,course_edges,course_triangles,course_dimension,program_dimension,program_beta0,program_beta1,program_beta2,program_beta3,course_beta0,course_beta1,course_beta2,course_beta3,program_intervals,q5_program_beta2,q5_h2_directions_requiring_applied_math,q5_four_program_shell_nonboundary,q5_four_program_shell_requires_applied_math,q5_shared_courses,q5_triangle_supports
+web,unfiltered,133,94,39,1880,4954,58,320163,111621,3519401,148,15,11,25,86,7,7,25,86,7,973,31,2,True,True,CS 5100 | CS 5180 | CS 6120 | CS 7150,8 | 7 | 5 | 6
+web,filtered,133,94,39,1773,4777,56,320146,103915,3230281,148,15,11,25,85,7,7,25,85,7,965,31,2,True,True,CS 5100 | CS 5180 | CS 6120 | CS 7150,7 | 7 | 5 | 6
+pdf_courses,unfiltered,133,94,39,1878,4948,58,320163,111359,3505639,147,15,11,25,86,7,7,25,86,7,973,31,2,True,True,CS 5100 | CS 5180 | CS 6120 | CS 7150,8 | 7 | 5 | 6
+pdf_courses,filtered,133,94,39,1772,4772,56,320146,103714,3218349,147,15,11,25,85,7,7,25,85,7,965,31,2,True,True,CS 5100 | CS 5180 | CS 6120 | CS 7150,7 | 7 | 5 | 6
+pdf_both,unfiltered,126,87,39,1875,4783,58,207416,110324,3476654,147,14,11,26,84,7,7,26,84,7,935,28,2,True,True,CS 5100 | CS 5180 | CS 6120 | CS 7150,8 | 7 | 5 | 6
+pdf_both,filtered,126,87,39,1769,4610,56,207399,102680,3189378,147,14,11,26,83,7,7,26,83,7,927,28,2,True,True,CS 5100 | CS 5180 | CS 6120 | CS 7150,7 | 7 | 5 | 6

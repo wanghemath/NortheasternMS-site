@@ -1,0 +1,4 @@
+﻿population,full_size,subset_size,common_pairs,full_pass,full_pass_among_common,both_runs,full_only,subset_only,subset_pass
+programs,94,87,3741,22,21,14,7,7,21
+courses,2582,2528,3194128,2941,2733,2144,589,551,2695
+linked,1502,1460,1065070,2012,1931,1554,377,366,1920
