@@ -152,6 +152,42 @@ body[data-nu] #nu-bar .nu-primary a{font-weight:550}
 #nu-menu .nu-menu-tools{background:white;position:sticky;top:0;z-index:1;padding:20px 6px 10px;margin-inline:-6px}
 #nu-directory{margin-top:12px}
 @media(max-width:600px){#nu-menu .nu-menu-tools{padding-top:14px}}
+/* A small dotted mark preserves the text, color and weight of each context. */
+nu-course[data-code]{display:inline;white-space:nowrap;font:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline dotted currentColor;text-decoration-thickness:1px;text-underline-offset:.19em;cursor:pointer;border-radius:2px}
+nu-course[data-code]:is(:hover,:focus-visible,[data-nu-reading]),[data-nu-reading] nu-course[data-code]{background:#ffe5a8;color:#142f38;text-decoration-style:solid;text-decoration-color:#905717}
+#nu-course-card[hidden]{display:none!important}
+#nu-course-card{position:fixed;display:flex;flex-direction:column;z-index:20000;isolation:isolate;inset:auto;width:min(412px,calc(100vw - 24px));margin:0;padding:0;overflow:hidden;background:#fffefa;color:#18373c;box-shadow:0 12px 35px -7px #102b3640,0 3px 9px #0b29321a;border:1px solid #a5c1ba;border-top:4px solid #08776e;border-radius:10px;box-sizing:border-box;letter-spacing:normal;text-transform:none;text-align:left;font:normal 15px/1.5 var(--nu-ui);white-space:normal;color-scheme:light}
+#nu-course-card,#nu-course-card *{box-sizing:border-box}
+#nu-course-card .nu-c-top,#nu-course-card .nu-c-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+#nu-course-card .nu-c-top{padding:9px 12px 5px 19px}
+#nu-course-card .nu-c-top>div{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+#nu-course-code{font:bold 13px/1.4 var(--nu-ui);color:#00635e;letter-spacing:.045em}
+#nu-course-hours{font:normal 13px/1.4 var(--nu-ui);padding-left:11px;border-left:1px solid #b6cac7;color:#456167}
+#nu-course-close{display:grid;place-content:center;flex:none;font:400 24px/1 var(--nu-ui);border:1px solid transparent;border-radius:50%;background:transparent;width:34px;min-width:0;min-height:0;height:34px;margin:0;padding:0;color:#436065;cursor:pointer;box-shadow:none}
+#nu-course-close:hover{color:#102f35;border-color:#c1d5d3;background:#ecf4f2}
+#nu-course-body{overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 19px 16px;scrollbar-width:thin}
+#nu-course-body:focus-visible{outline-offset:-3px!important}
+#nu-course-title{margin:0 0 9px;font:600 21px/1.2 var(--nu-display);color:#142f38;letter-spacing:-.022em;text-wrap:pretty}
+#nu-course-text{font:400 15px/1.52 var(--nu-ui);color:#2c474e;overflow-wrap:anywhere}
+#nu-course-card .nu-c-links{border-top:1px solid #dce6e2;background:#f0f6f3;flex-wrap:wrap;padding:12px 19px}
+#nu-course-card .nu-c-links a{font:650 13px/1.45 var(--nu-ui);color:#005c57;text-decoration:none;letter-spacing:normal;display:inline-block;border:0;background:none;padding:0;margin:0}
+#nu-course-card .nu-c-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){#nu-course-card{width:calc(100vw - 24px)}#nu-course-card .nu-c-top{padding:5px 8px 3px 15px}#nu-course-close{width:41px;height:41px}#nu-course-body{padding:0 15px 14px}#nu-course-card .nu-c-links{padding:13px 15px}#nu-course-title{font-size:20px}#nu-course-text{font-size:15px}}
+@media print{#nu-course-card{display:none!important}nu-course[data-code]{color:inherit!important;background:none!important;text-decoration:none!important}}
+
+#program-detail .nu-course-list{margin-top:8px;max-height:min(54vh,465px);overflow:auto;overscroll-behavior:contain;border-block:1px solid #cfdbda;scrollbar-width:thin}
+#program-detail .nu-course-list>details{margin:0;padding:0;background:#fff;border:0;border-radius:0}
+#program-detail .nu-course-list>details+details{border-top:1px solid #dce6e4}
+#program-detail .nu-course-list>details>summary{position:relative;list-style:none;display:block;padding:9px 26px 9px 9px;font:normal 13px/1.38 var(--nu-ui);cursor:pointer}
+#program-detail .nu-course-list>details>summary::-webkit-details-marker{display:none}
+#program-detail .nu-course-list>details>summary:after{content:"+";position:absolute;right:9px;top:7px;color:#295855;font-size:18px}
+#program-detail .nu-course-list>details[open]>summary:after{content:"−"}
+#program-detail .nu-course-list>details>summary:is(:hover,:focus-visible),#program-detail .nu-course-list>details[open]>summary{background:#eaf4f1}
+#program-detail .nu-course-list>details>summary>b{color:#00675f;font-size:12px;font-weight:750}
+#program-detail .nu-course-list>details>summary>span{display:block;padding-top:3px;color:#16333d}
+#program-detail .nu-course-list>details>p{font:normal 14px/1.52 var(--nu-ui);color:#294650;margin:0;padding:10px 9px 14px;max-height:none;overflow:visible;white-space:normal}
+#am-pairs td .am-course-title,#info>div:first-child:has(nu-course) h2,#scrollList .row .grow:has(nu-course) small{cursor:pointer}
+
 </style><!--/NUPORTAL--></head>
 <body>
 <a class="skip" href="#main">Skip to the methods</a>
@@ -518,4 +554,4 @@ svg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','Arro
 })();
 
 
-</script><!--/NUPORTAL--></body></html>
+</script><script src="../course-descriptions.js"></script><!--/NUPORTAL--></body></html>

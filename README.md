@@ -12,4 +12,6 @@ Explore course connections across graduate programs using Northeastern Universit
 
 This is an exploratory analysis by He Wang. The rankings suggest questions for faculty review. Catalog similarity alone cannot establish course equivalence, student demand or savings.
 
+Hover over a course code or select it to read the catalog description. In a program’s listed courses, expand a row to read the description under the title. Press Escape or choose × to close a preview.
+
 For offline use, download the ZIP, extract it and open `index.html`. Keep the subfolders together.
