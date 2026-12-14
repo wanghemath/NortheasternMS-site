@@ -11,7 +11,7 @@ Explore course connections across graduate programs using Northeastern Universit
 - [Clustering](https://wanghemath.github.io/NortheasternMS-site/clustering/) lets you compare 3D projections, consensus clustering and TDA Mapper.
 - [Mathematics and methods](https://wanghemath.github.io/NortheasternMS-site/northeastern-complex/methods.html) explains how to interpret the visualizations.
 
-This is an exploratory analysis by He Wang. The rankings suggest questions for faculty review. Catalog similarity alone cannot establish course equivalence, student demand or savings.
+This is an exploratory analysis by He Wang. The [closest matches](https://wanghemath.github.io/NortheasternMS-site/remaining-courses/#review) compare each of the 228 review courses with 2,054 MS or PhD course codes. Download the [ranked pairs](https://wanghemath.github.io/NortheasternMS-site/remaining-courses/matches-228.csv) for the top three matches including ties. The rankings suggest questions for faculty review. Catalog similarity alone cannot establish course equivalence, student demand or savings.
 
 Click or tap a course code to read the catalog description. With a course button focused, press Enter or Space. In a program’s listed courses, expand a row to read the description under the title. Press Escape or choose × to close a description.
 

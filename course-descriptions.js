@@ -218,6 +218,7 @@
   },true);
   document.addEventListener('click',e=>{
     if(e.button||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||popup.contains(e.target))return;
+    if(e.target.closest('.pairResult .choose button'))return;
     const hit=target(e.target);
     if(!hit||hit[1].tagName==='SELECT')return;
     const [code,anchor]=hit;
