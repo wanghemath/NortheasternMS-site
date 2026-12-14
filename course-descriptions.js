@@ -16,13 +16,9 @@
   document.body.append(popup);
   const label=byId('nu-course-code'), body=byId('nu-course-body'), close=byId('nu-course-close');
   const root=byId('nu-bar').querySelector('.nu-brand').href;
-  let current=null, pending=null, hideTimer, showTimer, suppress=false;
+  let current=null;
   const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
-  function clearPending(){
-    pending=null;clearTimeout(showTimer);clearTimeout(hideTimer);
-  }
   function hide(restore=false){
-    clearPending();
     if(!current)return;
     const returning=restore&&popup.contains(document.activeElement);
     const {anchor,focus,desc}=current;
@@ -31,15 +27,11 @@
     anchor.removeAttribute('data-nu-reading');
     if(desc)focus.setAttribute('aria-describedby',desc);
     else focus.removeAttribute('aria-describedby');
-    if(returning&&focus.isConnected){
-      suppress=true;
-      focus.focus({preventScroll:true});
-      suppress=false;
-    }
+    if(returning&&focus.isConnected)focus.focus({preventScroll:true});
   }
   function position(){
     if(!current)return;
-    const {anchor,point,pin}=current;
+    const {anchor,point}=current;
     const w=document.documentElement.clientWidth,h=window.innerHeight;
     const gap=10, margin=12, top=Math.max(12,byId('nu-bar').getBoundingClientRect().bottom+6);
     const mobile=w<=620;
@@ -55,7 +47,7 @@
       x=lane.left-gap-size.width;y=r.top-12;
     }else if(lane&&!mobile&&lane.right+gap+size.width<=w-margin){
       x=lane.right+gap;y=r.top-12;
-    }else if(mobile&&pin){
+    }else if(mobile){
       x=(w-size.width)/2;y=h-size.height-margin;
     }else if(y+size.height>h-margin){
       if(r.top-size.height-gap>=yMin)y=r.top-size.height-gap;
@@ -72,17 +64,15 @@
     popup.style.top=Math.round(clamp(y,yMin,h-margin-size.height))+'px';
   }
   const activeControl='a[href],button,summary,[role="button"],[role="option"],select,[data-record],[data-pick]';
-  function show(code,anchor,e,pin){
-    if(!has(code)||!anchor||(!pin&&current?.pin)||byId('nu-menu')?.open)return;
-    clearPending();
-    if(!pin&&current?.code===code&&current.anchor===anchor)return;
+  function pin(code,anchor,e){
+    if(!has(code)||!anchor||byId('nu-menu')?.open)return;
     hide();
     const [title,credits,text,url]=rows[code];
     const focus=anchor.closest(activeControl)||anchor;
     const chart=anchor.matches('canvas,svg,svg *');
     const point=chart&&Number.isFinite(e?.clientX)?{
       left:e.clientX-3,right:e.clientX+3,top:e.clientY-3,bottom:e.clientY+3}:null;
-    current={code,pin,point,anchor,focus,rect:anchor.getBoundingClientRect(),desc:focus.getAttribute('aria-describedby')};
+    current={point,anchor,focus,rect:anchor.getBoundingClientRect(),desc:focus.getAttribute('aria-describedby')};
     label.textContent=code;
     byId('nu-course-title').textContent=title;
     byId('nu-course-text').textContent=text;
@@ -90,39 +80,26 @@
     const record=byId('nu-course-record');
     record.href=new URL('course-review/index.html#courses?'+new URLSearchParams({course:code}),root).href;
     byId('nu-course-catalog').href=url;
-    popup.dataset.pinned=String(pin);
+    popup.dataset.pinned='true';
     popup.dataset.course=code;
     popup.hidden=false;
     body.scrollTop=0;
     anchor.setAttribute('data-nu-reading','');
     focus.setAttribute('aria-describedby',[current.desc,'nu-course-title nu-course-text'].filter(Boolean).join(' '));
     position();
-    if(pin&&(e?.type==='keydown'||e?.type==='click'&&e.detail===0))body.focus({preventScroll:true});
+    if(e?.type==='keydown'||e?.type==='click'&&e.detail===0)body.focus({preventScroll:true});
   }
-  function preview(code,anchor,e){show(code,anchor,e,false)}
-  function pin(code,anchor,e){show(code,anchor,e,true)}
-  function leave(anchor){
-    if(pending===anchor)clearPending();
-    if(current?.pin||current?.anchor!==anchor)return;
-    clearTimeout(hideTimer);
-    hideTimer=setTimeout(()=>{if(!current?.pin&&!popup.matches(':hover')&&!popup.contains(document.activeElement))hide()},145);
-  }
-  window.nuCourse=Object.freeze({has,preview,pin,leave,scan});
+  window.nuCourse=Object.freeze({has,pin,scan});
   close.addEventListener('click',()=>hide(true));
-  popup.addEventListener('pointerenter',clearPending);
-  popup.addEventListener('pointerleave',()=>{if(current)leave(current.anchor)});
   byId('nu-course-record').addEventListener('click',()=>hide());
-  popup.addEventListener('pointerdown',()=>{if(current){current.pin=true;popup.dataset.pinned='true'}});
-  popup.addEventListener('focusin',clearPending);
   popup.addEventListener('focusout',e=>{if(current&&e.relatedTarget&&!popup.contains(e.relatedTarget))hide()});
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&(current||pending)){e.preventDefault();e.stopPropagation();hide(true)}
+    if(e.key==='Escape'&&current){e.preventDefault();e.stopPropagation();hide(true)}
   },true);
   document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target))hide()},true);
   document.addEventListener('scroll',e=>{
     if(popup.contains(e.target))return;
-    if(!current?.pin){if(!pending||!pending.matches(':hover'))hide()}
-    else if(!current.point&&current.anchor.isConnected)position();
+    if(current&&!current.point&&current.anchor.isConnected)position();
   },{passive:true,capture:true});
   window.addEventListener('resize',position);
   for(const ev of ['pagehide','hashchange','popstate'])window.addEventListener(ev,()=>hide());
@@ -224,30 +201,9 @@
     if(course)return [course.dataset.code,control];
   }
   // Use delegation because course filters and map selections replace their rows.
-  document.addEventListener('pointerover',e=>{
-    if(e.pointerType==='touch'||e.buttons||current?.pin)return;
-    const hit=target(e.target);
-    if(!hit)return;
-    const [code,anchor]=hit;
-    if(e.relatedTarget instanceof Node&&anchor.contains(e.relatedTarget))return;
-    clearPending();pending=anchor;
-    showTimer=setTimeout(()=>{if(anchor.isConnected)preview(code,anchor,e)},125);
-  });
-  document.addEventListener('pointerout',e=>{
-    if(e.relatedTarget instanceof Node&&popup.contains(e.relatedTarget)){clearPending();return}
-    const hit=target(e.target);
-    if(hit&&!(e.relatedTarget instanceof Node&&hit[1].contains(e.relatedTarget)))leave(hit[1]);
-  });
+  // Focus and pointer movement never open a course. Keep keyboard activation explicit.
   document.addEventListener('focusin',e=>{
-    if(suppress||popup.contains(e.target))return;
-    if(current?.pin&&current.anchor!==e.target)hide();
-    if(!e.target.matches(':focus-visible'))return;
-    const hit=target(e.target);
-    if(hit)preview(...hit,e);
-  });
-  document.addEventListener('focusout',e=>{
-    if(popup.contains(e.relatedTarget))return;
-    const hit=target(e.target);if(hit)leave(hit[1]);
+    if(current&&!popup.contains(e.target)&&current.focus!==e.target)hide();
   });
   document.addEventListener('keydown',e=>{
     if(e.key!=='Enter'&&e.key!==' ')return;
@@ -278,7 +234,7 @@
     pin(code,anchor,e);
   },true);
   // The cluster panel embeds a shortened description for its original payload.
-  // Expand it from the same dictionary used in previews, leaving program text intact.
+  // Expand it from the same dictionary used in the cards, leaving program text intact.
   function completePanel(){
     const info=byId('info');
     if(!info)return;
@@ -305,10 +261,9 @@
   const ui=window.nuCourse;
   if(!ui)return;
   if(!['course','comparison','filter'].includes(document.getElementById('nu-bar').dataset.key))return;
-  function bind(id,points,selected,radius,{code=p=>p.code,tip,drag,hover=radius}={}){
+  function bind(id,points,selected,radius,{code=p=>p.code,drag}={}){
     const canvas=document.getElementById(id);
     if(!canvas)return;
-    const oldTip=tip&&document.getElementById(tip);
     const pick=(e,limit)=>{
       const rect=canvas.getBoundingClientRect();
       const x=e.clientX-rect.left,y=e.clientY-rect.top;
@@ -321,26 +276,16 @@
     };
     let origin=null,moved=false;
     canvas.addEventListener('pointerdown',e=>{
-      origin=e;moved=false;ui.leave(canvas);
+      origin=e;moved=false;
     });
     canvas.addEventListener('pointermove',e=>{
-      if(origin||e.buttons){
-        if(origin&&drag){
-          if(Math.abs(e.clientX-origin.clientX)+Math.abs(e.clientY-origin.clientY)>drag)moved=true;
-          origin=e;
-        }
-        return;
-      }
-      if(e.pointerType==='touch')return;
-      const course=pick(e,hover);
-      if(!course||!ui.has(course)){ui.leave(canvas);return}
-      if(oldTip)oldTip.style.display='none';
-      ui.preview(course,canvas,e);
+      if(!origin||!drag)return;
+      if(Math.abs(e.clientX-origin.clientX)+Math.abs(e.clientY-origin.clientY)>drag)moved=true;
+      origin=e;
     });
     canvas.addEventListener('pointerup',()=>{origin=null});
-    canvas.addEventListener('pointercancel',()=>{origin=null;moved=true;ui.leave(canvas)});
-    canvas.addEventListener('pointerleave',()=>{if(!drag)origin=null;ui.leave(canvas)});
-    canvas.addEventListener('wheel',()=>ui.leave(canvas),{passive:true});
+    canvas.addEventListener('pointercancel',()=>{origin=null;moved=true});
+    canvas.addEventListener('pointerleave',()=>{if(!drag)origin=null});
     // Capture before chooseCourse() replaces the neighborhood being clicked.
     canvas.addEventListener('click',e=>{
       if(moved||!e.detail)return;
@@ -351,20 +296,15 @@
     if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label',
       'Local course network '+(id==='local-before'?'before':'after')+' title filtering');
     canvas.setAttribute('aria-description','Press Enter for the selected course description. Use the course list to select another course.');
-    function keyboard(pin){
+    canvas.addEventListener('keydown',e=>{
+      if(!['Enter',' '].includes(e.key))return;
+      e.preventDefault();
       const rows=points()||[],active=selected();
       const p=rows.find(p=>code(p)===active)||rows[0];
       if(!p||!ui.has(code(p)))return;
       const r=canvas.getBoundingClientRect();
       const anchor={clientX:r.left+p.x,clientY:r.top+p.y};
-      if(pin)ui.pin(code(p),canvas,anchor);
-      else ui.preview(code(p),canvas,anchor);
-    }
-    canvas.addEventListener('focus',()=>{if(!origin&&canvas.matches(':focus-visible'))keyboard(false)});
-    canvas.addEventListener('blur',()=>ui.leave(canvas));
-    canvas.addEventListener('keydown',e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();keyboard(true)}
-      else ui.leave(canvas);
+      ui.pin(code(p),canvas,anchor);
     });
   }
   function init(){
@@ -372,9 +312,9 @@
     if(map){
       const lookup=i=>map.data.courses[i]?.code;
       bind('complex-canvas',map.getProjectedNodes,()=>lookup(map.getState().focus),16,
-        {code:p=>lookup(p.id),tip:'tooltip',drag:1,hover:14});
+        {code:p=>lookup(p.id),drag:1});
       if(h2?.data.vertex_type==='course')bind('h2-canvas',h2.getProjectedNodes,
-        ()=>h2.getState().focus,16,{code:p=>p.id,tip:'h2-tip',drag:2});
+        ()=>h2.getState().focus,16,{code:p=>p.id,drag:2});
     }
     const study=window.NEUCourse,filter=window.NEUCourseFilter;
     if(study){
@@ -396,7 +336,6 @@
   const mapper=page==='mapper', selector=mapper?'canvas#network':'.mapView canvas[data-layout]';
   const plot=event=>event.target.matches?.(selector);
   const panel=()=>document.getElementById(mapper?'nodeTitle':'info');
-  const tipOf=canvas=>mapper?document.getElementById('tooltip'):canvas.parentNode.querySelector('.hover');
   function code(text){
     const key=text?.trim().match(/^([A-Z]{2,5} [0-9]{4})\b/)?.[1];
     return key && ui.has(key)?key:null;
@@ -404,48 +343,13 @@
   function selected(){
     return code(mapper?panel()?.textContent:panel()?.querySelector('.cap')?.textContent);
   }
-  function hovered(tip){
-    if(!tip||tip.hidden||tip.style.display==='none')return null;
-    if(!mapper)return code(tip.firstChild?.textContent);
-    if(!/ · 1 (member|shared)$/.test(tip.querySelector('strong')?.textContent))return null;
-    return code(tip.lastChild?.textContent);
-  }
-
-  // Keep the original group and projection metrics beside the card if possible.
-  function separate(tip,event){
-    const card=document.querySelector('#nu-course-card:not([hidden])');
-    if(!card)return;
-    const box=card.getBoundingClientRect(), rect=tip.getBoundingClientRect();
-    const free=(x,y)=>x+rect.width+4<=box.left || x>=box.right+4 ||
-      y+rect.height+4<=box.top || y>=box.bottom+4;
-    if(free(rect.left,rect.top))return;
-    const map=event.target.getBoundingClientRect();
-    for(const x of [event.clientX-rect.width-14,event.clientX+14]){
-      for(const y of [event.clientY-rect.height-12,event.clientY+14]){
-        if(x<Math.max(map.left,0)||x+rect.width>Math.min(map.right,innerWidth)||
-           y<Math.max(map.top,56)||y+rect.height>Math.min(map.bottom,innerHeight)||!free(x,y))continue;
-        tip.style.left=(x-map.left)+'px';
-        tip.style.top=(y-map.top)+'px';
-        return;
-      }
-    }
-    tip.style.visibility='hidden';
-  }
   let origin=null;
   document.addEventListener('pointerdown',event=>{
     origin=plot(event)&&event.button===0&&event.isPrimary?event:null;
-    if(plot(event))ui.leave(event.target);
   },true);
   document.addEventListener('pointermove',event=>{
     if(origin&&origin.pointerId===event.pointerId&&
        Math.hypot(origin.clientX-event.clientX,origin.clientY-event.clientY)>4)origin=null;
-    if(!plot(event)||event.buttons||event.pointerType==='touch')return;
-    const tip=tipOf(event.target);
-    if(tip)tip.style.visibility='';
-    const course=hovered(tip);
-    if(!course){ui.leave(event.target);return}
-    ui.preview(course,event.target,event);
-    separate(tip,event);
   });
   // Pick fires on pointerup in 3D and Mapper, and on click in the 2D plot.
   // Observe the original selection commit, so a pan or a miss cannot reuse
@@ -466,9 +370,6 @@
     if(!mapper&&!event.target.scene)selection(event);
   },true);
   document.addEventListener('pointercancel',()=>{origin=null},true);
-  for(const name of ['pointerleave','wheel','blur'])document.addEventListener(name,event=>{
-    if(plot(event))ui.leave(event.target);
-  },{capture:true,passive:true});
   if(mapper)document.querySelector(selector).tabIndex=0;
   function keyboard(event){
     if(!plot(event)||event.type==='focus'&&!event.target.matches(':focus-visible'))return;
@@ -477,13 +378,10 @@
       if(course)event.target.setAttribute('aria-description','Press Enter to open the description for '+course+'.');
       else event.target.removeAttribute('aria-description');
     }
-    if(!course)return;
+    if(!course||!['Enter',' '].includes(event.key))return;
     const r=event.target.getBoundingClientRect();
     const anchor={clientX:r.left+r.width/2,clientY:r.top+r.height/2};
-    if(event.type==='focus')ui.preview(course,event.target,anchor);
-    else if(event.key==='Enter'||event.key===' '){
-      event.preventDefault();ui.pin(course,event.target,anchor);
-    }else ui.leave(event.target);
+    event.preventDefault();ui.pin(course,event.target,anchor);
   }
   document.addEventListener('focus',keyboard,true);
   document.addEventListener('keydown',keyboard,true);

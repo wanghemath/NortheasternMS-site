@@ -447,7 +447,7 @@ function card(x){
   const badge=flag?(identical.length?'Identical description':'Further review'):cats[s]+(s===5&&bands.length?' · Range match':'');
   const profile=(name,k)=>inSite?'<a href="../course-review/index.html#courses?course='+encodeURIComponent(k)+'">'+esc(name)+'</a>':esc(name);
   const more=inSite?' &nbsp;·&nbsp; '+profile('Full course review →',code):'';
-  return '<details class="citem'+(flag?' flagged':'')+'"><summary title="'+esc(description)+'"><b>'+esc(code)+'</b><span>'+esc(title)+'</span><small>'+esc(badge)+'</small></summary><div class="desc"><p class="sub">'+esc([subject,hours+' credit hour'+(hours==='1'?'':'s'),screen].join(' · '))+'</p><p>'+esc(description||'No description in the extract.')+'</p><p>'+url('Course catalog',u)+more+'</p>'+
+  return '<details class="citem'+(flag?' flagged':'')+'"><summary><b>'+esc(code)+'</b><span>'+esc(title)+'</span><small>'+esc(badge)+'</small></summary><div class="desc"><p class="sub">'+esc([subject,hours+' credit hour'+(hours==='1'?'':'s'),screen].join(' · '))+'</p><p>'+esc(description||'No description in the extract.')+'</p><p>'+url('Course catalog',u)+more+'</p>'+
     (identical.length?'<p><strong>Same catalog description as </strong>'+identical.map(k=>profile(k,k)).join(', ')+'. Verify cross-listing and credit rules with the department.</p>':'')+
     (links?'<h3>Individual program references</h3><ul>'+links+'</ul>':'<p>No individual program reference found in this review.</p>')+
     (flag?'<p>No matching number range after credit checks. No other course above 5000 names this code as a prerequisite or corequisite.</p>':'')+
@@ -725,4 +725,4 @@ if(location.hash)route();
 })();
 
 
-</script><script src="../course-descriptions.js"></script><!--/NUPORTAL--></body></html>
+</script><script src="../course-descriptions.js?v=click-1"></script><!--/NUPORTAL--></body></html>
