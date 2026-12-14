@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A guide to Northeastern graduate curriculum analysis: program and course simplicial complexes, semantic comparisons, persistent homology, and Applied Mathematics connections.">
+<title>Northeastern · Graduate curriculum connections</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23be1232'/%3E%3Ctext x='16' y='24' font-family='Georgia' font-size='26' font-weight='bold' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#172b40;--muted:#4e6172;--red:#b51232;--teal:#006b78;--paper:#f7f7f3;--white:#fff;--line:#d7dfdf;--gold:#e5bd5d;--warm:#f5edda;--bluewash:#edf3f4}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #9b6b14;outline-offset:5px;border-radius:2px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-1.2px}h1{font-size:clamp(39px,4.4vw,62px);line-height:1.09}h2{font-size:38px;line-height:1.2}h3{font-size:23px;line-height:1.3;font-weight:650;letter-spacing:-.35px}.skip{position:absolute;top:8px;left:14px;padding:9px 14px;background:var(--ink);color:white;transform:translateY(-160%);z-index:5}.skip:focus{transform:none}.site-header{background:white;border-bottom:1px solid var(--line)}.header-inner{max-width:1320px;margin:auto;padding:21px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;gap:17px;align-items:center;color:var(--ink);text-decoration:none}.mark{font-family:Georgia,serif;font-size:35px;font-weight:700;line-height:1;color:var(--red)}.brand-title{font-size:16px;line-height:1.3;font-weight:650}.brand-sub{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:3px}.header-nav{display:flex;flex-wrap:wrap;gap:25px;font-size:15px}.header-nav a{color:var(--ink)}.wrap{max-width:1252px;margin:auto;padding:0 34px}.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.85fr);gap:64px;align-items:center;padding:68px 0 55px}.eyebrow{font-size:14px;font-weight:650;letter-spacing:1.3px;text-transform:uppercase;color:var(--teal)}.hero h1{margin:18px 0 24px;max-width:700px}.hero-copy{max-width:630px;font-size:19px;line-height:1.65;color:var(--muted)}.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:29px}.button{display:inline-block;padding:12px 18px;background:var(--red);color:white;border:1px solid var(--red);border-radius:4px;font-size:16px;font-weight:600;text-decoration:none}.button:hover{background:#951029;border-color:#951029;text-decoration:none}.text-link{font-weight:600}.hero-figure{margin:0;padding:20px 25px 22px;background:var(--bluewash);border:1px solid #cfdddd;border-radius:10px;align-self:center}.hero-figure svg{width:100%;height:auto;display:block}.hero-figure figcaption{font-size:14px;line-height:1.6;color:var(--muted);padding-top:13px;border-top:1px solid #c9d8d9}.hero-figure figcaption strong{font-weight:650;color:var(--ink)}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;margin-bottom:64px;gap:25px}.stat{padding-left:24px;border-left:2px solid #b5c9ce}.stat:first-child{padding-left:0;border-left:0}.stat strong{display:block;font-family:Georgia,serif;font-size:40px;line-height:1.2;font-weight:400;letter-spacing:-1px;font-variant-numeric:tabular-nums}.stat-label{display:block;font-weight:600;margin-top:6px}.stat small{display:block;font-size:14px;color:var(--muted);margin-top:3px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;margin-bottom:32px}.section-heading p{max-width:455px;color:var(--muted)}.analysis-groups{display:grid;grid-template-columns:1fr 1fr;gap:46px}.group-heading{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:16px;border-bottom:2px solid var(--ink);gap:16px}.group-heading h3{font-family:Georgia,serif;font-size:29px;font-weight:400}.group-heading span{font-size:14px;color:var(--muted)}.guide{padding:26px 0;border-bottom:1px solid var(--line)}.guide h4{font-size:22px;font-weight:650;line-height:1.3;margin:9px 0 12px;letter-spacing:-.3px}.guide h4 a{color:var(--ink);text-decoration-color:#82a4aa}.guide p{color:var(--muted)}.guide .tagline{font-size:14px;font-weight:600;color:var(--teal)}.guide .learn{font-size:14px;color:var(--ink);margin-top:12px}.guide .learn strong{font-weight:600}.group-courses .group-heading{border-color:var(--teal)}.guide.featured{position:relative;background:#fffdf6;margin:0 -18px;padding:26px 18px;border-bottom-color:#d8d1be}.guide.featured:before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:#b89035}.focus{margin:65px 0 60px;background:var(--ink);color:#eef4f6;border-radius:10px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:40px 43px}.focus .eyebrow{color:#e9c46d}.focus h2{font-size:36px;margin:10px 0 16px;color:white}.focus p{color:#d4dfe5}.focus .button{background:#f1ce79;border-color:#f1ce79;color:#172b40;margin-top:24px}.focus .button:hover{background:#ffe2a3}.focus-details{border-left:1px solid #566978;padding-left:34px;align-self:center}.focus-numbers{font-family:Georgia,serif;font-size:42px;line-height:1.25;color:#f1ce79;margin-bottom:8px}.focus-details .sub{font-size:14px;color:#d4dfe5;margin-top:13px}.reading{padding:4px 0 58px}.reading-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:27px}.reading-step{border-top:2px solid #a6bbc2;padding-top:17px}.reading-step .verb{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);font-weight:650}.reading-step h3{font-size:21px;margin:9px 0 10px}.reading-step p{color:var(--muted)}.concepts{border-top:1px solid var(--line);padding:43px 0 49px;display:grid;grid-template-columns:.8fr 1.6fr;gap:60px}.concepts h2{font-size:32px}.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:23px 32px}.concept h3{font-size:18px;margin-bottom:8px}.concept p{font-size:16px;color:var(--muted)}.scope{padding:25px 28px;background:white;border:1px solid var(--line);border-radius:8px;margin-bottom:48px}.scope p{font-size:16px;color:var(--muted)}.scope strong{color:var(--ink)}.scope p+p{margin-top:10px}.footer{border-top:1px solid var(--line);background:white}.footer-inner{max-width:1252px;margin:auto;padding:24px 34px 30px;display:flex;justify-content:space-between;gap:30px;color:var(--muted);font-size:14px}.footer-inner p{max-width:650px}.footer-links{display:flex;gap:23px;align-items:start;flex-wrap:wrap}.footer-links a{white-space:nowrap}section[id]{scroll-margin-top:24px}@media(max-width:1000px){.hero{gap:35px;grid-template-columns:1.15fr .85fr;padding-top:48px}.hero-copy{font-size:18px}.hero-figure{padding:15px}.analysis-groups{gap:35px}.focus{padding:32px;gap:32px}.concepts{gap:35px;grid-template-columns:.8fr 1.5fr}}@media(max-width:760px){.header-inner{padding:18px 22px;align-items:flex-start}.header-nav{gap:7px 18px;max-width:230px;justify-content:flex-end;font-size:14px}.wrap{padding:0 23px}.hero{grid-template-columns:1fr;padding:40px 0 34px;gap:30px}.hero h1{max-width:650px}.hero-figure{max-width:480px;width:100%;justify-self:center;padding:16px 23px}.hero-figure svg{max-height:280px}.stats{margin-bottom:43px;gap:18px}.stat{padding-left:16px}.stat strong{font-size:34px}.stat-label{font-size:15px}.section-heading{display:block;margin-bottom:25px}.section-heading h2{margin-bottom:13px}.analysis-groups{grid-template-columns:1fr;gap:35px}.guide.featured{margin:0 -12px;padding-left:12px;padding-right:12px}.focus{grid-template-columns:1fr;margin:45px 0;padding:29px;gap:25px}.focus-details{border-left:0;border-top:1px solid #566978;padding:22px 0 0}.focus-numbers{font-size:37px}.reading-grid{grid-template-columns:1fr;gap:25px}.reading{padding-bottom:39px}.concepts{grid-template-columns:1fr;gap:25px;padding:33px 0}.concept-grid{gap:25px}.footer-inner{padding:23px;display:block}.footer-links{margin-top:17px}.scope{padding:20px;margin-bottom:32px}h2{font-size:33px}}@media(max-width:480px){.header-inner{padding:17px 20px;gap:18px}.brand-title{font-size:15px}.brand-sub{font-size:14px}.brand{gap:12px}.mark{font-size:31px}.header-nav{max-width:110px;display:block;line-height:1.7}.header-nav a{display:block;margin-bottom:4px}.wrap{padding:0 21px}.hero{padding-top:34px}.hero h1{font-size:40px;letter-spacing:-1.1px;margin:17px 0 21px}.hero-copy{font-size:17px}.actions{gap:17px;margin-top:23px}.hero-figure{padding:13px 16px 18px}.stats{gap:17px;grid-template-columns:1fr;padding:23px 0}.stat{display:grid;grid-template-columns:92px 1fr;gap:0 12px;padding:0;border:0}.stat strong{grid-row:1/3;font-size:37px;align-self:center}.stat-label{margin:0;font-size:16px}.stat small{font-size:14px}.group-heading h3{font-size:28px}.group-heading span{max-width:135px;text-align:right}.guide{padding:23px 0}.guide h4{font-size:21px}.focus{padding:25px 23px}.focus h2{font-size:32px}.concept-grid{grid-template-columns:1fr}.scope p{font-size:16px}.footer-links{display:block}.footer-links a{display:block;margin-top:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.guide.program-primary{position:relative;background:#fff5f6;margin:0 -18px;padding:26px 18px;border-bottom-color:#e4b9c3}.guide.program-primary:before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--red)}.guide.program-primary h4 a,.guide.program-primary .tagline{color:var(--red)}.method-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;padding:30px 32px;background:white;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;margin:38px 0 0}.method-intro h3{margin:8px 0 10px}.method-intro p{color:var(--muted)}.method-intro ul{margin:0;padding-left:20px;color:var(--muted)}.method-intro .text-link{display:inline-block;margin-top:15px}@media(max-width:760px){.guide.program-primary{margin:0 -12px;padding:26px 12px}.method-intro{grid-template-columns:1fr;gap:18px;padding:23px;margin-top:28px}}
+</style>
+<!--NUPORTAL:css--><style>/* Shared reading and exploration controls. Kept inline for offline use. */
+:root{--nu-ink:#152f39;--nu-mute:#50636c;--nu-teal:#00675f;--nu-line:#cfdbda;--nu-wine:#a6142e;--nu-paper:#f7f7f3;--nu-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--nu-display:Georgia,"Times New Roman",serif;scroll-padding-top:74px}
+.nu-bound{box-sizing:border-box;width:min(93%,1440px);margin-inline:auto}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog){font:normal 14px/1.4 var(--nu-ui);letter-spacing:normal;color:var(--nu-ink);text-align:left;text-transform:none}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog) *{box-sizing:border-box}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog) :is(a,button){display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;font:inherit;font-weight:600;letter-spacing:normal;color:var(--nu-teal);text-transform:none;line-height:1.38;text-decoration:none;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;cursor:pointer;white-space:normal}
+:where(#nu-trail,#nu-menu,#nu-end,.nu-cross,.nu-title) :is(a,button):hover,a.nu-detail:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #d39323!important;outline-offset:3px}
+#nu-bar{background:var(--nu-ink);color:#fff;position:sticky;z-index:23;top:0;width:100%;box-shadow:0 1px 4px #152f3912}
+#nu-bar>.nu-bound,#nu-bar .nu-primary{display:flex;align-items:center}
+#nu-bar>.nu-bound{justify-content:space-between;min-height:58px;gap:16px}
+#nu-bar a.nu-brand{color:white;font:600 21px/1.2 var(--nu-display);letter-spacing:-.65px;gap:11px;white-space:nowrap}
+#nu-bar svg{display:block;width:auto;flex-shrink:0}
+#nu-bar .nu-primary{align-self:stretch;gap:clamp(4px,1vw,18px)}
+#nu-bar .nu-primary a{height:100%;position:relative;padding:0 9px;color:#dfebed;font-size:14px;white-space:nowrap}
+#nu-bar .nu-primary a[aria-current]{color:white}
+#nu-bar .nu-primary a:hover,#nu-bar #nu-browse:hover{background:#ffffff14;color:white}
+#nu-bar .nu-primary a[aria-current]:after{content:"";height:3px;background:#81d5c7;position:absolute;bottom:0;left:8px;right:8px}
+#nu-bar #nu-browse{padding:7px 12px;gap:8px;border:1px solid #ffffff63;color:white;border-radius:6px;font-size:13px;white-space:nowrap;justify-content:center}
+#nu-menu{width:min(910px,94vw);max-height:89vh;max-height:89dvh;overflow:auto;margin:auto;border:0;border-radius:12px;box-sizing:border-box;background:#fff;padding:22px 28px 28px;box-shadow:0 24px 68px #03182055;overscroll-behavior:contain}
+#nu-menu::backdrop{background:#071d27a6}
+#nu-menu:not([open]),#nu-menu [hidden]{display:none!important}
+html:has(#nu-menu[open]){overflow:hidden}
+#nu-menu .nu-menu-head{display:flex;justify-content:space-between;align-items:center}
+#nu-menu h2{font:600 30px/1.2 var(--nu-display);color:var(--nu-ink);margin:0;letter-spacing:-.7px}
+#nu-menu #nu-close{border:1px solid var(--nu-line);font-size:24px;height:36px;width:36px;justify-content:center;border-radius:6px;text-decoration:none}
+#nu-menu #nu-query{width:100%;font:16px var(--nu-ui);padding:9px 12px;height:42px;margin:15px 0 0;background:#fff;color:var(--nu-ink);border:1px solid #91a8a9;border-radius:5px;box-shadow:none}
+#nu-directory{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;margin-top:21px}
+#nu-menu h3{font:700 14px/1.4 var(--nu-ui);color:var(--nu-ink);margin:0 0 5px;border-bottom:1px solid var(--nu-line);padding:0 0 7px;letter-spacing:normal}
+#nu-menu .nu-col a{display:block;font-weight:500;padding:5px 0}
+#nu-menu .nu-col a:focus,#nu-menu .nu-col a:hover,#nu-close:hover{background:#ecf6f4}
+#nu-trail{display:flex;align-items:center;gap:20px;padding:10px 0;font-size:13px}
+#nu-trail .nu-back{flex:none;border:1px solid #bccfcd;padding:4px 11px;border-radius:5px;background:white;text-decoration:none;min-height:32px}
+#nu-trail .nu-back:hover{border-color:var(--nu-teal);background:#eef8f5}
+#nu-trail .nu-back span:first-child{font-size:19px;line-height:1}
+#nu-trail .nu-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:3px 9px;color:var(--nu-mute)}
+#nu-trail .nu-crumbs i{font-style:normal;color:#72878a}
+#nu-view:empty{display:none}
+#nu-trail .nu-period{margin-left:auto;color:var(--nu-mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+#nu-end{background:#fff;border-top:1px solid var(--nu-line)}
+#nu-end>.nu-bound,#nu-end .nu-related{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#nu-end>.nu-bound{padding-block:24px 32px}
+#nu-end .nu-related a{font-weight:500}
+#nu-end #nu-top{color:var(--nu-mute)}
+.nu-cross{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin:10px 0 13px;background:#eef6f4;border-left:3px solid #4b9c93;padding:8px 12px;grid-column:1/-1}
+.nu-cross a,a.nu-detail{font:600 13px/1.5 var(--nu-ui);color:var(--nu-teal);text-decoration:none}
+a.nu-detail{margin-left:6px}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header{border-top:0;box-shadow:none;background:#fff;border-bottom:1px solid var(--nu-line)}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.mast.kicker,.strip>.eyebrow,.mast .small[hidden]),body[data-nu="ms"] header .brand{display:none}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .wrap{padding-block:9px 0}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.between,.strip,.mast){padding-block:0;margin-block:0;gap:8px}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(h1,.mast .brand){font:600 clamp(23px,2.15vw,32px)/1.18 var(--nu-display);letter-spacing:-.7px;color:var(--nu-ink);margin:0}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.lede,.deck){margin:4px 0 0;max-width:none;font-size:14px;color:var(--nu-mute)}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(nav:not(.header-nav),.nu-tabs){display:flex;gap:5px 18px;flex-wrap:wrap;align-items:stretch;margin:7px 0 -1px;padding:0;overflow:visible}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement),body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font:600 14px/1.4 var(--nu-ui);letter-spacing:0;text-transform:none;background:transparent;color:#4b6269;border:0;border-bottom:3px solid transparent;margin:0;border-radius:0;padding:9px 1px 10px;box-shadow:none}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement)[aria-current],body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a[aria-current]{color:var(--nu-wine);border-bottom-color:currentColor}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement):hover,body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a:hover{color:var(--nu-teal);border-bottom-color:#6eb3ac}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top{display:block;min-height:0;padding:10px max(3.5%,calc((100% - 1440px)/2)) 0}
+body[data-nu="clusters"] :is(.nu-mapper,.nu-agreement){text-decoration:none}
+body[data-nu] .nu-title{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.nu-title h1{margin-right:auto!important}
+.nu-title .nu-jump{display:inline-flex;align-items:center;gap:15px}
+.nu-title>:is(button,a){border:1px solid var(--nu-line);border-radius:5px;padding:6px 11px}
+body[data-nu] .site-header .header-inner{min-height:0;padding-block:9px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+body[data-nu] .site-header .brand{font:600 21px/1.2 var(--nu-display);color:var(--nu-ink);letter-spacing:-.4px;white-space:nowrap}
+body[data-nu] .site-header .header-nav{flex-wrap:wrap;display:flex;gap:8px 18px;margin:0}
+body[data-nu] .site-header .header-nav a{font:600 14px/1.4 var(--nu-ui);color:var(--nu-teal)}
+body[data-nu] .toc{top:76px;max-height:calc(100vh - 92px)}
+body[data-nu="ms"] .left{top:70px}
+body[data-nu] .skip:focus{z-index:30}
+@media(max-width:1020px){
+ #nu-bar .nu-primary{gap:0}
+ #nu-bar .nu-primary a{font-size:13px;padding:0 7px}
+ #nu-bar a.nu-brand{font-size:19px;gap:7px}
+ #nu-bar #nu-browse{padding:6px 9px}
+ #nu-bar>.nu-bound{gap:6px}
+}
+@media(max-width:900px){
+ #nu-bar .nu-primary{display:none}
+ #nu-bar>.nu-bound{min-height:52px}
+ #nu-directory{grid-template-columns:repeat(2,1fr)}
+ #nu-trail{gap:10px}
+ #nu-trail .nu-period{display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(nav:not(.header-nav),.nu-tabs){gap:0 14px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement),body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a{font-size:13px;padding-block:7px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .strip{flex-wrap:wrap}
+ #nu-end .nu-related{order:3;width:100%;justify-content:flex-start}
+}
+@media(max-width:600px){
+ #nu-bar a.nu-brand{font-size:18px}
+ #nu-bar a.nu-brand svg{width:25px}
+ #nu-bar #nu-browse{font-size:12px;gap:5px}
+ #nu-menu{padding:15px 18px}
+ #nu-directory{grid-template-columns:1fr}
+ #nu-menu .nu-col a{font-size:15px;padding:7px 0}
+ #nu-trail{padding-block:7px;font-size:12px;flex-wrap:wrap}
+ #nu-trail .nu-back{padding:5px 8px}
+ #nu-trail .nu-crumbs>:is(a,i,#nu-view){display:none}
+ #nu-trail .nu-crumbs{margin-left:auto}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.deck,.lede){display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(h1,.mast .brand){font-size:22px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a,body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement){font-size:13px;min-height:36px}
+ body[data-nu] .nu-title{font-size:13px;gap:7px 12px}
+ body[data-nu] .nu-title h1{width:100%}
+ body[data-nu] .site-header .header-nav{gap:7px 14px}
+ #nu-end>.nu-bound{padding:18px 0 24px;gap:20px}
+}
+@media print{#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,a.nu-detail,.nu-tabs,.nu-jump{display:none!important}}
+
+/* Local navigation is visually separate from chart controls. */
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-switch{display:none}
+#nu-bar .nu-quick[hidden]{display:none}
+#nu-bar .nu-quick{font-size:14px;color:#f6fffd;white-space:nowrap;font-weight:600}
+#nu-bar .nu-quick:hover{text-decoration:underline;text-underline-offset:4px}
+#nu-bar .nu-primary{margin-inline:auto}
+#nu-menu .nu-col a{color:var(--nu-teal);text-decoration:none}
+#nu-menu .nu-col a:hover{text-decoration:underline}
+#nu-bar svg{max-width:31px;max-height:31px}
+#nu-bar #nu-browse svg{max-width:16px;max-height:16px}
+@media(max-width:1050px){#nu-bar:has(.nu-quick:not([hidden])) .nu-primary a:first-child{display:none}}
+@media(max-width:900px){#nu-bar .nu-quick{margin-left:auto;margin-right:8px}}
+@media(max-width:395px){#nu-bar:has(.nu-quick:not([hidden])) .nu-brand svg{display:none}}
+@media(max-width:345px){#nu-bar:has(.nu-quick:not([hidden])) .nu-brand{font-size:15px}#nu-bar .nu-quick{font-size:12px;margin-right:3px}#nu-bar #nu-browse svg{display:none}}
+body[data-nu] .nu-cross a{font-size:13px;gap:4px;text-decoration:underline;text-decoration-color:#8fb5b1;text-underline-offset:3px}
+body[data-nu] .nu-cross a:hover{text-decoration-color:currentColor}
+body[data-nu] .nu-cross a:after{content:"↗";font-size:12px;line-height:1}
+body[data-nu] #nu-bar .nu-primary a,body[data-nu] #nu-bar #nu-browse{-webkit-font-smoothing:antialiased}
+body[data-nu] #nu-bar .nu-primary a{font-weight:550}
+@media(max-width:900px){
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top .nu-tabs{display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top .nu-switch{width:100%;margin:9px 0;padding:7px 10px;display:block;height:auto;background:white;color:var(--nu-teal);font-size:14px;line-height:1.3;font-weight:600;border-radius:5px;border:1px solid #b5c9c9}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-title :is(button,a){font-size:13px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-title button{padding:5px 7px}
+ body[data-nu] #nu-view{display:none}
+ body[data-nu] :is(#layer,#threshold){width:100%}
+}
+@media print{header .nu-switch{display:none!important}}
+#nu-menu{padding-top:0;scroll-padding-top:126px}
+#nu-menu .nu-menu-tools{background:white;position:sticky;top:0;z-index:1;padding:20px 6px 10px;margin-inline:-6px}
+#nu-directory{margin-top:12px}
+@media(max-width:600px){#nu-menu .nu-menu-tools{padding-top:14px}}
+</style><!--/NUPORTAL--></head>
+<body>
+<a class="skip" href="#main">Skip to the project guide</a>
+<!--NUPORTAL:nav--><div class="nu-bar" id="nu-bar" data-key="guide" role="navigation" aria-label="Project sections"><div class="nu-bound"><a class="nu-brand" href="../index.html"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none"><path d="M4 23 13 5 28 12 23 27 4 23 28 12M13 5 23 27" stroke="#b8ece4" stroke-width="1.7" stroke-linejoin="round"/><circle cx="4" cy="23" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="13" cy="5" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="28" cy="12" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="23" cy="27" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/></svg><span>Curriculum review</span></a><div class="nu-primary"><a href="../index.html" >Home</a><a href="../pathway-review/index.html" >Briefing</a><a href="../course-review/index.html" >Courses</a><a href="../ms-review/index.html" >MS programs</a><a href="../clustering/index.html" >Clustering</a><a href="index.html" aria-current="page">Topology</a></div><button id="nu-browse" type="button" aria-haspopup="dialog" aria-controls="nu-menu"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>All pages</button></div></div><dialog id="nu-menu" aria-labelledby="nu-pages-title"><div class="nu-menu-tools"><div class="nu-menu-head"><h2 id="nu-pages-title">All pages</h2><button type="button" id="nu-close" aria-label="Close page directory">×</button></div><input type="search" aria-label="Filter pages" id="nu-query" placeholder="Find a page or topic" autocomplete="off" autofocus></div><div id="nu-directory"><div class="nu-col"><h3>Portfolio review</h3><a href="../index.html" >Project home</a><a href="../pathway-review/executive-summary.html" >Executive summary</a><a href="../pathway-review/index.html" >Leadership briefing</a><a href="../pathway-review/index.html#units" >Academic units</a><a href="../pathway-review/index.html#courses" >Course priorities</a><a href="../pathway-review/index.html#ms?kind=within" >Within-unit MS comparisons</a><a href="../pathway-review/index.html#ms?kind=cross" >Cross-unit MS comparisons</a><a href="../pathway-review/index.html#plan" >Review criteria</a></div><div class="nu-col"><h3>Course and degree evidence</h3><a href="../course-review/index.html#queue" >Course review queue</a><a href="../course-review/index.html#courses" >All course records</a><a href="../course-review/index.html#shared" >Shared teaching</a><a href="../ms-review/index.html#cases" >MS review cases</a><a href="../ms-review/index.html#pairs" >Compare MS pairs</a><a href="../ms-review/index.html#programs" >All MS programs</a></div><div class="nu-col"><h3>Clustering</h3><a href="../clustering/index.html#3d" >3D cluster map</a><a href="../clustering/index.html#tuning" >Tune 3D projections</a><a href="../clustering/index.html#projections" >Compare with PCA</a><a href="../clustering/index.html#consensus" >Consensus groups</a><a href="../clustering/mapper.html" >TDA Mapper</a><a href="../clustering/mapper-consensus.html" >Mapper vs consensus</a><a href="../clustering/index.html#pairs" >Pair tracker</a><a href="../clustering/index.html#comparison" >Method comparison</a><a href="../clustering/index.html#tree" >MS program tree</a><a href="../clustering/index.html#findings" >Findings</a></div><div class="nu-col"><h3>Topology</h3><a href="index.html" >Topology guide</a><a href="explorer.html" >Program explorer</a><a href="course-explorer.html" >Course explorer</a><a href="tda.html" >Program TDA</a><a href="semantic-comparison.html" >Semantic comparison</a><a href="course-comparison.html" >Course TDA</a><a href="course-filter-comparison.html" >Course filter</a></div><div class="nu-col"><h3>Applied Mathematics</h3><a href="course-explorer.html#am-connections" >Course connections</a><a href="../ms-review/index.html#applied-math" >MS curriculum options</a><a href="../clustering/index.html#applied-math" >Clustering results</a><a href="explorer.html#h2-features" >Program β₂ evidence</a><a href="course-explorer.html#h2-features" >Course β₂ evidence</a><a href="applied-math-curriculum.html#proposals" >Curriculum pilot</a></div><div class="nu-col"><h3>Methods</h3><a href="../course-review/index.html#methods" >Course screening</a><a href="../ms-review/index.html#methods" >MS review criteria</a><a href="../clustering/index.html#methods" >Clustering and projection</a><a href="methods.html" >Mathematics &amp; methods</a><a href="methods.html#filtration-demo" >Interactive TDA example</a></div></div><p id="nu-empty" hidden>No matching pages. Try “courses” or “methods”.</p></dialog><div id="nu-trail" class="nu-bound"><a class="nu-back" href="../index.html"><span aria-hidden="true">←</span> <span>Project home</span></a><div class="nu-crumbs" aria-label="Breadcrumb"><a href="../index.html" >Home</a><i>/</i><span>Topology guide</span><span id="nu-view"></span></div><span class="nu-period">2026–27 catalog</span></div><!--/NUPORTAL--><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Northeastern curriculum analysis home"><span class="mark" aria-hidden="true">N</span><span class="brand-title">Northeastern<span class="brand-sub">Graduate curriculum analysis</span></span></a><nav class="header-nav" aria-label="Page sections"><a href="#analyses">Analysis guide</a><a href="#applied-math">Applied Math</a><a href="#reading-path">Where to start</a><a href="methods.html">Mathematics &amp; methods</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero" aria-labelledby="project-title"><div><p class="eyebrow">2026–2027 catalog · a connected view</p><h1 id="project-title">Explore the graduate curriculum as a connected system.</h1><p class="hero-copy">This analysis includes only program-linked courses numbered above 5000. An interactive study of how Northeastern’s graduate degrees and courses connect through shared curriculum and catalog language. Move from individual relationships to groups, then examine how their topology changes.</p><div class="actions"><a class="button" href="explorer.html">Open the program explorer</a><a class="text-link" href="#analyses">Browse all six analyses</a></div></div>
+<figure class="hero-figure"><svg viewBox="0 0 430 320" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">Illustration of a simplicial complex</title><desc id="diagram-desc">Two filled triangular faces share an edge, with an additional edge extending to a fifth vertex. Labels distinguish a vertex, edge, and face. This is an illustration, not catalog data.</desc><path d="M66 106 L196 52 L185 233 Z" fill="#b9dce0" fill-opacity=".8"/><path d="M196 52 L185 233 L328 160 Z" fill="#f1d793" fill-opacity=".75"/><path d="M66 106 L196 52 L185 233 Z M196 52 L328 160 L185 233 M328 160 L371 267" fill="none" stroke="#365969" stroke-width="2.3" stroke-linejoin="round"/><path d="M328 160 L371 267" stroke="#b51232" stroke-width="2.5"/><g fill="#fff" stroke="#365969" stroke-width="2.7"><circle cx="66" cy="106" r="8"/><circle cx="196" cy="52" r="8"/><circle cx="185" cy="233" r="8"/><circle cx="328" cy="160" r="8"/><circle cx="371" cy="267" r="8"/></g><g font-family="system-ui, sans-serif" font-size="21" fill="#172b40"><text x="24" y="66">Vertex</text><text x="126" y="153">Face</text><text x="288" y="248">Edge</text></g><path d="M49 74 L62 94 M329 239 L343 226" fill="none" stroke="#718891" stroke-width="1.3"/><g font-family="system-ui,sans-serif" font-size="19" fill="#4e6172"><text x="24" y="301">Pairs connect. Groups form faces.</text></g></svg><figcaption><strong>Illustration, not catalog data.</strong> A simplicial complex extends a graph with group relationships. Larger groups can form simplices beyond the dimensions a drawing can show.</figcaption></figure></section>
+<section class="stats" aria-label="Scope of the catalog analysis"><div class="stat"><strong>133</strong><span class="stat-label">Graduate degree programs</span><small>94 MS · 39 PhD</small></div><div class="stat"><strong>1,880</strong><span class="stat-label">Course vertices</span><small>Referenced by the studied programs</small></div><div class="stat"><strong>1,773</strong><span class="stat-label">Courses after the title filter</span><small>107 course vertices removed</small></div></section>
+<section id="analyses" aria-labelledby="analysis-title"><div class="section-heading"><h2 id="analysis-title">Choose the question<br>you want to explore.</h2><p>Six analysis pages move between degree programs, individual courses, and modeling choices. Companion pages explain the mathematics and consider what an Applied Math finding could suggest for the curriculum.</p></div><div class="analysis-groups">
+<section class="group-programs" aria-labelledby="program-group"><div class="group-heading"><h3 id="program-group">Programs as vertices</h3><span>The relationships between degrees</span></div>
+<article class="guide program-primary"><p class="tagline">Start here · Explore the structure</p><h4><a href="explorer.html" data-analysis="program-complex">Program complex explorer</a></h4><p>See which graduate degrees form connected groups through shared courses or a weighted similarity rule. Select a maximal simplex, inspect its faces, and read the catalog evidence.</p><p class="learn"><strong>Use it to understand:</strong> which programs connect, and what supports the whole group.</p><p><a href="explorer.html#h2-features">Inspect actual β₂ surfaces involving Applied Math</a></p></article>
+<article class="guide"><p class="tagline">Follow structure across thresholds</p><h4><a href="tda.html" data-analysis="program-tda">Program topology & persistence</a></h4><p>Follow connected components, loops, and higher-dimensional features as the connection rule changes. Betti curves and barcodes show when features appear and disappear.</p><p class="learn"><strong>Use it to understand:</strong> which topological features persist beyond one chosen threshold.</p></article>
+<article class="guide"><p class="tagline">Compare text representations</p><h4><a href="semantic-comparison.html" data-analysis="program-semantic">TF-IDF & semantic program comparison</a></h4><p>Compare lexical TF-IDF with MPNet semantic embeddings. Inspect program distances, nearest neighbors, matched-density complexes, and persistence side by side.</p><p class="learn"><strong>Use it to understand:</strong> how the text representation changes the resulting program relationships.</p></article>
+</section>
+<section class="group-courses" aria-labelledby="course-group"><div class="group-heading"><h3 id="course-group">Courses as vertices</h3><span>The relationships within curricula</span></div>
+<article class="guide"><p class="tagline">Explore courses · Applied Math focus</p><h4><a href="course-explorer.html" data-analysis="course-complex">Course complex explorer</a></h4><p>Browse exact course groups and their higher-dimensional faces. Switch between text similarity and shared-program witnesses, or trace Applied Mathematics MS courses to their strongest external connections.</p><p class="learn"><strong>Use it to understand:</strong> how specific courses connect, with descriptions and program-menu evidence.</p><p><a href="course-explorer.html#h2-features">Inspect actual β₂ surfaces in course data</a></p></article>
+<article class="guide"><p class="tagline">Study course-level topology</p><h4><a href="course-comparison.html" data-analysis="course-tda">Course distances, complexes & persistence</a></h4><p>Compare TF-IDF and semantic course distances, neighborhoods, and complexes. Explore persistence with explicit computation boundaries, including a complete Applied Math subset analysis.</p><p class="learn"><strong>Use it to understand:</strong> the course-level structures each representation produces, and what has been computed.</p></article>
+<article class="guide"><p class="tagline">Test a transparent exclusion rule</p><h4><a href="course-filter-comparison.html" data-analysis="course-filter">Before & after the course-title filter</a></h4><p>Exclude 107 courses whose titles match Special Topics, Practicum / Practica, or Capstone. Audit the exclusions and compare neighbors, complexes, and persistence while retaining the original text vectors.</p><p class="learn"><strong>Use it to understand:</strong> how removing these course vertices changes the analysis.</p></article>
+</section></div></section><section class="method-intro" aria-labelledby="methods-title"><div><p class="eyebrow">Understand the model</p><h3 id="methods-title"><a href="methods.html">Mathematics, modeling &amp; TDA</a></h3><p>Follow the path from catalog evidence to similarity scores, simplicial complexes, and persistent homology.</p><a class="text-link" href="methods.html">Read the methods and explore a worked example</a></div><ul><li>Exact formulas for shared-course overlap, TF-IDF, semantic embeddings, and cosine dissimilarity.</li><li>How group witnesses, flag complexes, filtrations, and Betti numbers fit together.</li><li>An interactive example, computational scope, and the limits of the interpretation.</li></ul></section>
+<section class="method-intro curriculum-intro" id="curriculum-guide" aria-labelledby="curriculum-title"><div><p class="eyebrow">From evidence to a curriculum proposal</p><h3 id="curriculum-title"><a href="applied-math-curriculum.html">Applied Math: what the β₂ feature means</a></h3><p>Understand the verified surface connecting Applied Mathematics, Statistics, Computer Science, and AI, then consider a focused teaching pilot.</p><a class="text-link" href="applied-math-curriculum.html">Read the explanation and curriculum suggestions</a></div><ul><li>The exact shared-course evidence behind the four-program surface.</li><li>What the topology establishes, and what needs educational evidence.</li><li>A TDA and geometric learning pilot within existing courses, with a plan to assess participation and learning.</li></ul></section>
+<section class="focus" id="applied-math" aria-labelledby="focus-title"><div><p class="eyebrow">A focused starting point</p><h2 id="focus-title">Follow Applied Mathematics<br>across the catalog.</h2><p>The course explorer opens with Applied Mathematics MS courses highlighted in gold. Choose a source course, a partner program, and a ranking model to inspect the strongest connections outside the Applied Math menu.</p><a class="button" href="course-explorer.html">Explore Applied Math connections</a></div><div class="focus-details"><div class="focus-numbers">56 filtered · 58 original</div><p>Courses in the Applied Mathematics MS catalog menu. The population switch preserves the original comparison.</p><p class="sub">Solid connections are admitted to the selected complex. Dashed connections belong to the ranking overlay only; they do not create new simplices or homology.</p></div></section>
+<section class="reading" id="reading-path" aria-labelledby="reading-title"><div class="section-heading"><h2 id="reading-title">A short path through the project.</h2><p>Start with an inspectable relationship, then examine the assumptions behind it.</p></div><div class="reading-grid"><article class="reading-step"><p class="verb">Orient</p><h3><a href="explorer.html">See the program-level picture</a></h3><p>Choose a program group and check its shared-course or similarity evidence.</p></article><article class="reading-step"><p class="verb">Inspect</p><h3><a href="course-explorer.html">Follow the courses</a></h3><p>Open Applied Math connections, inspect both descriptions, and distinguish a ranked pair from an admitted edge.</p></article><article class="reading-step"><p class="verb">Compare</p><h3><a href="course-filter-comparison.html">Test what changes</a></h3><p>Compare the original and filtered course sets at the same threshold, density, or edge budget.</p></article></div></section>
+<section class="concepts" aria-labelledby="concepts-title"><div><p class="eyebrow">A few useful ideas</p><h2 id="concepts-title" style="margin-top:11px">How to read<br>the analysis.</h2></div><div class="concept-grid"><article class="concept"><h3>A simplex is a group</h3><p>A vertex is one program or course. An edge joins two; a triangular face joins three. A group of <em>n</em> vertices can form an (<em>n</em> − 1)-dimensional simplex.</p></article><article class="concept"><h3>Witnesses and flag complexes</h3><p>A witnessed group needs one common course or program, depending on the vertex type. A flag group needs every pair to pass its similarity threshold.</p></article><article class="concept"><h3>Persistence follows change</h3><p>Betti numbers count topological features at one stage. Persistence tracks their births and deaths as a filtration changes the complex.</p></article><article class="concept"><h3>Drawings are projections</h3><p>Higher-dimensional groups are projected for inspection. Exact memberships and counts determine their topology; apparent crossings or gaps in the picture do not.</p></article></div></section>
+<section class="scope" aria-label="Evidence and catalog scope"><p><strong>Catalog basis:</strong> Northeastern’s 2026–2027 graduate catalog, saved on <time datetime="2026-10-05">5 October 2026</time>. The course set covers retained references in the 133 studied degree programs, not the entire university catalog.</p><p><strong>Interpretation:</strong> shared menus can include electives and alternatives. Text similarity is evidence to inspect, not approval for course substitution. Persistence pages distinguish completed computations from uncomputed regions.</p></section>
+</main>
+<footer class="footer"><div class="footer-inner"><p>All six analyses, the methods guide, and the Applied Math curriculum page work offline when kept together in this project folder. External catalog links require an internet connection.</p><div class="footer-links"><a href="https://catalog.northeastern.edu/graduate/" target="_blank" rel="noopener">Graduate catalog</a><a href="https://catalog.northeastern.edu/course-descriptions/" target="_blank" rel="noopener">Course descriptions</a></div></div></footer><!--NUPORTAL:bottom--><div id="nu-end"><div class="nu-bound"><a href="../index.html" >← Project home</a><div class="nu-related"><a href="explorer.html" >Program explorer</a><a href="course-explorer.html" >Course explorer</a><a href="applied-math-curriculum.html" >Applied Math pilot</a></div><button id="nu-top" type="button">Back to top ↑</button></div></div><!--/NUPORTAL-->
+<script type="application/json" id="source-provenance">{"catalog_edition":"2026-2027","snapshot_date":"2026-10-05","programs":133,"MS":94,"PhD":39,"original_courses":1880,"filtered_courses":1773,"excluded_courses":107,"applied_math_original":58,"applied_math_filtered":56,"pages":["explorer.html","tda.html","semantic-comparison.html","course-explorer.html","course-comparison.html","course-filter-comparison.html"],"sources":{"programs.json":"89cee398d91c43c9737bf4d21e9798308bbe9040cb8ee87600eaf7421dcb64c3","course-tda/overview.json":"afdd1feb863a6ae41d1ac7f684417095ca62974ca60137048bebc321d0c0d373","course-filtered/overview.json":"70ce746420ade9e9dbd2cd01c41639b1073225d677241b7fba4eb302e09475b8","course-explorer/applied-math.json":"103cc4b50e98562d27afd1cbe57dce5a6b834d7ecbefbb2282bd12849a258a8a"},"documentation_pages":["methods.html","applied-math-curriculum.html"]}</script>
+<!--NUPORTAL:scripts--><script>
+(() => {
+ const known={"index.html":"Home","pathway-review/executive-summary.html":"Executive summary","pathway-review/index.html":"Leadership briefing","course-review/index.html":"Course review","ms-review/index.html":"MS review","clustering/index.html":"Clustering","clustering/mapper.html":"TDA Mapper","clustering/mapper-consensus.html":"Mapper vs consensus","northeastern-complex/index.html":"Topology guide","northeastern-complex/explorer.html":"Program explorer","northeastern-complex/course-explorer.html":"Course explorer","northeastern-complex/tda.html":"Program TDA","northeastern-complex/semantic-comparison.html":"Semantic comparison","northeastern-complex/course-comparison.html":"Course analysis","northeastern-complex/course-filter-comparison.html":"Course filter","northeastern-complex/applied-math-curriculum.html":"Applied Math pilot","northeastern-complex/methods.html":"Mathematics & methods"},bar=document.getElementById('nu-bar'),key=bar.dataset.key;
+ document.body.dataset.nu=key;
+ const home=new URL(bar.querySelector('.nu-brand').href),root=new URL('./',home);
+ const byId=id=>document.getElementById(id),back=bar.parentNode.querySelector('.nu-back');
+ const canonical=href=>{
+  if(!href)return '';
+  const u=new URL(href,location.href);
+  if(!u.href.startsWith(root.href))return '';
+  const local=u.pathname.slice(root.pathname.length);
+  return [local,local+'.html',local+'index.html',local+'/index.html'].find(p=>Object.prototype.hasOwnProperty.call(known,p))||local||'index.html'
+ };
+ const menu=byId('nu-menu'),query=byId('nu-query');
+ const keywords={
+  'Tune 3D projections':'UMAP t-SNE parameters settings tuning',
+  'Compare with PCA':'UMAP t-SNE projections dimensionality reduction',
+  'TDA Mapper':'topological data analysis overlapping groups local clusters graph node edge cover lens programs courses',
+  'Mapper vs consensus':'agreement disagreement compare clustering methods cross-listing consolidation shared cores courses MS programs',
+  'Program TDA':'topological data analysis homology persistence barcodes Betti',
+  'Course TDA':'topological data analysis homology persistence Betti',
+  'Course filter':'generic topics capstone practicum',
+  'Semantic comparison':'embeddings TF-IDF',
+  'MS review cases':'shared core concentrations consolidation merger',
+  'Course review queue':'cross-listing retirement consolidation overlap',
+  'Executive summary':'Waleed ranked opportunities decisions priorities cross-listing consolidation shared MS cores next steps',
+  'Leadership briefing':'overview priorities',
+  'Mathematics & methods':'modeling formulas similarity TDA',
+  'Program explorer':'simplicial complex vertices 3D MS PhD',
+  'Course explorer':'simplicial complex vertices 3D'
+ };
+ const norm=s=>s.toLowerCase().replaceAll('β₂','beta2').replace(/[^a-z0-9]/g,'');
+ function filter(){
+  const words=query.value.trim().toLowerCase().split(/\s+/);
+  let count=0;
+  for(const col of menu.querySelectorAll('.nu-col')){
+   const head=col.querySelector('h3').textContent;
+   let shown=0;
+   for(const a of col.querySelectorAll('a')){
+    const text=norm(head+' '+a.textContent+' '+(keywords[a.textContent]||''));
+    a.hidden=!words.every(w=>text.includes(norm(w)));if(!a.hidden)shown++;
+   }
+   col.hidden=!shown;count+=shown
+  }
+  byId('nu-empty').hidden=!!count
+ }
+ byId('nu-browse').addEventListener('click',()=>{query.value='';filter();menu.showModal();menu.scrollTop=0;query.focus()});
+ byId('nu-close').addEventListener('click',()=>menu.close());
+ menu.addEventListener('click',ev=>{
+  if(ev.target.closest('a'))menu.close();
+  if(ev.target===menu){const r=menu.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)menu.close()}
+ });
+ window.addEventListener('pagehide',()=>{if(menu.open)menu.close()});
+ query.oninput=filter;
+ query.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();menu.close()}
+  if(e.key==='Enter')menu.querySelector('.nu-col a:not([hidden])')?.click()
+ };
+ byId('nu-top').onclick=()=>{window.scrollTo(0,0);bar.querySelector('a').focus({preventScroll:true})};
+ const prevKey='nu-curriculum-prev',currentPath=canonical(location.href);
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');
+  if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;
+  const to=canonical(a.href);
+  if(known[to]&&to!==currentPath){
+   try{sessionStorage.setItem(prevKey,JSON.stringify({to,from:currentPath,at:Date.now()}))}catch{}
+  }
+ });
+ if(key==='home')return;
+
+ // Same-project history only. A bookmark always has a safe parent.
+ const initial=back.href,defaultText=back.lastElementChild.textContent;
+ const quick=document.createElement('a');
+ quick.className='nu-quick';quick.textContent='← Back';quick.hidden=true;
+ byId('nu-browse').before(quick);
+ new IntersectionObserver(([entry])=>{
+   quick.hidden=entry.isIntersecting||scrollY<10;
+ },{rootMargin:'-54px 0px 0px'}).observe(back);
+ let from='';
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(prevKey)||'null');
+  if(saved&&saved.to===currentPath&&known[saved.from]&&Date.now()-saved.at<90000)from=saved.from;
+  sessionStorage.removeItem(prevKey);
+  if(history.state?.nuFrom)from=history.state.nuFrom;
+  if(from)history.replaceState({...history.state,nuFrom:from},'');
+ }catch{}
+ function previous(){
+  const api=window.navigation;
+  if(api?.currentEntry&&api.currentEntry.index>=0){
+   const entry=api.entries()[api.currentEntry.index-1];
+   const f=canonical(entry?.url);
+   return known[f]?{file:f,url:entry.url}:null
+  }
+  const f=from||canonical(document.referrer);
+  return history.length>1&&known[f]?{file:f,url:new URL(f,root).href}:null
+ }
+ let activeView='';
+ const stamp=(evt)=>{
+  const inside=window.__portalCanBack?.(),prior=previous();
+  const here=inside||prior?.file===currentPath;
+  const txt=here?'Back':prior?'Back to '+known[prior.file]:defaultText;
+  back.lastElementChild.textContent=txt;
+  back.href=prior?.url||initial;
+  back.setAttribute('aria-label',txt);
+  quick.href=back.href;
+  quick.setAttribute('aria-label',txt);
+  quick.title=txt;
+  if(evt?.detail?.label)activeView=evt.detail.label;
+  const trail=byId('nu-view'),label=(key==='clusters'&&activeView)||document.querySelector('header button[aria-current="page"]')?.textContent||activeView;
+  if(label)trail.textContent=' / '+label;
+  if(['ms','courses','brief'].includes(key)&&label)document.title=label+' · '+known[currentPath]+' · Northeastern';
+ };
+ for(const link of [back,quick])link.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(window.__portalCanBack?.()){e.preventDefault();window.__portalBack();return}
+  if(previous()){e.preventDefault();history.back()}
+ });
+ window.addEventListener('portalstate',stamp);
+ window.addEventListener('pageshow',()=>stamp());
+ window.addEventListener('popstate',()=>queueMicrotask(()=>stamp()));
+ window.addEventListener('hashchange',()=>stamp());
+ stamp();
+ if(key==='brief'){
+  const mast=document.querySelector('header .mast');
+  mast.querySelector('.brand').textContent='Leadership briefing';
+  mast.querySelectorAll('.small').forEach(el=>el.hidden=true);
+  const rename={courses:'Course priorities',ms:'MS priorities'};
+  for (const [id,name] of Object.entries(rename))document.querySelector('header [data-tab="'+id+'"]').textContent=name;
+  document.querySelector('footer span').textContent='Northeastern University · 13 December 2026 · Catalog evidence';
+  stamp()
+ }
+ if(key==='clusters'){
+  document.querySelector('header .strip').prepend(document.querySelector('header h1'));
+ }
+ // Open the requested record even when a long queue precedes it on mobile.
+ if(['brief','courses','ms'].includes(key)&&location.hash.includes('?')){
+  const nav=performance.getEntriesByType('navigation')[0];
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const dest=key==='brief'?document.querySelector('#results>details[open]'):
+    ['pair','program','course','case'].some(k=>params.has(k))&&innerWidth<=740?byId('evidence'):null;
+  if(dest&&(!nav||nav.type==='navigate'))requestAnimationFrame(()=>{
+   if(scrollY===0&&dest.getBoundingClientRect().top>innerHeight*.65)dest.scrollIntoView({block:'start'})
+  });
+ }
+ if(!['brief','courses','ms','clusters','mapper','agreement','executive'].includes(key)){
+  const header=document.querySelector('header');
+  for(const a of document.querySelectorAll('a[href="index.html"]')){
+   if(a.classList.contains('brand')||a.closest('#nu-menu,#nu-end,.nu-bar,#nu-trail'))continue;
+   if(a.textContent.trim().toLowerCase()==='project home'||a.textContent.trim().toLowerCase()==='project guide'){
+    a.textContent='Topology guide';a.setAttribute('aria-label','Topology guide')
+   }
+  }
+  const title=header.querySelector('h1'),actions=header.querySelector('.top-actions,nav');
+  if(title){
+   const exports=[...actions.querySelectorAll('button,a[href$=".pdf"]')];
+   const sub=document.createElement('div');
+   sub.className='nu-title';sub.append(title,...exports);
+   const links=[
+    ['index.html','Guide'],['explorer.html','Program explorer'],['tda.html','Program TDA'],
+    ['semantic-comparison.html','Embeddings'],['course-explorer.html','Course explorer'],
+    ['course-comparison.html','Course TDA'],['course-filter-comparison.html','Course filter'],
+    ['methods.html','Methods'],['applied-math-curriculum.html','Applied Math']
+   ];
+   const list=document.createElement('div');list.className='nu-tabs';list.setAttribute('role','navigation');list.setAttribute('aria-label','Topology pages');
+   for(const [u,n]of links){
+    const a=document.createElement('a');a.href=u;a.textContent=n;
+    if(u===currentPath.split('/').at(-1))a.setAttribute('aria-current','page');
+    list.append(a)
+   }
+   if(key==='program'||key==='course'){
+    const jumps=document.createElement('span');jumps.className='nu-jump';
+    jumps.innerHTML='<a href="#complex-canvas">Jump to 3D</a><a href="#h2-features">β₂ evidence</a>';
+    sub.insertBefore(jumps,exports[0])
+   }
+   const menu=document.createElement('select');
+   menu.className='nu-switch';menu.setAttribute('aria-label','Choose a topology page');
+   for(const a of list.children)menu.add(new Option(a.textContent,a.href,false,a.hasAttribute('aria-current')));
+   menu.addEventListener('change',()=>{location.assign(menu.value)});
+   window.addEventListener('pageshow',()=>{menu.value=list.querySelector('[aria-current]').href});
+   header.replaceChildren(sub,list,menu);
+  }else{
+   const brand=header.querySelector('.brand');
+   brand.textContent='Topology guide';brand.setAttribute('aria-label','Topology guide');
+   const local=header.querySelector('.header-nav a[href="index.html"]');local?.remove();
+   const add=(text,path)=>{const a=document.createElement('a');a.href=path;a.textContent=text;actions.append(a)};
+   if(key==='math'){add('MS review','../ms-review/index.html#applied-math');add('Cluster analysis','../clustering/index.html#applied-math')}
+   if(key==='model')add('Clustering methods','../clustering/index.html#methods');
+  }
+ }
+})();
+
+
+</script><!--/NUPORTAL--></body>
+</html>

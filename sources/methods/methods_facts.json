@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "project": {
+    "catalog_edition": "2026-2027",
+    "snapshot_date": "2026-10-05",
+    "historical_pdf_edition": "2025-2026",
+    "historical_courses_enter_current_models": false,
+    "programs": 133,
+    "degrees": {
+      "MS": 94,
+      "PhD": 39
+    },
+    "original_courses": 1880,
+    "filtered_courses": 1773,
+    "initially_empty_program_menus": 4,
+    "course_number_rule": ">5000"
+  },
+  "tfidf": {
+    "parameters": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 0.9,
+      "sublinear_tf": true,
+      "smooth_idf": true,
+      "use_idf": true,
+      "norm": "l2",
+      "lowercase": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "course_corpus_documents": 1880,
+    "program_corpus_documents": 133,
+    "separate_corpora": true,
+    "catalog_boilerplate_stopwords": [
+      "boston",
+      "campus",
+      "campuses",
+      "college",
+      "complete",
+      "course",
+      "courses",
+      "credit",
+      "credits",
+      "degree",
+      "degrees",
+      "doctoral",
+      "education",
+      "faculty",
+      "graduate",
+      "hours",
+      "learn",
+      "learning",
+      "master",
+      "masters",
+      "ms",
+      "northeastern",
+      "offers",
+      "online",
+      "opportunities",
+      "opportunity",
+      "phd",
+      "professional",
+      "program",
+      "programs",
+      "required",
+      "requirements",
+      "school",
+      "semester",
+      "student",
+      "students",
+      "studies",
+      "study",
+      "undergraduate",
+      "university"
+    ],
+    "total_stopword_count": 358,
+    "term_frequency": "1 + ln(n_dt) for positive counts, otherwise 0",
+    "text_idf": "1 + ln((D+1)/(df_t+1))",
+    "row_normalization": "L2; zero rows remain zero"
+  },
+  "semantic": {
+    "model": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "dimensions": 768,
+    "chunking": {
+      "max_model_tokens": 384,
+      "content_tokens_per_chunk": 320,
+      "stride": 320,
+      "overlap": 0,
+      "chunk_boundary": "contiguous tokenizer IDs, no decode/re-tokenize",
+      "pooling": "Attention-mask mean pooling inside MPNet; L2-normalize each chunk. Token-count-weighted sum of chunk vectors, then L2-normalize document.",
+      "truncated_tokens": 0,
+      "chunk_count": 2270,
+      "token_count": 292015,
+      "course_documents_longer_than_default": 0,
+      "program_documents_longer_than_default": 69
+    },
+    "preprocessing": "Same source title+description and merged overview, same original clean() removing course-code strings, URLs/email, and prerequisite/corequisite suffixes. Semantic input retains grammatical stop words; original TF-IDF additionally removes its specified stop words during vectorization.",
+    "program_course_pooling": "Unweighted sum of distinct unit course-document embeddings, followed by L2 normalization; same aggregation as the baseline.",
+    "cosine_handling": "Raw cosine, including negatives; only floating-point overshoot outside [-1,1] is corrected. No clipping at zero or affine shift. Self-distance zero by convention. Missing channels remain zero, without weight renormalization.",
+    "weights": {
+      "course_jaccard": 0.6,
+      "course_text": 0.25,
+      "program_text": 0.15
+    }
+  },
+  "program_similarity": {
+    "incidence_weight": "w_c = 1 + ln((N+1)/(f_c+1))",
+    "weighted_jaccard": "sum weights in intersection / sum weights in union; empty union = 0",
+    "course_pooling": "unit(sum of distinct unit course document vectors), unweighted",
+    "weights": {
+      "course_jaccard": 0.6,
+      "course_text": 0.25,
+      "program_text": 0.15
+    },
+    "formula_domain": "Distinct program pairs; stored self-distance = 0 by convention",
+    "missing_channels": "zero with no weight renormalization",
+    "illustrative_example": {
+      "J": 0.4,
+      "C": 0.7,
+      "P": 0.6,
+      "similarity": 0.505,
+      "distance": 0.495
+    }
+  },
+  "course_similarity": {
+    "formula": "1 minus individual-course text cosine",
+    "uses_program_mixture": false,
+    "negative_cosines_retained": true,
+    "metric_assumed": false,
+    "self_distance": 0
+  },
+  "filtrations": {
+    "witnessed": "all vertices at0; supported nonsingletons at1/q, unsupported absent; terminal held constant after1",
+    "flag": "all vertices at0; nonsingleton enters atmax edge dissimilarity",
+    "rank": "upper empirical CDF over all pair distances; exact ties simultaneous",
+    "density": "ceil(rho*M)-th smallest distance inclusive, retaining ties",
+    "support_requires_course_multiplicity": true,
+    "coefficient_field": "F2",
+    "static_nerve_vertices": 129,
+    "static_nerve_implies_support_persistence_equivalence": false
+  },
+  "coverage": {
+    "original": {
+      "vertices": 1880,
+      "pairs": 1766260,
+      "density_requested": 0.02,
+      "admitted_edges": {
+        "baseline": 35326,
+        "semantic": 35327
+      },
+      "rank_parameter_max": {
+        "baseline": 0.02000045293444906,
+        "semantic": 0.02000101910251039
+      },
+      "raw_parameter_max": {
+        "baseline": 0.930401524341898,
+        "semantic": 0.5093718527202955
+      },
+      "all_degrees_exact_in_window": true,
+      "full_range_H0_exact": true,
+      "full_range_global_higher_homology_claimed": false,
+      "focused_applied_math_courses": 58,
+      "focused_full_range_all_degrees": true
+    },
+    "filtered": {
+      "vertices": 1773,
+      "pairs": 1570878,
+      "density_requested": 0.02,
+      "admitted_edges": {
+        "baseline": 31418,
+        "semantic": 31418
+      },
+      "rank_parameter_max": {
+        "baseline": 0.020000280098136203,
+        "semantic": 0.020000280098136203
+      },
+      "raw_parameter_max": {
+        "baseline": 0.931110868601298,
+        "semantic": 0.512536746156051
+      },
+      "all_degrees_exact_in_window": true,
+      "full_range_H0_exact": true,
+      "full_range_global_higher_homology_claimed": false,
+      "focused_applied_math_courses": 56,
+      "focused_full_range_all_degrees": true
+    }
+  },
+  "filter": {
+    "removed_courses": 107,
+    "title_rules": [
+      "\\bspecial\\s+topics?\\b",
+      "\\bpractic(?:um|a)\\b",
+      "\\bcapstone\\b"
+    ],
+    "retained_distances": "exact original principal submatrix",
+    "refit_or_reembedding": false,
+    "fixed_raw_threshold_induced_subcomplex": true
+  },
+  "applied_math": {
+    "original_sources": 58,
+    "filtered_sources": 56,
+    "original_external_targets": 1822,
+    "filtered_external_targets": 1717,
+    "complete_original_pairs": 105676,
+    "top_k": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "filter_before_ranking": true,
+    "external_boundary": "outside entire original58-course menu",
+    "per_source_order": "distance ascending, then target code; exact k without tie expansion",
+    "overlay_changes_complex": false
+  },
+  "visualization": {
+    "PCA": "PCA of centered unit semantic course embeddings, three components",
+    "explained_variance_ratio": [
+      0.05925282314233114,
+      0.05236816413943909,
+      0.03740848746186322
+    ],
+    "variance_retained_three_components": 0.14902947474363346,
+    "coordinates_shared": true,
+    "render_limits": {
+      "edges": 6000,
+      "triangles": 600,
+      "labels": 40,
+      "facet_page": 50
+    },
+    "drawing_limits_change_statistics": false
+  },
+  "references": [
+    {
+      "title": "scikit-learn TF-IDF conventions",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html"
+    },
+    {
+      "title": "Pinned MPNet model family",
+      "url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2"
+    },
+    {
+      "title": "GUDHI SimplexTree and edge collapse",
+      "url": "https://gudhi.inria.fr/python/latest/simplex_tree_ref.html"
+    },
+    {
+      "title": "GUDHI bottleneck distance",
+      "url": "https://gudhi.inria.fr/python/latest/bottleneck_distance_user.html"
+    },
+    {
+      "title": "Zomorodian and Carlsson, Computing Persistent Homology",
+      "url": "https://geometry.stanford.edu/lgl_2024/papers/zc-cph-05/zc-cph-05.pdf"
+    }
+  ],
+  "source_sha256": {
+    "analysis/build_complex.py": "34d9e96bdfaf18f688679b48dcf769be3e8c8315d594fc52c54ca6af7ae40e46",
+    "analysis/semantic/embed_descriptions.py": "bb91d0d72ec91bccf5c1d31cef3c87245ae4b003fff0190317bb32ddb709a857",
+    "analysis/semantic/compare_distances.py": "4add9670ae79ce85d9f514ee2f43d52496cf019f3bec4be7a15cb332ee303881",
+    "analysis/semantic/topology_compare.py": "7ad3bda53654460dc1f80740b14aa7754e59ea6bf41469c17371f013c1414670",
+    "analysis/tda/witnessed_tda.py": "89277ce9dd2789ef3f72138441017ad21e8e9b1109c9f672f2b7648a271d209f",
+    "analysis/tda/flag_tda.py": "a15fecb3caa8ad47c19d2560975005428b40bea41d8709bf7486498bee5af4fa",
+    "analysis/course_tda/ph_worker.py": "dd3d2c1b6ec5873e3e134150838d8068aca97330000cf0f700f5456739b90f7f",
+    "analysis/course_filtered/ph_worker.py": "8075f97eab5ccb75cce9b6abbc3133ad21c39de641c7577abfb740722f39e75d",
+    "analysis/course_filtered/prepare_inputs.py": "31b49802868f05438b71c0ccbacbe3f4e1389add4f1fc318fb512da939161fcb",
+    "analysis/course_explorer/prepare_geometry.py": "bd33c14341b2a49a4268217d9ae4fc525372a767e04cfbfc57b9b828a0fe96df",
+    "analysis/course_explorer/prepare_applied_math.py": "738801649dfb0df851849da29d8c8c4f6acebfa86cbf35506ef850e9e485a069",
+    "analysis/course_explorer/build_explorer.py": "2172a12aaadc04f829122fb672ca9bf58c424f7631e1cc6a99b856b0a6455559",
+    "output/northeastern-complex/programs.json": "89cee398d91c43c9737bf4d21e9798308bbe9040cb8ee87600eaf7421dcb64c3",
+    "output/northeastern-complex/summary.json": "30e4329400a591bc2729d42209191b347bb2f79211f0468dc3f6d885fc138e80",
+    "output/northeastern-complex/semantic/embedding_metadata.json": "76181b2e7feda090823d5f16b9036faaed68814b2e3e95710443207a9dfad192",
+    "output/northeastern-complex/tda/witnessed_summary.json": "a336d01e92b0b1c8c810cfdeef1d0bd5fa0bedc7301b642ad8b12a88c3496668",
+    "output/northeastern-complex/course-tda/topology_comparison.json": "f2d138ac7bfca8059f56586bcdc3821e46aa16352ba156ad24f71bddc9c0bc46",
+    "output/northeastern-complex/course-filtered/topology_comparison.json": "3ea943674d402344c58da352688ef36786754b921b5d9b0171891d510861644a",
+    "output/northeastern-complex/course-explorer/overview.json": "1ca01b849c2396672f2539dfa36fa6cc89ba76e5268c51e1eb69117a3b965272",
+    "output/northeastern-complex/course-explorer/applied-math.json": "103cc4b50e98562d27afd1cbe57dce5a6b834d7ecbefbb2282bd12849a258a8a",
+    "output/northeastern-complex/course-filtered/exclusion_manifest.json": "7932111464816caba43fca744123f1161dac2f2c00a20cef27b7ac574632cf3c",
+    "analysis/h2_features/program_features.py": "a6db4d6d004a74e839685898810c7b36e31bbf1325d84eb49b588a0303e908e1",
+    "analysis/h2_features/course_features.py": "9918c4ecae81f19c8b9fe1ab20317268c99a32b701fdf3f4b6c16c8864aa2a74",
+    "analysis/h2_features/independent_verify.py": "e27abe64ccc7eb8057b00c07a3899acd50c06a8521442ab8407d23cef1976207",
+    "analysis/h2_ui/build_panel.py": "2982244e4794971ad234cde2f93fafb8c48b65daa52af809d267abedf7efdcf7",
+    "analysis/h2_ui/h2_panel.html": "1fac76d126aa7e77748f86bcf1ed4447aab9fb9e801ac13123c4a072149052f8",
+    "output/northeastern-complex/h2-features/program_features.json": "f2c5ade0004e3369b6261a3290005d384a1e0bf857c8dcd4f5ecbae21485251f",
+    "output/northeastern-complex/h2-features/course_features.json": "7c2be3456315a57a55e0e963f67121c6ea126dfce4342ba278e23831516129d5",
+    "analysis/graduate_topology/embeddings.py": "9fe3f5cc7597afc9c36c2c1f4b18c1737c32a689887d1fb75294561518bc8bc2"
+  },
+  "actual_h2_features": {
+    "coefficient_field": "F2",
+    "program_snapshots": 13,
+    "program_representatives": 267,
+    "course_snapshots": 12,
+    "course_representatives": 18,
+    "representative_type": "Static noncanonical original-vertex triangle cycles, not assigned persistence generators.",
+    "validation": "Zero boundary and nonboundary in the declared full ambient complex; exact boundary reduction or cocycle certificates.",
+    "applied_math_necessity": "Claimed only with a relative cocycle/deletion-image proof or a forced triangle containing an Applied Math course. Focused course scope is explicit.",
+    "basis_coverage": "Complete program H2 bases at selected snapshots; course global examples are selected representatives, not complete bases or claims of mutual independence.",
+    "drawing": "Combinatorial/spectral graph layout projected onto the screen; not similarity-distance geometry."
+  }
+}

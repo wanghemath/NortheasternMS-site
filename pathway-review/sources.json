@@ -1,0 +1,245 @@
+{
+  "scope": {
+    "courseNumberFilter": ">5000",
+    "asOf": "2026-12-13",
+    "coursePairs": 9,
+    "programs": 85,
+    "pairs": 3570,
+    "within": 14,
+    "crossFixed": 5,
+    "crossOptions": 23,
+    "coursePages": 76,
+    "msAffected": 23,
+    "listedCodes": 1675,
+    "listedAcrossUnits": 506,
+    "fixedPairs": 25,
+    "fixedOverlap8": 8,
+    "mergerScreen": 0
+  },
+  "units": [
+    {
+      "name": "Engineering",
+      "total": 23,
+      "universal": 12,
+      "within": 4,
+      "fixed": 4,
+      "choice": 11,
+      "programs": [
+        "Advanced and Intelligent Manufacturing",
+        "Bioengineering",
+        "Chemical Engineering",
+        "Civil Engineering",
+        "Climate Science and Engineering",
+        "Data Analytics Engineering",
+        "Data Architecture and Management",
+        "Electrical and Computer Engineering",
+        "Energy Systems",
+        "Engineering Management",
+        "Engineering and Public Policy",
+        "Environmental Engineering",
+        "Industrial Engineering",
+        "Information Systems",
+        "Internet of Things",
+        "Mechanical Engineering",
+        "Pharmaceutical Engineering",
+        "Product Development",
+        "Semiconductor Engineering",
+        "Software Engineering Systems",
+        "Sustainability Engineering Leadership",
+        "Sustainable Building Systems",
+        "Wireless and Network Engineering"
+      ],
+      "impact": [
+        "Bioengineering",
+        "Chemical Engineering",
+        "Civil Engineering",
+        "Data Analytics Engineering",
+        "Data Architecture and Management",
+        "Electrical and Computer Engineering",
+        "Engineering Management",
+        "Industrial Engineering",
+        "Information Systems",
+        "Internet of Things",
+        "Mechanical Engineering",
+        "Pharmaceutical Engineering",
+        "Semiconductor Engineering",
+        "Software Engineering Systems"
+      ]
+    },
+    {
+      "name": "Health Sciences",
+      "total": 16,
+      "universal": 16,
+      "within": 5,
+      "fixed": 4,
+      "choice": 5,
+      "programs": [
+        "Applied Behavior Analysis",
+        "Applied Educational Psychology",
+        "Applied Psychology",
+        "Biomedical Science",
+        "Counseling Psychology",
+        "Health Data Analytics",
+        "Health Informatics",
+        "Human Movement and Rehabilitation Sciences",
+        "Medicinal Chemistry and Drug Discovery",
+        "Nursing",
+        "Nursing Leadership",
+        "Pharmaceutics and Drug Delivery",
+        "Pharmacology",
+        "Physician Assistant",
+        "Precision Health",
+        "Speech-Language Pathology"
+      ],
+      "impact": []
+    },
+    {
+      "name": "Science",
+      "total": 10,
+      "universal": 8,
+      "within": 0,
+      "fixed": 0,
+      "choice": 11,
+      "programs": [
+        "Applied Mathematics",
+        "Bioinformatics",
+        "Biotechnology",
+        "Cell and Gene Therapies",
+        "Chemistry",
+        "Environmental Science and Policy",
+        "Marine Biology",
+        "Mathematics",
+        "Nanomedicine",
+        "Physics"
+      ],
+      "impact": [
+        "Cell and Gene Therapies",
+        "Nanomedicine"
+      ]
+    },
+    {
+      "name": "Professional Studies",
+      "total": 8,
+      "universal": 8,
+      "within": 1,
+      "fixed": 0,
+      "choice": 0,
+      "programs": [
+        "Commerce and Economic Development",
+        "Corporate and Organizational Communication",
+        "Global Studies and International Relations",
+        "Human Resources Management",
+        "Nonprofit Management",
+        "Organizational Leadership",
+        "Project Management",
+        "Regulatory Affairs"
+      ],
+      "impact": []
+    },
+    {
+      "name": "Arts, Media and Design",
+      "total": 7,
+      "universal": 7,
+      "within": 0,
+      "fixed": 1,
+      "choice": 0,
+      "programs": [
+        "Arts Administration and Cultural Entrepreneurship",
+        "Experience Design",
+        "Game Science and Design",
+        "Information Design and Data Visualization",
+        "Media Advocacy",
+        "Media Innovation and Data Communication",
+        "Media, Technology, and Ethics"
+      ],
+      "impact": []
+    },
+    {
+      "name": "Interdisciplinary",
+      "total": 7,
+      "universal": 5,
+      "within": 0,
+      "fixed": 1,
+      "choice": 5,
+      "programs": [
+        "Artificial Intelligence",
+        "Complex Network Analysis",
+        "Data Science",
+        "Extended Realities",
+        "Product Management",
+        "Robotics",
+        "Statistics"
+      ],
+      "impact": [
+        "Product Management",
+        "Robotics"
+      ]
+    },
+    {
+      "name": "Business",
+      "total": 6,
+      "universal": 5,
+      "within": 2,
+      "fixed": 0,
+      "choice": 0,
+      "programs": [
+        "Accounting",
+        "Business Analytics",
+        "Finance",
+        "International Management",
+        "Management",
+        "Quantitative Finance"
+      ],
+      "impact": [
+        "Finance",
+        "Management",
+        "Quantitative Finance"
+      ]
+    },
+    {
+      "name": "Social Sciences and Humanities",
+      "total": 6,
+      "universal": 5,
+      "within": 2,
+      "fixed": 0,
+      "choice": 10,
+      "programs": [
+        "Applied Quantitative Methods and Social Analysis",
+        "Criminology and Criminal Justice",
+        "Economics",
+        "Resilience Studies",
+        "Urban Informatics",
+        "Urban Planning and Policy"
+      ],
+      "impact": [
+        "Criminology and Criminal Justice",
+        "Economics"
+      ]
+    },
+    {
+      "name": "Khoury",
+      "total": 2,
+      "universal": 2,
+      "within": 0,
+      "fixed": 0,
+      "choice": 4,
+      "programs": [
+        "Computer Science",
+        "Cybersecurity"
+      ],
+      "impact": []
+    }
+  ],
+  "sha256": {
+    "output/course-review/summary.json": "f76cd9fa6ef8f49d3114e56e4984390c9fb18a475c53e43c60e8c5118f2cd518",
+    "output/ms-review/summary.json": "e1a8e3509ec3a6ad1ab5afc9909f42fe2e7a0259d65593ed218fa4e0d60e12ef",
+    "output/ms-review/programs.csv": "c23d0fbede1573d5a4a10bd7786e77b8c40e62312782f1ef49b93b774e524661",
+    "output/ms-review/routes.csv": "2695c25f7f432ed514ada06c6cc7d073bfe64b6ca9900fd9b149a091b160f9d7",
+    "output/ms-review/course-roles.csv": "3486c32b6e1d52a4d4f0918cc9413d9e526888890b4a170cda25e125f1ed526b",
+    "output/ms-review/review-worksheet.csv": "07d06dd2e52dec9066ca8dd5b221f222cc47ebc891e2a7c9bf03e0db005b5fc7",
+    "output/ms-review/screened-pairs.csv": "fd1f7cfd1fced2ff22ad074a046edfff4ae061950701a740030c6e3184626d87",
+    "output/ms-review/pairs.csv": "02b7bac84489c684d4716ab5a8e80972bfa09c3471a76abb7428b1e01c7bb854",
+    "output/course-review/01-review.csv": "74486a35a59875d6b35ce8bd3b921fd99a023080d6ee55dd534f1fb4c028b55b",
+    "output/course-review/05-program-links.csv": "8e0e3a1a57e5ec3395a765c2c6e59574684b3bc9168a8bfef516360d09e73fa1"
+  }
+}

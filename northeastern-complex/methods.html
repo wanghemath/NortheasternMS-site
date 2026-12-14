@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The mathematical definitions, representations, filtrations, and computational scope behind Northeastern graduate curriculum simplicial complexes.">
+<title>Methods & mathematical model · Northeastern curriculum analysis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23be1232'/%3E%3Ctext x='16' y='24' font-family='Georgia' font-size='26' font-weight='bold' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#172b40;--muted:#4e6172;--red:#b51232;--teal:#006b78;--paper:#f7f7f3;--line:#d7dfdf;--gold:#e5bd5d;--bluewash:#edf3f4}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.formula:focus-visible{outline:3px solid #9b6b14;outline-offset:5px;border-radius:2px}button,input{font:inherit}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-1px}h1{font-size:clamp(2.5rem,4.4vw,3.8rem);line-height:1.12}h2{font-size:2rem;line-height:1.25}h3{font-size:1.15rem;line-height:1.4}button{cursor:pointer}code{font-size:.92em;overflow-wrap:anywhere}.skip{position:absolute;top:8px;left:14px;padding:9px 14px;background:var(--ink);color:#fff;transform:translateY(-160%);z-index:5}.skip:focus{transform:none}.site-header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-width:1320px;margin:auto;padding:21px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;gap:17px;align-items:center;color:var(--ink);text-decoration:none}.mark{font-family:Georgia,serif;font-size:35px;font-weight:700;line-height:1;color:var(--red)}.brand-title{font-size:1rem;line-height:1.3;font-weight:650}.brand-sub{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}.header-nav{display:flex;flex-wrap:wrap;gap:12px 25px;font-size:.9375rem}.header-nav a{color:var(--ink)}.wrap{max-width:1252px;margin:auto;padding:0 34px}.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}.eyebrow{font-size:.875rem;font-weight:650;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal)}.hero h1{margin:15px 0 21px;max-width:900px}.hero-copy{font-size:1.1875rem;color:var(--muted);max-width:920px}.hero-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:1rem;font-weight:600}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:54px;padding:40px 0 60px}.toc{position:sticky;top:24px;align-self:start;font-size:.9375rem;max-height:calc(100vh - 48px);overflow:auto}.toc-title{font-size:.875rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:650;margin-bottom:14px}.toc a{display:block;color:var(--ink);padding:8px 12px;border-left:2px solid var(--line);text-decoration:none;line-height:1.4}.toc a:hover,.toc a:focus-visible{background:#e9eff0;border-left-color:var(--teal)}.toc .demo-link{color:var(--teal);font-weight:650;margin-bottom:13px;border-color:var(--teal)}.mobile-toc{display:none}.article{min-width:0}.method-section{padding:42px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:24px}.method-section h2{margin:0 0 21px}.method-section h3{margin:26px 0 10px}.method-section p{margin:13px 0;max-width:78ch}.method-section p,.method-section li{font-size:1rem}.method-section ul,.method-section ol{padding-left:25px;margin:16px 0}.method-section li+li{margin-top:7px}.formula{background:#fff;border:1px solid var(--line);border-left:3px solid #7d9fa6;padding:18px 22px;margin:21px 0;overflow-x:auto;max-width:100%;border-radius:0 6px 6px 0}.formula math{font-size:1.17rem;line-height:1.6}.formula p,.formula .caption{font-size:1rem;color:var(--muted);margin:12px 0 0}.formula-label{font-size:.875rem;font-weight:650;color:var(--teal);margin-bottom:12px}math[display="block"]{display:inline math;padding:6px 0;text-align:left}.note,.scope-note,.definition{background:var(--bluewash);border-left:3px solid var(--teal);padding:17px 21px;margin:22px 0}.note p:first-child,.scope-note p:first-child,.definition p:first-child{margin-top:0}.note p:last-child,.scope-note p:last-child,.definition p:last-child{margin-bottom:0}.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:1rem;margin:18px 0}th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:650;background:#edf3f4}caption{text-align:left;font-weight:650;margin-bottom:10px}.glossary{display:grid;grid-template-columns:auto 1fr;gap:10px 20px}.glossary dt{font-weight:650}.glossary dd{margin:0}.references{font-size:1rem;overflow-wrap:anywhere}.demo{padding:29px;background:#fff;border:1px solid #bfd0d4;border-radius:9px;scroll-margin-top:24px}.demo h2{margin:9px 0 15px}.demo-intro{color:var(--muted);margin-bottom:23px}.demo-grid{display:grid;grid-template-columns:minmax(230px,.95fr) minmax(240px,1.05fr);gap:26px}.demo-visual{margin:0;background:var(--bluewash);border:1px solid var(--line);border-radius:6px;align-self:start}.demo-visual svg{display:block;width:100%;height:auto}.demo-visual figcaption{font-size:.875rem;color:var(--muted);padding:0 17px 17px;line-height:1.55}.demo-controls label{display:block;font-weight:650;margin-bottom:4px}.threshold-line{display:flex;justify-content:space-between;align-items:center;gap:12px}.threshold-value{font-family:Georgia,serif;font-size:1.85rem;line-height:1.2;color:var(--teal);font-variant-numeric:tabular-nums}.range{display:block;width:100%;margin:18px 0 3px;accent-color:var(--teal);height:28px;cursor:pointer}.range-ticks{display:flex;justify-content:space-between;font-size:.875rem;color:var(--muted)}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0}.preset{background:#fff;border:1px solid #94a9b0;border-radius:4px;color:var(--ink);padding:7px 10px;font-size:.875rem;line-height:1.5}.preset:hover,.preset[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.regime{font-size:1.125rem;font-weight:650;margin-bottom:7px}.regime-text{font-size:1rem;color:var(--muted)}.betti-stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0 15px;padding:13px 0;gap:16px}.betti-stat span{display:block;font-size:.875rem;min-height:2.8em;line-height:1.4}.betti-stat strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;line-height:1.2}.face-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;font-size:.875rem;margin:10px 0}.face-counts div{background:#f3f6f6;text-align:center;padding:7px 3px}.face-counts strong{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}.demo-note{font-size:.875rem;color:var(--muted);margin-top:12px}.barcode{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}.barcode h3{font-size:1.05rem}.barcode svg{width:100%;height:auto;display:block;margin:8px 0 2px}.barcode-ticks{display:flex;justify-content:space-between;padding:0 5.94%;font-size:.875rem;color:var(--muted)}.barcode p{font-size:1rem;color:var(--muted);margin-top:9px}.demo details{margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650;color:var(--teal)}.demo details p{font-size:1rem;margin-top:12px}.distance-table{font-size:.9375rem;text-align:center}.distance-table th,.distance-table td{text-align:center;padding:7px}.vector-list{font-family:Georgia,serif;font-size:1.1rem;line-height:1.9;color:var(--ink);margin:12px 0}.state-node{fill:#fff;stroke:#365969;stroke-width:3}.state-edge{stroke:#006b78;stroke-width:3;stroke-linecap:round}.state-face{fill:#c7b06a;fill-opacity:.2;stroke:none}.footer{background:#fff;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}.footer-inner{max-width:1252px;margin:auto;padding:24px 34px;display:flex;justify-content:space-between;gap:30px}.footer a{white-space:nowrap}noscript{display:block;padding:15px;border:1px solid #b51232;margin-bottom:20px}.content-end{padding-top:30px;color:var(--muted)}.formula-help{display:none;color:var(--muted);font-size:.875rem;margin:0 0 22px}.implementation-sources{border:1px solid var(--line);background:#fff;border-radius:6px;padding:17px 21px;margin-top:30px}.implementation-sources p{margin:13px 0}.implementation-sources ul{padding-left:23px;margin:12px 0 0}.implementation-sources li+li{margin-top:7px}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:30px}.demo{padding:23px}.demo-grid{grid-template-columns:1fr}.demo-visual{max-width:400px;justify-self:center;width:100%}.demo-controls{width:100%}}@media(max-width:760px){.header-inner{padding:18px 22px;align-items:flex-start}.header-nav{max-width:210px;justify-content:flex-end;gap:7px 16px;font-size:.875rem}.wrap{padding:0 23px}.hero{padding:38px 0 29px}.hero-copy{font-size:1.0625rem}.hero-links{gap:12px 20px}.layout{display:block;padding:25px 0 40px}.toc{display:none}.mobile-toc{display:block;border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 16px;margin-bottom:23px}.formula-help{display:block}.mobile-toc nav{padding-top:13px;display:grid;gap:11px}.mobile-toc a{font-size:.9375rem}.method-section{padding:31px 0}.demo{padding:22px}.demo-grid{gap:23px}.demo h2,.method-section h2{font-size:1.85rem}.glossary{grid-template-columns:1fr;gap:6px}.glossary dd{margin-bottom:12px}.footer-inner{padding:23px;display:block}.footer a{display:inline-block;margin-top:12px}.formula{padding:14px 16px}.formula math{font-size:1.05rem}}@media(max-width:480px){.header-inner{padding:17px 20px;gap:16px}.brand{gap:12px}.brand-title{font-size:.9375rem}.mark{font-size:31px}.header-nav{max-width:130px;display:block;line-height:1.6}.header-nav a{display:block;margin-bottom:5px}.wrap{padding:0 20px}.hero h1{font-size:2.5rem}.demo{padding:19px 16px}.demo-grid{grid-template-columns:minmax(0,1fr)}.demo-visual figcaption{padding:0 13px 14px}.face-counts{gap:4px;font-size:.875rem}.formula{padding:12px}.note,.scope-note,.definition{padding:15px}.threshold-value{font-size:1.6rem}h2{font-size:1.85rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#complex-demo{cursor:grab;touch-action:none}#complex-demo.rotating{cursor:grabbing}#complex-demo:focus-visible{outline:3px solid #9b6b14;outline-offset:3px}.projection-tools{padding:0 14px 14px;display:flex;gap:12px;align-items:center}.projection-tools p{font-size:.875rem;line-height:1.5;color:var(--muted)}.projection-tools button{flex-shrink:0}.demo-model-note{font-size:1rem;margin-top:24px;border-left:3px solid var(--teal);padding:13px 17px;background:var(--bluewash)}.barcode-legend{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:1rem;margin-top:12px}.barcode-legend span:first-child strong{color:#006b78}.barcode-legend span:last-child strong{color:#80571d}.barcode-scene{position:relative}.barcode-row-label{position:absolute;left:0;font-size:1rem;font-weight:650;transform:translateY(-50%)}.row-h1{top:24.2857%;color:#006b78}.row-h2{top:55.7143%;color:#80571d}
+</style>
+<!--NUPORTAL:css--><style>/* Shared reading and exploration controls. Kept inline for offline use. */
+:root{--nu-ink:#152f39;--nu-mute:#50636c;--nu-teal:#00675f;--nu-line:#cfdbda;--nu-wine:#a6142e;--nu-paper:#f7f7f3;--nu-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--nu-display:Georgia,"Times New Roman",serif;scroll-padding-top:74px}
+.nu-bound{box-sizing:border-box;width:min(93%,1440px);margin-inline:auto}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog){font:normal 14px/1.4 var(--nu-ui);letter-spacing:normal;color:var(--nu-ink);text-align:left;text-transform:none}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog) *{box-sizing:border-box}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog) :is(a,button){display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;font:inherit;font-weight:600;letter-spacing:normal;color:var(--nu-teal);text-transform:none;line-height:1.38;text-decoration:none;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;cursor:pointer;white-space:normal}
+:where(#nu-trail,#nu-menu,#nu-end,.nu-cross,.nu-title) :is(a,button):hover,a.nu-detail:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #d39323!important;outline-offset:3px}
+#nu-bar{background:var(--nu-ink);color:#fff;position:sticky;z-index:23;top:0;width:100%;box-shadow:0 1px 4px #152f3912}
+#nu-bar>.nu-bound,#nu-bar .nu-primary{display:flex;align-items:center}
+#nu-bar>.nu-bound{justify-content:space-between;min-height:58px;gap:16px}
+#nu-bar a.nu-brand{color:white;font:600 21px/1.2 var(--nu-display);letter-spacing:-.65px;gap:11px;white-space:nowrap}
+#nu-bar svg{display:block;width:auto;flex-shrink:0}
+#nu-bar .nu-primary{align-self:stretch;gap:clamp(4px,1vw,18px)}
+#nu-bar .nu-primary a{height:100%;position:relative;padding:0 9px;color:#dfebed;font-size:14px;white-space:nowrap}
+#nu-bar .nu-primary a[aria-current]{color:white}
+#nu-bar .nu-primary a:hover,#nu-bar #nu-browse:hover{background:#ffffff14;color:white}
+#nu-bar .nu-primary a[aria-current]:after{content:"";height:3px;background:#81d5c7;position:absolute;bottom:0;left:8px;right:8px}
+#nu-bar #nu-browse{padding:7px 12px;gap:8px;border:1px solid #ffffff63;color:white;border-radius:6px;font-size:13px;white-space:nowrap;justify-content:center}
+#nu-menu{width:min(910px,94vw);max-height:89vh;max-height:89dvh;overflow:auto;margin:auto;border:0;border-radius:12px;box-sizing:border-box;background:#fff;padding:22px 28px 28px;box-shadow:0 24px 68px #03182055;overscroll-behavior:contain}
+#nu-menu::backdrop{background:#071d27a6}
+#nu-menu:not([open]),#nu-menu [hidden]{display:none!important}
+html:has(#nu-menu[open]){overflow:hidden}
+#nu-menu .nu-menu-head{display:flex;justify-content:space-between;align-items:center}
+#nu-menu h2{font:600 30px/1.2 var(--nu-display);color:var(--nu-ink);margin:0;letter-spacing:-.7px}
+#nu-menu #nu-close{border:1px solid var(--nu-line);font-size:24px;height:36px;width:36px;justify-content:center;border-radius:6px;text-decoration:none}
+#nu-menu #nu-query{width:100%;font:16px var(--nu-ui);padding:9px 12px;height:42px;margin:15px 0 0;background:#fff;color:var(--nu-ink);border:1px solid #91a8a9;border-radius:5px;box-shadow:none}
+#nu-directory{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;margin-top:21px}
+#nu-menu h3{font:700 14px/1.4 var(--nu-ui);color:var(--nu-ink);margin:0 0 5px;border-bottom:1px solid var(--nu-line);padding:0 0 7px;letter-spacing:normal}
+#nu-menu .nu-col a{display:block;font-weight:500;padding:5px 0}
+#nu-menu .nu-col a:focus,#nu-menu .nu-col a:hover,#nu-close:hover{background:#ecf6f4}
+#nu-trail{display:flex;align-items:center;gap:20px;padding:10px 0;font-size:13px}
+#nu-trail .nu-back{flex:none;border:1px solid #bccfcd;padding:4px 11px;border-radius:5px;background:white;text-decoration:none;min-height:32px}
+#nu-trail .nu-back:hover{border-color:var(--nu-teal);background:#eef8f5}
+#nu-trail .nu-back span:first-child{font-size:19px;line-height:1}
+#nu-trail .nu-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:3px 9px;color:var(--nu-mute)}
+#nu-trail .nu-crumbs i{font-style:normal;color:#72878a}
+#nu-view:empty{display:none}
+#nu-trail .nu-period{margin-left:auto;color:var(--nu-mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+#nu-end{background:#fff;border-top:1px solid var(--nu-line)}
+#nu-end>.nu-bound,#nu-end .nu-related{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#nu-end>.nu-bound{padding-block:24px 32px}
+#nu-end .nu-related a{font-weight:500}
+#nu-end #nu-top{color:var(--nu-mute)}
+.nu-cross{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin:10px 0 13px;background:#eef6f4;border-left:3px solid #4b9c93;padding:8px 12px;grid-column:1/-1}
+.nu-cross a,a.nu-detail{font:600 13px/1.5 var(--nu-ui);color:var(--nu-teal);text-decoration:none}
+a.nu-detail{margin-left:6px}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header{border-top:0;box-shadow:none;background:#fff;border-bottom:1px solid var(--nu-line)}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.mast.kicker,.strip>.eyebrow,.mast .small[hidden]),body[data-nu="ms"] header .brand{display:none}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .wrap{padding-block:9px 0}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.between,.strip,.mast){padding-block:0;margin-block:0;gap:8px}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(h1,.mast .brand){font:600 clamp(23px,2.15vw,32px)/1.18 var(--nu-display);letter-spacing:-.7px;color:var(--nu-ink);margin:0}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.lede,.deck){margin:4px 0 0;max-width:none;font-size:14px;color:var(--nu-mute)}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(nav:not(.header-nav),.nu-tabs){display:flex;gap:5px 18px;flex-wrap:wrap;align-items:stretch;margin:7px 0 -1px;padding:0;overflow:visible}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement),body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font:600 14px/1.4 var(--nu-ui);letter-spacing:0;text-transform:none;background:transparent;color:#4b6269;border:0;border-bottom:3px solid transparent;margin:0;border-radius:0;padding:9px 1px 10px;box-shadow:none}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement)[aria-current],body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a[aria-current]{color:var(--nu-wine);border-bottom-color:currentColor}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement):hover,body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a:hover{color:var(--nu-teal);border-bottom-color:#6eb3ac}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top{display:block;min-height:0;padding:10px max(3.5%,calc((100% - 1440px)/2)) 0}
+body[data-nu="clusters"] :is(.nu-mapper,.nu-agreement){text-decoration:none}
+body[data-nu] .nu-title{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.nu-title h1{margin-right:auto!important}
+.nu-title .nu-jump{display:inline-flex;align-items:center;gap:15px}
+.nu-title>:is(button,a){border:1px solid var(--nu-line);border-radius:5px;padding:6px 11px}
+body[data-nu] .site-header .header-inner{min-height:0;padding-block:9px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+body[data-nu] .site-header .brand{font:600 21px/1.2 var(--nu-display);color:var(--nu-ink);letter-spacing:-.4px;white-space:nowrap}
+body[data-nu] .site-header .header-nav{flex-wrap:wrap;display:flex;gap:8px 18px;margin:0}
+body[data-nu] .site-header .header-nav a{font:600 14px/1.4 var(--nu-ui);color:var(--nu-teal)}
+body[data-nu] .toc{top:76px;max-height:calc(100vh - 92px)}
+body[data-nu="ms"] .left{top:70px}
+body[data-nu] .skip:focus{z-index:30}
+@media(max-width:1020px){
+ #nu-bar .nu-primary{gap:0}
+ #nu-bar .nu-primary a{font-size:13px;padding:0 7px}
+ #nu-bar a.nu-brand{font-size:19px;gap:7px}
+ #nu-bar #nu-browse{padding:6px 9px}
+ #nu-bar>.nu-bound{gap:6px}
+}
+@media(max-width:900px){
+ #nu-bar .nu-primary{display:none}
+ #nu-bar>.nu-bound{min-height:52px}
+ #nu-directory{grid-template-columns:repeat(2,1fr)}
+ #nu-trail{gap:10px}
+ #nu-trail .nu-period{display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(nav:not(.header-nav),.nu-tabs){gap:0 14px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement),body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a{font-size:13px;padding-block:7px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .strip{flex-wrap:wrap}
+ #nu-end .nu-related{order:3;width:100%;justify-content:flex-start}
+}
+@media(max-width:600px){
+ #nu-bar a.nu-brand{font-size:18px}
+ #nu-bar a.nu-brand svg{width:25px}
+ #nu-bar #nu-browse{font-size:12px;gap:5px}
+ #nu-menu{padding:15px 18px}
+ #nu-directory{grid-template-columns:1fr}
+ #nu-menu .nu-col a{font-size:15px;padding:7px 0}
+ #nu-trail{padding-block:7px;font-size:12px;flex-wrap:wrap}
+ #nu-trail .nu-back{padding:5px 8px}
+ #nu-trail .nu-crumbs>:is(a,i,#nu-view){display:none}
+ #nu-trail .nu-crumbs{margin-left:auto}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.deck,.lede){display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(h1,.mast .brand){font-size:22px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a,body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement){font-size:13px;min-height:36px}
+ body[data-nu] .nu-title{font-size:13px;gap:7px 12px}
+ body[data-nu] .nu-title h1{width:100%}
+ body[data-nu] .site-header .header-nav{gap:7px 14px}
+ #nu-end>.nu-bound{padding:18px 0 24px;gap:20px}
+}
+@media print{#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,a.nu-detail,.nu-tabs,.nu-jump{display:none!important}}
+
+/* Local navigation is visually separate from chart controls. */
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-switch{display:none}
+#nu-bar .nu-quick[hidden]{display:none}
+#nu-bar .nu-quick{font-size:14px;color:#f6fffd;white-space:nowrap;font-weight:600}
+#nu-bar .nu-quick:hover{text-decoration:underline;text-underline-offset:4px}
+#nu-bar .nu-primary{margin-inline:auto}
+#nu-menu .nu-col a{color:var(--nu-teal);text-decoration:none}
+#nu-menu .nu-col a:hover{text-decoration:underline}
+#nu-bar svg{max-width:31px;max-height:31px}
+#nu-bar #nu-browse svg{max-width:16px;max-height:16px}
+@media(max-width:1050px){#nu-bar:has(.nu-quick:not([hidden])) .nu-primary a:first-child{display:none}}
+@media(max-width:900px){#nu-bar .nu-quick{margin-left:auto;margin-right:8px}}
+@media(max-width:395px){#nu-bar:has(.nu-quick:not([hidden])) .nu-brand svg{display:none}}
+@media(max-width:345px){#nu-bar:has(.nu-quick:not([hidden])) .nu-brand{font-size:15px}#nu-bar .nu-quick{font-size:12px;margin-right:3px}#nu-bar #nu-browse svg{display:none}}
+body[data-nu] .nu-cross a{font-size:13px;gap:4px;text-decoration:underline;text-decoration-color:#8fb5b1;text-underline-offset:3px}
+body[data-nu] .nu-cross a:hover{text-decoration-color:currentColor}
+body[data-nu] .nu-cross a:after{content:"↗";font-size:12px;line-height:1}
+body[data-nu] #nu-bar .nu-primary a,body[data-nu] #nu-bar #nu-browse{-webkit-font-smoothing:antialiased}
+body[data-nu] #nu-bar .nu-primary a{font-weight:550}
+@media(max-width:900px){
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top .nu-tabs{display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top .nu-switch{width:100%;margin:9px 0;padding:7px 10px;display:block;height:auto;background:white;color:var(--nu-teal);font-size:14px;line-height:1.3;font-weight:600;border-radius:5px;border:1px solid #b5c9c9}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-title :is(button,a){font-size:13px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-title button{padding:5px 7px}
+ body[data-nu] #nu-view{display:none}
+ body[data-nu] :is(#layer,#threshold){width:100%}
+}
+@media print{header .nu-switch{display:none!important}}
+#nu-menu{padding-top:0;scroll-padding-top:126px}
+#nu-menu .nu-menu-tools{background:white;position:sticky;top:0;z-index:1;padding:20px 6px 10px;margin-inline:-6px}
+#nu-directory{margin-top:12px}
+@media(max-width:600px){#nu-menu .nu-menu-tools{padding-top:14px}}
+</style><!--/NUPORTAL--></head>
+<body>
+<a class="skip" href="#main">Skip to the methods</a>
+<!--NUPORTAL:nav--><div class="nu-bar" id="nu-bar" data-key="model" role="navigation" aria-label="Project sections"><div class="nu-bound"><a class="nu-brand" href="../index.html"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none"><path d="M4 23 13 5 28 12 23 27 4 23 28 12M13 5 23 27" stroke="#b8ece4" stroke-width="1.7" stroke-linejoin="round"/><circle cx="4" cy="23" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="13" cy="5" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="28" cy="12" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="23" cy="27" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/></svg><span>Curriculum review</span></a><div class="nu-primary"><a href="../index.html" >Home</a><a href="../pathway-review/index.html" >Briefing</a><a href="../course-review/index.html" >Courses</a><a href="../ms-review/index.html" >MS programs</a><a href="../clustering/index.html" >Clustering</a><a href="index.html" aria-current="page">Topology</a></div><button id="nu-browse" type="button" aria-haspopup="dialog" aria-controls="nu-menu"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>All pages</button></div></div><dialog id="nu-menu" aria-labelledby="nu-pages-title"><div class="nu-menu-tools"><div class="nu-menu-head"><h2 id="nu-pages-title">All pages</h2><button type="button" id="nu-close" aria-label="Close page directory">×</button></div><input type="search" aria-label="Filter pages" id="nu-query" placeholder="Find a page or topic" autocomplete="off" autofocus></div><div id="nu-directory"><div class="nu-col"><h3>Portfolio review</h3><a href="../index.html" >Project home</a><a href="../pathway-review/executive-summary.html" >Executive summary</a><a href="../pathway-review/index.html" >Leadership briefing</a><a href="../pathway-review/index.html#units" >Academic units</a><a href="../pathway-review/index.html#courses" >Course priorities</a><a href="../pathway-review/index.html#ms?kind=within" >Within-unit MS comparisons</a><a href="../pathway-review/index.html#ms?kind=cross" >Cross-unit MS comparisons</a><a href="../pathway-review/index.html#plan" >Review criteria</a></div><div class="nu-col"><h3>Course and degree evidence</h3><a href="../course-review/index.html#queue" >Course review queue</a><a href="../course-review/index.html#courses" >All course records</a><a href="../course-review/index.html#shared" >Shared teaching</a><a href="../ms-review/index.html#cases" >MS review cases</a><a href="../ms-review/index.html#pairs" >Compare MS pairs</a><a href="../ms-review/index.html#programs" >All MS programs</a></div><div class="nu-col"><h3>Clustering</h3><a href="../clustering/index.html#3d" >3D cluster map</a><a href="../clustering/index.html#tuning" >Tune 3D projections</a><a href="../clustering/index.html#projections" >Compare with PCA</a><a href="../clustering/index.html#consensus" >Consensus groups</a><a href="../clustering/mapper.html" >TDA Mapper</a><a href="../clustering/mapper-consensus.html" >Mapper vs consensus</a><a href="../clustering/index.html#pairs" >Pair tracker</a><a href="../clustering/index.html#comparison" >Method comparison</a><a href="../clustering/index.html#tree" >MS program tree</a><a href="../clustering/index.html#findings" >Findings</a></div><div class="nu-col"><h3>Topology</h3><a href="index.html" >Topology guide</a><a href="explorer.html" >Program explorer</a><a href="course-explorer.html" >Course explorer</a><a href="tda.html" >Program TDA</a><a href="semantic-comparison.html" >Semantic comparison</a><a href="course-comparison.html" >Course TDA</a><a href="course-filter-comparison.html" >Course filter</a></div><div class="nu-col"><h3>Applied Mathematics</h3><a href="course-explorer.html#am-connections" >Course connections</a><a href="../ms-review/index.html#applied-math" >MS curriculum options</a><a href="../clustering/index.html#applied-math" >Clustering results</a><a href="explorer.html#h2-features" >Program β₂ evidence</a><a href="course-explorer.html#h2-features" >Course β₂ evidence</a><a href="applied-math-curriculum.html#proposals" >Curriculum pilot</a></div><div class="nu-col"><h3>Methods</h3><a href="../course-review/index.html#methods" >Course screening</a><a href="../ms-review/index.html#methods" >MS review criteria</a><a href="../clustering/index.html#methods" >Clustering and projection</a><a href="methods.html" >Mathematics &amp; methods</a><a href="#filtration-demo" >Interactive TDA example</a></div></div><p id="nu-empty" hidden>No matching pages. Try “courses” or “methods”.</p></dialog><div id="nu-trail" class="nu-bound"><a class="nu-back" href="index.html"><span aria-hidden="true">←</span> <span>Topology guide</span></a><div class="nu-crumbs" aria-label="Breadcrumb"><a href="../index.html" >Home</a><i>/</i><a href="index.html" >Topology</a><i>/</i><span>Mathematics &amp; methods</span><span id="nu-view"></span></div><span class="nu-period">2026–27 catalog</span></div><!--/NUPORTAL--><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Northeastern curriculum analysis home"><span class="mark" aria-hidden="true">N</span><span class="brand-title">Northeastern<span class="brand-sub">Graduate curriculum analysis</span></span></a><nav class="header-nav" aria-label="Project pages"><a href="index.html">Project home</a><a href="explorer.html">Program explorer</a><a href="course-explorer.html">Course explorer</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero"><p class="eyebrow">Definitions · modeling choices · computation</p><h1>From catalog evidence<br>to topological structure.</h1><p class="hero-copy">How courses and programs become vertices, how evidence defines a group, and what persistence measures. These methods explain the models used throughout the project, together with their computational boundaries.</p><div class="hero-links"><a href="#filtration-demo">Try a small filtration</a><a href="#method-article">Read the mathematical model</a></div></section>
+<div class="layout"><aside class="toc" aria-label="Methods contents"><p class="toc-title">On this page</p><a class="demo-link" href="#filtration-demo">An illustrative filtration</a><a href="#data-and-sets">Data and sets</a>
+<a href="#tfidf">TF-IDF baseline</a>
+<a href="#semantic-vectors">Semantic vectors</a>
+<a href="#similarity">Similarity formulas</a>
+<a href="#complexes">Complex constructions</a>
+<a href="#filtrations">Filtrations and ties</a>
+<a href="#homology">Homology and persistence</a>
+<a href="#coverage">Exactness and coverage</a>
+<a href="#interpretation">Filters and visual views</a></aside><div class="article">
+<details class="mobile-toc"><summary>Contents of this page</summary><nav aria-label="Methods contents on mobile"><a href="#filtration-demo">An illustrative filtration</a><a href="#data-and-sets">Data and sets</a>
+<a href="#tfidf">TF-IDF baseline</a>
+<a href="#semantic-vectors">Semantic vectors</a>
+<a href="#similarity">Similarity formulas</a>
+<a href="#complexes">Complex constructions</a>
+<a href="#filtrations">Filtrations and ties</a>
+<a href="#homology">Homology and persistence</a>
+<a href="#coverage">Exactness and coverage</a>
+<a href="#interpretation">Filters and visual views</a></nav></details>
+<p class="formula-help">Wide formulas scroll horizontally. You can also focus a formula and use the arrow keys to pan.</p>
+<section class="demo" id="filtration-demo" aria-labelledby="demo-title"><p class="eyebrow">Interactive illustration · not catalog data</p><h2 id="demo-title">From a loop to a hollow shell, then a solid.</h2><p class="demo-intro">Build a tetrahedron in stages to see components (β₀), loops (β₁), and an enclosed cavity (β₂). This is an educational <strong>non-flag simplex filtration</strong>: its triangular surface appears before its three-dimensional interior.</p>
+<noscript>The illustration needs JavaScript. Below t = 1 there are four isolated vertices; from 1 to 2 a four-edge loop; from 2 to 3 a tetrahedron boundary with β₂ = 1; at 3 the filled tetrahedron has β₂ = 0. The mathematical article below works without JavaScript.</noscript>
+<div class="demo-grid"><figure class="demo-visual"><svg id="complex-demo" viewBox="0 0 360 320" role="img" tabindex="0" aria-labelledby="complex-title complex-desc" aria-describedby="rotation-help"><title id="complex-title">Rotatable three-dimensional projection of the illustrative simplex filtration</title><desc id="complex-desc">At filtration value 2.50, the four triangular faces enclose an empty interior. The tetrahedron boundary has one two-dimensional homology class.</desc><g id="demo-faces"></g><g id="demo-edges"></g><g id="demo-nodes"></g></svg><div class="projection-tools"><p id="rotation-help">Drag to rotate. When focused, use arrow keys; Home resets.</p><button type="button" class="preset" id="reset-view">Reset view</button></div><figcaption id="projection-note">Hollow surface: four triangular faces enclose an empty interior. The 3-simplex is absent. This drawing is a projection of a three-dimensional tetrahedron.</figcaption></figure>
+<div class="demo-controls"><div class="threshold-line"><label for="threshold">Filtration value <em>t</em></label><output id="threshold-value" class="threshold-value" for="threshold">2.50</output></div><input class="range" type="range" id="threshold" min="0" max="3" value="2.5" step="0.01" aria-describedby="threshold-rule"><div class="range-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div><p id="threshold-rule" class="demo-note">A simplex is present once its assigned birth value is at most <em>t</em>.</p><div class="presets" aria-label="Example stages"><button type="button" class="preset" data-threshold="0">Four components</button><button type="button" class="preset" data-threshold="1">A loop</button><button type="button" class="preset" data-threshold="2">Hollow surface</button><button type="button" class="preset" data-threshold="3">Filled tetrahedron</button></div><div aria-live="polite" aria-atomic="true"><p class="regime" id="regime">A hollow tetrahedron boundary</p><p class="regime-text" id="regime-text">All four triangular faces are present, but the three-dimensional interior is absent. The closed surface encloses one cavity: β₂ = 1.</p><div class="betti-stats"><div class="betti-stat"><span>β₀ · components</span><strong id="beta0">1</strong></div><div class="betti-stat"><span>β₁ · loops</span><strong id="beta1">0</strong></div><div class="betti-stat"><span>β₂ · cavities</span><strong id="beta2">1</strong></div></div></div><div class="face-counts" aria-label="Numbers of simplices in each dimension"><div><strong id="f0">4</strong>vertices</div><div><strong id="f1">6</strong>edges</div><div><strong id="f2">4</strong>triangles</div><div><strong id="f3">0</strong>tetrahedra</div></div><p class="demo-note"><strong id="total-faces">14</strong> nonempty simplices in total. β₃ = 0 at every stage.</p></div></div>
+<p class="demo-model-note"><strong>Why this is not a flag filtration:</strong> all six edges are present at t = 2, so the flag rule would also insert the filled tetrahedron at 2. Here its interior is deliberately delayed until 3 to reveal the surface’s β₂ class. These assigned values are illustrative, not cosine distances.</p>
+<div class="barcode"><h3>Loops and cavities have different lifetimes.</h3><div class="barcode-legend"><span><strong>H₁ [1, 2)</strong> · one loop</span><span><strong>H₂ [2, 3)</strong> · one cavity</span></div><div class="barcode-scene"><span class="barcode-row-label row-h1">H₁</span><span class="barcode-row-label row-h2">H₂</span><svg id="barcode-demo" viewBox="0 0 640 140" role="img" aria-label="The illustrative barcode has one H1 interval from 1 to 2 and one H2 interval from 2 to 3; a cursor marks the selected filtration value."><line x1="38" y1="115" x2="602" y2="115" stroke="#899ca5"/><line x1="226" y1="34" x2="414" y2="34" stroke="#006b78" stroke-width="9"/><circle cx="226" cy="34" r="6" fill="#006b78"/><circle cx="414" cy="34" r="6" fill="white" stroke="#006b78" stroke-width="3"/><line x1="414" y1="78" x2="602" y2="78" stroke="#94621a" stroke-width="9"/><circle cx="414" cy="78" r="6" fill="#94621a"/><circle cx="602" cy="78" r="6" fill="white" stroke="#94621a" stroke-width="3"/><line id="barcode-cursor" x1="508" y1="10" x2="508" y2="123" stroke="#b51232" stroke-width="2.5"/><circle id="barcode-dot" cx="508" cy="115" r="4" fill="#b51232"/></svg></div><div class="barcode-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div><p>Each interval includes its birth and excludes its death. The loop dies at 2 when the triangular surface appears; the cavity dies at 3 when the 3-simplex fills its interior. Simplices with the same birth enter together, without artificial intermediate stages.</p></div>
+<details id="demo-births"><summary>Which simplices enter at each stage?</summary><div class="table-wrap"><table><caption>Assigned births in this educational simplex filtration</caption><thead><tr><th scope="col">Birth</th><th scope="col">New simplices</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">0</th><td>A, B, C, D</td><td>Four components</td></tr><tr><th scope="row">1</th><td>AB, BC, CD, DA</td><td>One four-edge loop</td></tr><tr><th scope="row">2</th><td>AC, BD; ABC, ABD, ACD, BCD</td><td>A closed triangular surface, with an empty interior</td></tr><tr><th scope="row">3</th><td>ABCD</td><td>The filled tetrahedron</td></tr></tbody></table></div><p>Every face enters no later than the simplex containing it, so these stages form a valid nested simplicial filtration. The boundary has 14 nonempty simplices and β₂ = 1; adding the interior gives 15 and β₂ = 0. A filled 3-simplex is contractible: it does not itself contribute a β₂ or β₃ class. Homology uses coefficients in the two-element field, as in the project.</p></details>
+</section>
+<p class="note">Explore verified H₂ surfaces from the catalog in the <a href="explorer.html#h2-features">program explorer</a> and <a href="course-explorer.html#h2-features">course explorer</a>, including features involving MS Applied Mathematics.</p>
+<article id="method-article"><section class="method-section" id="data-and-sets" data-nav="Data and sets">
+<h2>From catalog pages to mathematical objects</h2>
+<p>This project analyzes the <strong>2026–2027 graduate catalog snapshot saved on October 5, 2026</strong>. Its 133 program vertices represent 94 MS and 39 PhD degrees. Pages belonging to the same base degree are merged: their listed course codes are combined, and repeated overview paragraphs are deduplicated. A master’s degree and a doctorate remain separate vertices. The uploaded 2025–2026 PDF provides historical context; its courses do not fill gaps in the current model.</p>
+<p>Write <var>C<sub>i</sub></var> for program <var>i</var>’s retained course set. The binary incidence matrix has <var>A<sub>ic</sub> = 1</var> when course <var>c</var> belongs to that set, and zero otherwise. Menus combine required courses, electives, alternatives, recommended options, and merged variants. They describe catalog options, not individual student schedules.</p>
+<p>The 133 programs reference 2,054 distinct courses numbered strictly above 5000. Of those, 1,880 form the starting set for the course analysis after excluding generic registration categories, such as thesis, dissertation, research, and co-op registrations. Four programs have no retained course codes. The later title-filter experiment removes another 107 course vertices; it is a separate analysis.</p>
+<p class="note">A course code is the identity used here. Two codes with identical descriptions remain distinct vertices. Program membership does not establish course ownership, current availability, transfer eligibility, or substitution approval.</p>
+</section>
+
+<section class="method-section" id="tfidf" data-nav="TF-IDF baseline">
+<h2>The lexical baseline: TF-IDF</h2>
+<p>Each course document combines its title and description. Each program document contains its merged overview. Shared cleaning removes course-code strings, URLs, email addresses, and prerequisite/corequisite suffixes. TF-IDF additionally lowercases text and removes scikit-learn’s English stop words plus an explicit catalog-boilerplate list.</p>
+<p>Two vectorizers are fitted separately: one to 1,880 course documents and one to 133 program documents. Both use word unigrams and bigrams, <code>min_df=2</code>, <code>max_df=0.90</code>, logarithmic term frequency, smoothed inverse document frequency, and L2 normalization. Terms occurring in fewer than two documents or more than 90% of the relevant corpus are omitted.</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="TF-IDF equals logarithmic term frequency times smoothed inverse document frequency"><msub><mi>q</mi><mi>dt</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>ln</mi><msub><mi>n</mi><mi>dt</mi></msub><mo>)</mo><mo>[</mo><mn>1</mn><mo>+</mo><mi>ln</mi><mfrac><mrow><mi>D</mi><mo>+</mo><mn>1</mn></mrow><mrow><msub><mi>df</mi><mi>t</mi></msub><mo>+</mo><mn>1</mn></mrow></mfrac><mo>]</mo><mo>,</mo><mspace width="1em"/><msub><mi>x</mi><mi>d</mi></msub><mo>=</mo><mfrac><msub><mi>q</mi><mi>d</mi></msub><mrow><mo>‖</mo><msub><mi>q</mi><mi>d</mi></msub><msub><mo>‖</mo><mn>2</mn></msub></mrow></mfrac></math></div>
+<p>Here <var>n<sub>dt</sub></var> counts a retained term in document <var>d</var>, <var>df<sub>t</sub></var> counts documents containing it, and <var>D</var> is that corpus’s size. An absent term has weight zero; a zero document vector stays zero. These are the implemented <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html" target="_blank" rel="noopener">sublinear-TF and smoothed-IDF conventions</a>, not unsmoothed textbook IDF.</p>
+</section>
+
+<section class="method-section" id="semantic-vectors" data-nav="Semantic vectors">
+<h2>Semantic vectors and document pooling</h2>
+<p>The semantic comparison uses <a href="https://huggingface.co/sentence-transformers/all-mpnet-base-v2" target="_blank" rel="noopener"><code>sentence-transformers/all-mpnet-base-v2</code></a>, producing 768-dimensional vectors. The saved revision is <code>e8c3b32edf5434bc2275fc9bab85f82640a19130</code>. Inference ran locally on the CPU. The same cleaned documents are used, but grammatical stop words are retained.</p>
+<p>Documents are split into consecutive, nonoverlapping chunks of 320 content-token IDs. Two framing tokens keep each chunk below the model’s 384-token limit. Attention-mask mean pooling produces each chunk representation, which is L2-normalized. Document vectors combine these unit chunk vectors using content-token counts:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="A document embedding is the unit-normalized token-count-weighted sum of unit chunk embeddings"><msub><mi>e</mi><mi>d</mi></msub><mo>=</mo><mi>unit</mi><mo>(</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>ℓ</mi><mi>k</mi></msub><msub><mi>u</mi><mi>k</mi></msub><mo>)</mo></math></div>
+<p><var>u<sub>k</sub></var> is a unit chunk vector and <var>ℓ<sub>k</sub></var> its content-token count. The saved run covers all 2,013 documents in 2,270 chunks, with zero truncated tokens; 69 program overviews would exceed the model’s default window. Chunk weighting is not a credit weight or a program-frequency weight.</p>
+<p>For either representation, a program’s course-text profile is the normalized <strong>unweighted sum of its distinct course vectors</strong>. Every listed code contributes once, regardless of credits or whether it is required. Normalizing the mean would give the same result. Overview vectors are computed separately.</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Program course-text profiles are normalized sums; text-channel scores are dot products of unit profiles"><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mi>unit</mi><mo>(</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>C</mi><mi>i</mi></msub></mrow></munder><msub><mi>x</mi><mi>c</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"/><msub><mi>C</mi><mi>ij</mi></msub><mo>=</mo><msub><mi>z</mi><mi>i</mi></msub><mo>·</mo><msub><mi>z</mi><mi>j</mi></msub><mo>,</mo><mspace width="1em"/><msub><mi>P</mi><mi>ij</mi></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mo>·</mo><msub><mi>r</mi><mi>j</mi></msub></math></div>
+<p>Here <var>r<sub>i</sub></var> is the unit overview vector. The operation <var>unit(v)</var> divides a nonzero vector by its Euclidean norm and leaves zero unchanged. Consequently, a program with no retained courses has a zero course-text profile. Broad elective menus can mix several subject areas; normalization does not turn that union into a typical student pathway.</p>
+</section>
+
+<section class="method-section" id="similarity" data-nav="Similarity formulas">
+<h2>Program similarity and course dissimilarity</h2>
+<p>The exact-course channel gives less influence to courses listed by many programs. With <var>N = 133</var> and <var>f<sub>c</sub></var> equal to course <var>c</var>’s program frequency:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Inverse program-frequency weight and weighted Jaccard overlap"><msub><mi>w</mi><mi>c</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>ln</mi><mfrac><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>+</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>J</mi><mi>ij</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>C</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>C</mi><mi>j</mi></msub></mrow></munder><msub><mi>w</mi><mi>c</mi></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>C</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>C</mi><mi>j</mi></msub></mrow></munder><msub><mi>w</mi><mi>c</mi></msub></mrow></mfrac></math></div>
+<p>This incidence weighting is distinct from text IDF and is used only in Jaccard, not course-vector pooling. An empty union gives <var>J<sub>ij</sub> = 0</var>. For distinct programs, the score combines that overlap with the two text channels:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Program similarity is 0.60 weighted Jaccard plus 0.25 course-text cosine plus 0.15 program-overview cosine"><msub><mi>S</mi><mi>ij</mi></msub><mo>=</mo><mn>0.60</mn><msub><mi>J</mi><mi>ij</mi></msub><mo>+</mo><mn>0.25</mn><msub><mi>C</mi><mi>ij</mi></msub><mo>+</mo><mn>0.15</mn><msub><mi>P</mi><mi>ij</mi></msub><mo>,</mo><mspace width="1em"/><msub><mi>d</mi><mi>ij</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>S</mi><mi>ij</mi></msub></math></div>
+<p>For illustration—not a measured program pair—<var>J = 0.4</var>, <var>C = 0.7</var>, and <var>P = 0.6</var> give <var>S = 0.505</var> and <var>d = 0.495</var>. Missing channels remain zero without redistributing their weights. Replacing TF-IDF with MPNet changes the two text channels; incidence, Jaccard, and these weights remain fixed.</p>
+<p>The weights are declared modeling choices, not fitted probabilities or empirically validated curricular importance. Exact-code overlap and textual resemblance answer different questions: distinct codes with identical descriptions can have perfect text cosine without constituting a shared code. Stored self-distances are zero by convention, including for programs whose course channels are missing.</p>
+<p>Course-to-course comparisons use <strong>only individual-course text cosine</strong>: <var>d(a,b) = 1 − x<sub>a</sub>·x<sub>b</sub></var> for unit vectors. There is no Jaccard mixture. Negative semantic cosines are retained, so course dissimilarity can exceed one. Only numerical overshoot beyond cosine’s range is corrected, and self-distance is zero. These dissimilarities need not satisfy the triangle inequality; they are not assumed to be metrics or probabilities.</p>
+</section>
+
+<section class="method-section" id="complexes" data-nav="Complex constructions">
+<h2>Three ways to build a simplicial complex</h2>
+<p>A simplex on <var>m</var> vertices has dimension <var>m − 1</var>; all its nonempty subsets must also be present. Maximal simplices, or facets, therefore specify the whole finite complex. A graph triangle need not be a filled triangular face.</p>
+<ul>
+<li><strong>Programs witnessed by courses:</strong> a group of programs is a simplex when their course-set intersection is nonempty. One course must support the entire group; separate witnesses for its pairs are insufficient.</li>
+<li><strong>Courses witnessed by programs:</strong> a group of courses is a simplex when one program lists every member. The maximal course menus generate this co-program complex.</li>
+<li><strong>Similarity flag complexes:</strong> vertices form a simplex exactly when every pair passes the chosen similarity threshold. These higher faces are inferred from pairwise scores, not a shared catalog witness.</li>
+</ul>
+<p>The two incidence constructions have a useful static relationship. Cover the course complex by program-menu simplices. Every nonempty intersection is another simplex, so its program nerve preserves homology. The nerve contains 129 nonempty program menus; the program explorer additionally retains four empty-menu vertices as isolated points. This static nerve/Dowker relationship does <strong>not</strong> identify arbitrary support-count filtrations.</p>
+<p>Exact face counts count overlapping facets only once. A large maximum simplex dimension does not imply nonzero homology in that dimension: a filled simplex itself has no positive-dimensional holes.</p>
+</section>
+
+<section class="method-section" id="filtrations" data-nav="Filtrations and ties">
+<h2>Nested complexes, thresholds, and edge ranks</h2>
+<p>A filtration grows a complex as a parameter increases. All vertices enter at zero. In the program witnessed filtration, a nonsingleton group has support <var>q(σ) = |∩<sub>i∈σ</sub>C<sub>i</sub>|</var> and enters at <var>t = 1/q(σ)</var>. Unsupported groups never enter. Increasing <var>t</var> relaxes the required common-course count. Courses with identical incidence patterns still contribute separately; maximal facets alone cannot recover these support counts.</p>
+<p>In a flag filtration, an edge enters at its dissimilarity, and a larger simplex enters when its last required edge arrives. For nonsingletons, |σ| ≥ 2:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="A flag simplex enters at the maximum dissimilarity among its edges"><mi>f</mi><mo>(</mo><mi>σ</mi><mo>)</mo><mo>=</mo><munder><mi>max</mi><mrow><mo>{</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>}</mo><mo>⊆</mo><mi>σ</mi></mrow></munder><msub><mi>d</mi><mi>uv</mi></msub></math></div>
+<p>This rule works without a metric. A similarity threshold <var>τ</var> corresponds to <var>t = 1 − τ</var>. The rank filtration instead uses the full pair universe of size <var>M</var>:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="An edge rank is the fraction of all pairs with distance at most its distance"><msub><mi>r</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mo>#</mo><mo>{</mo><mi>e′</mi><mo>:</mo><msub><mi>d</mi><mi>e′</mi></msub><mo>≤</mo><msub><mi>d</mi><mi>e</mi></msub><mo>}</mo></mrow><mi>M</mi></mfrac></math></div>
+<p>Exact ties enter together at their upper cumulative fraction. A requested density <var>ρ</var> selects the <var>⌈ρM⌉</var>-th smallest distance inclusively; ties can increase the realized count. Rank coordinates remove marginal score scale while retaining ordering and ties. Their numerical units differ from raw dissimilarity. Filtered populations and focused subsets use their own complete pair universes, never the number of edges in a truncated window.</p>
+</section>
+
+<section class="method-section" id="homology" data-nav="Homology and persistence">
+<h2>What Betti numbers and barcodes measure</h2>
+<p>Computations use the field F<sub>2</sub>, where coefficients are zero or one and addition is modulo two. A <var>k</var>-chain is a combination of <var>k</var>-simplices. Its boundary adds their codimension-one faces; shared faces cancel in pairs. Boundaries have zero boundary. Homology separates cycles from cycles already filled by higher-dimensional chains:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The boundary of a simplex is the sum of the faces obtained by deleting each vertex, with coefficients modulo two"><msub><mi>∂</mi><mi>k</mi></msub><mi>σ</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>σ</mi></mrow></munder><mo>(</mo><mi>σ</mi><mo>∖</mo><mo>{</mo><mi>v</mi><mo>}</mo><mo>)</mo><mspace width="1em"/><mtext>over F₂, for k ≥ 1</mtext></math></div>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Homology is cycles modulo boundaries; the Betti number is the simplex count minus the ranks of the two adjacent boundary maps"><msub><mi>H</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mi>ker</mi><msub><mi>∂</mi><mi>k</mi></msub></mrow><mrow><mi>im</mi><msub><mi>∂</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>β</mi><mi>k</mi></msub><mo>=</mo><msub><mi>f</mi><mi>k</mi></msub><mo>−</mo><mi>rank</mi><msub><mi>∂</mi><mi>k</mi></msub><mo>−</mo><mi>rank</mi><msub><mi>∂</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></math></div>
+<p><var>f<sub>k</sub></var> counts <var>k</var>-simplices. Thus β<sub>0</sub> counts connected components; β<sub>1</sub> counts independent unfilled loops; higher Betti numbers describe higher-dimensional classes. Euler checks compare the alternating sums of face counts and Betti numbers.</p>
+<p><a href="https://geometry.stanford.edu/lgl_2024/papers/zc-cph-05/zc-cph-05.pdf" target="_blank" rel="noopener">Persistent homology</a> follows these classes through inclusions. A barcode interval <var>[b,d)</var> records birth and death; zero-duration intervals are omitted. Persistence-pair simplices are reduction endpoints, not complete cycle representatives or causal explanations of curricular gaps.</p>
+<p>For example, three edges forming an unfilled triangle contribute a loop; adding its triangular face fills that loop. Four vertices with every triangle but no tetrahedron can enclose a two-dimensional class; adding the tetrahedron fills it. A long bar means persistence across the chosen parameter, not statistical significance or proof of an institutional need.</p>
+<h3>Actual H₂ surfaces in the explorers</h3>
+<p>The <a href="explorer.html#h2-features">program</a> and <a href="course-explorer.html#h2-features">course</a> explorers now show verified triangle 2-cycles from the catalog data at selected snapshots. Each chain has zero boundary and is proven not to be a tetrahedral boundary in its stated ambient complex. Proofs use original vertices and either complete boundary-matrix reduction or a cocycle certificate that evaluates to one on the chain and zero on every tetrahedron boundary. Cells above dimension three do not change H₂.</p>
+<p>These representatives are noncanonical, and no barcode lifetime is assigned merely because an interval helped select the snapshot. Gold highlights identify Applied Math members. A separate necessity claim is shown only when a certificate proves that every homologous representative must involve Applied Math. The program panel also measures the image of H₂ after deleting its vertex. Course panels distinguish the full course population from the Applied Math induced subset; a subset class may become a boundary after outside courses are added. The displayed snapshot has its own threshold, independent of the main explorer controls.</p>
+<p>The bottleneck distance matches diagram points, allowing matches to the diagonal, and minimizes the largest L∞ matching cost. Here γ ranges over bijections between augmented diagrams <var>D ∪ Δ</var> and <var>E ∪ Δ</var>; Δ supplies diagonal points with unlimited multiplicity:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Mathematical formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The bottleneck distance minimizes the largest infinity-norm cost over bijections of diagrams augmented with unlimited diagonal copies"><msub><mi>d</mi><mi>B</mi></msub><mo>(</mo><mi>D</mi><mo>,</mo><mi>E</mi><mo>)</mo><mo>=</mo><munder><mi>inf</mi><mi>γ</mi></munder><munder><mi>sup</mi><mrow><mi>x</mi><mo>∈</mo><mi>D</mi><mo>∪</mo><mi>Δ</mi></mrow></munder><msub><mrow><mo>‖</mo><mi>x</mi><mo>−</mo><mi>γ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>‖</mo></mrow><mo>∞</mo></msub></math></div>
+<p>For two weighted flag filtrations on the same vertices, with vertex births fixed at zero, the maximum edge-weight change bounds the diagram change. Before/after course deletion uses different vertex sets, so those diagram distances are descriptive comparisons without that claim. The <a href="https://gudhi.inria.fr/python/latest/bottleneck_distance_user.html" target="_blank" rel="noopener">GUDHI calculation</a> is exact where indicated; large diagrams request additive tolerance 10<sup>−6</sup>, with additional floating-point rounding in the final mantissa bits.</p>
+</section>
+
+<section class="method-section" id="coverage" data-nav="Exactness and coverage">
+<h2>What has actually been computed</h2>
+<p>Program-level witnessed and flag persistence cover their full defined filtrations in all degrees. The witnessed complex contains 320,163 simplices and is held constant after <var>t = 1</var>. Weighted flag computations apply <a href="https://gudhi.inria.fr/python/latest/simplex_tree_ref.html#collapse_edges" target="_blank" rel="noopener">persistence-preserving edge collapses</a>, determine the reduced graph’s actual maximum clique dimension, then expand fully and include top-dimensional homology. Reduced-complex face counts are not substituted for original-complex counts.</p>
+<p>The witnessed endpoint is not a full simplex: groups without a common course remain absent, and essential higher-dimensional classes may survive. By contrast, a complete flag graph eventually contains every edge and hence the full simplex. “Essential” is always relative to the defined filtration and its continuation convention.</p>
+<p>For global course flags, H<sub>0</sub> covers the full range through an exact minimum spanning tree. Higher homology is exact in every degree <strong>only within the inclusive strongest-2% window</strong>. The raw cutoff differs between models:</p>
+<div class="table-wrap"><table><caption>Course persistence windows. The first row lists TF-IDF and MPNet edge counts separately because MPNet includes a boundary tie. Raw cutoffs are rounded.</caption><thead><tr><th>Population</th><th>Admitted edges</th><th>TF-IDF cutoff</th><th>MPNet cutoff</th></tr></thead><tbody><tr><td>1,880 original courses</td><td>35,326 / 35,327</td><td>0.9304015243</td><td>0.5093718527</td></tr><tr><td>1,773 filtered courses</td><td>31,418</td><td>0.9311108686</td><td>0.5125367462</td></tr></tbody></table></div>
+<p>Beyond these windows, higher births and deaths are uncomputed. A surviving window bar has <code>death:null</code>, <code>censored:true</code>, and <code>essential:null</code>; it is not an infinite-life assertion. Known essential intervals are distinguished explicitly. Zero-distance H<sub>0</sub> merges are retained during calculation, even when their zero-duration raw bars are omitted.</p>
+<p>Common-cap comparisons deliberately insert every remaining edge at a shared cap, creating artificial terminal deaths. They do not reconstruct the unknown full filtration. Applied Mathematics subsets—58 original courses and 56 filtered—have full-range, all-degree persistence. Static co-program homology and all supplied snapshot counts are also exact; none of these statements extends global course persistence beyond its window.</p>
+</section>
+
+<section class="method-section" id="interpretation" data-nav="Filters and visual views">
+<h2>Controlled comparisons and visual interpretation</h2>
+<p>The course filter removes title matches for Special Topics, Practicum/Practica, or Capstone: 107 courses, leaving 1,773. Other Topics and Applied Clinical Study titles remain unless they match. Retained distance matrices are exact principal submatrices: no TF-IDF refit, new embeddings, or retained-pair score changes occur. Fixed-threshold filtered complexes are induced subcomplexes. Equal-density and equal-edge-budget comparisons adjust different quantities and can give different directions of change.</p>
+<p>Applied Mathematics ranking first restricts to the selected population and partner-program menu, then chooses the nearest 1, 3, 5, or 10 external targets per source. “External” excludes the entire original 58-course Applied Math menu. Ties use target-code order and do not enlarge <var>k</var>. Both model scores remain inspectable. Ranked overlays do not add simplices: admission still requires the selected complex’s threshold or joint program witness.</p>
+<p>The course explorer’s overview uses three principal components of centered, unit semantic embeddings, retaining approximately <strong>14.90% of variance</strong>. Coordinates are shared across populations and models; surviving courses do not move after filtering. They are navigation coordinates, not the dissimilarities used for topology. Selected-simplex projections likewise cannot reveal every high-dimensional relation faithfully.</p>
+<p>Drawing limits—6,000 edges and 600 triangular faces—control rendering, not exact counts, facet membership, or homology. Barcode axes retain their stated filtration coordinates. Large cliques can reflect common formatting as well as subject matter, and fewer holes do not establish a better curriculum or a better similarity model.</p>
+<h3>Quick glossary</h3>
+<dl class="glossary"><dt>Vertex</dt><dd>One retained program or course identity.</dd><dt>Simplex</dt><dd>A supported group, including all of its subsets.</dd><dt>Facet</dt><dd>A simplex not contained in any larger simplex.</dd><dt>Filtration</dt><dd>A nested family of complexes indexed by a parameter.</dd><dt>Betti number</dt><dd>The dimension of a homology vector space at one stage.</dd><dt>Barcode</dt><dd>Birth–death intervals of homology classes across the filtration.</dd><dt>Right-censored bar</dt><dd>A class still alive when the computed observation window ends.</dd></dl>
+<p class="scope-note">Implementation and saved metadata are authoritative for this project’s parameters. The linked library and model references explain the underlying methods. The accompanying methods facts and provenance checks identify the frozen files used for this explanation.</p>
+</section>
+</article>
+<details class="implementation-sources"><summary>Sources and implementation details</summary><p>The bundled files record the parameters and computations described on this page.</p><ul><li><a href="../sources/methods/methods_facts.json">Model parameters and source provenance</a></li><li><a href="../sources/build_complex.py">Program complex construction</a></li><li><a href="../sources/semantic/embed_descriptions.py">Semantic document embeddings</a></li><li><a href="../sources/tda/witnessed_tda.py">Course-witnessed program persistence</a></li><li><a href="../sources/course_tda/build_course_topology.py">Course topology and persistence assembly</a></li></ul></details>
+<p class="content-end">Return to the <a href="index.html">project guide</a> to choose an analysis, or inspect the definitions in the <a href="explorer.html">program explorer</a> and <a href="course-explorer.html">course explorer</a>.</p>
+</div></div></main>
+<footer class="footer"><div class="footer-inner"><p>Mathematical methods for the saved Northeastern graduate catalog analysis. This page and its illustration work offline.</p><a href="index.html">Project home</a></div></footer><!--NUPORTAL:bottom--><div id="nu-end"><div class="nu-bound"><a href="../index.html" >← Project home</a><div class="nu-related"><a href="explorer.html" >Program explorer</a><a href="course-explorer.html" >Course explorer</a><a href="../clustering/index.html#methods" >Clustering and projection</a></div><button id="nu-top" type="button">Back to top ↑</button></div></div><!--/NUPORTAL-->
+<script type="application/json" id="methods-provenance">{"content_sha256":"3b0bea224787200fb07bc6fbf8632cfd231ae300bec46f1b494a79f811fc29e0","facts_sha256":"4a0dac4caae7b13ec413a866fbb7ffe26c51893728cb8bfe2a961beb576961ec","facts":{"schema_version":1,"project":{"catalog_edition":"2026-2027","snapshot_date":"2026-10-05","historical_pdf_edition":"2025-2026","historical_courses_enter_current_models":false,"programs":133,"degrees":{"MS":94,"PhD":39},"original_courses":1880,"filtered_courses":1773,"initially_empty_program_menus":4,"course_number_rule":">5000"},"tfidf":{"parameters":{"ngram_range":[1,2],"min_df":2,"max_df":0.9,"sublinear_tf":true,"smooth_idf":true,"use_idf":true,"norm":"l2","lowercase":true,"token_pattern":"(?u)\\b\\w\\w+\\b"},"course_corpus_documents":1880,"program_corpus_documents":133,"separate_corpora":true,"catalog_boilerplate_stopwords":["boston","campus","campuses","college","complete","course","courses","credit","credits","degree","degrees","doctoral","education","faculty","graduate","hours","learn","learning","master","masters","ms","northeastern","offers","online","opportunities","opportunity","phd","professional","program","programs","required","requirements","school","semester","student","students","studies","study","undergraduate","university"],"total_stopword_count":358,"term_frequency":"1 + ln(n_dt) for positive counts, otherwise 0","text_idf":"1 + ln((D+1)/(df_t+1))","row_normalization":"L2; zero rows remain zero"},"semantic":{"model":"sentence-transformers/all-mpnet-base-v2","revision":"e8c3b32edf5434bc2275fc9bab85f82640a19130","dimensions":768,"chunking":{"max_model_tokens":384,"content_tokens_per_chunk":320,"stride":320,"overlap":0,"chunk_boundary":"contiguous tokenizer IDs, no decode/re-tokenize","pooling":"Attention-mask mean pooling inside MPNet; L2-normalize each chunk. Token-count-weighted sum of chunk vectors, then L2-normalize document.","truncated_tokens":0,"chunk_count":2270,"token_count":292015,"course_documents_longer_than_default":0,"program_documents_longer_than_default":69},"preprocessing":"Same source title+description and merged overview, same original clean() removing course-code strings, URLs/email, and prerequisite/corequisite suffixes. Semantic input retains grammatical stop words; original TF-IDF additionally removes its specified stop words during vectorization.","program_course_pooling":"Unweighted sum of distinct unit course-document embeddings, followed by L2 normalization; same aggregation as the baseline.","cosine_handling":"Raw cosine, including negatives; only floating-point overshoot outside [-1,1] is corrected. No clipping at zero or affine shift. Self-distance zero by convention. Missing channels remain zero, without weight renormalization.","weights":{"course_jaccard":0.6,"course_text":0.25,"program_text":0.15}},"program_similarity":{"incidence_weight":"w_c = 1 + ln((N+1)/(f_c+1))","weighted_jaccard":"sum weights in intersection / sum weights in union; empty union = 0","course_pooling":"unit(sum of distinct unit course document vectors), unweighted","weights":{"course_jaccard":0.6,"course_text":0.25,"program_text":0.15},"formula_domain":"Distinct program pairs; stored self-distance = 0 by convention","missing_channels":"zero with no weight renormalization","illustrative_example":{"J":0.4,"C":0.7,"P":0.6,"similarity":0.505,"distance":0.495}},"course_similarity":{"formula":"1 minus individual-course text cosine","uses_program_mixture":false,"negative_cosines_retained":true,"metric_assumed":false,"self_distance":0},"filtrations":{"witnessed":"all vertices at0; supported nonsingletons at1/q, unsupported absent; terminal held constant after1","flag":"all vertices at0; nonsingleton enters atmax edge dissimilarity","rank":"upper empirical CDF over all pair distances; exact ties simultaneous","density":"ceil(rho*M)-th smallest distance inclusive, retaining ties","support_requires_course_multiplicity":true,"coefficient_field":"F2","static_nerve_vertices":129,"static_nerve_implies_support_persistence_equivalence":false},"coverage":{"original":{"vertices":1880,"pairs":1766260,"density_requested":0.02,"admitted_edges":{"baseline":35326,"semantic":35327},"rank_parameter_max":{"baseline":0.02000045293444906,"semantic":0.02000101910251039},"raw_parameter_max":{"baseline":0.930401524341898,"semantic":0.5093718527202955},"all_degrees_exact_in_window":true,"full_range_H0_exact":true,"full_range_global_higher_homology_claimed":false,"focused_applied_math_courses":58,"focused_full_range_all_degrees":true},"filtered":{"vertices":1773,"pairs":1570878,"density_requested":0.02,"admitted_edges":{"baseline":31418,"semantic":31418},"rank_parameter_max":{"baseline":0.020000280098136203,"semantic":0.020000280098136203},"raw_parameter_max":{"baseline":0.931110868601298,"semantic":0.512536746156051},"all_degrees_exact_in_window":true,"full_range_H0_exact":true,"full_range_global_higher_homology_claimed":false,"focused_applied_math_courses":56,"focused_full_range_all_degrees":true}},"filter":{"removed_courses":107,"title_rules":["\\bspecial\\s+topics?\\b","\\bpractic(?:um|a)\\b","\\bcapstone\\b"],"retained_distances":"exact original principal submatrix","refit_or_reembedding":false,"fixed_raw_threshold_induced_subcomplex":true},"applied_math":{"original_sources":58,"filtered_sources":56,"original_external_targets":1822,"filtered_external_targets":1717,"complete_original_pairs":105676,"top_k":[1,3,5,10],"filter_before_ranking":true,"external_boundary":"outside entire original58-course menu","per_source_order":"distance ascending, then target code; exact k without tie expansion","overlay_changes_complex":false},"visualization":{"PCA":"PCA of centered unit semantic course embeddings, three components","explained_variance_ratio":[0.05925282314233114,0.05236816413943909,0.03740848746186322],"variance_retained_three_components":0.14902947474363346,"coordinates_shared":true,"render_limits":{"edges":6000,"triangles":600,"labels":40,"facet_page":50},"drawing_limits_change_statistics":false},"references":[{"title":"scikit-learn TF-IDF conventions","url":"https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html"},{"title":"Pinned MPNet model family","url":"https://huggingface.co/sentence-transformers/all-mpnet-base-v2"},{"title":"GUDHI SimplexTree and edge collapse","url":"https://gudhi.inria.fr/python/latest/simplex_tree_ref.html"},{"title":"GUDHI bottleneck distance","url":"https://gudhi.inria.fr/python/latest/bottleneck_distance_user.html"},{"title":"Zomorodian and Carlsson, Computing Persistent Homology","url":"https://geometry.stanford.edu/lgl_2024/papers/zc-cph-05/zc-cph-05.pdf"}],"source_sha256":{"analysis/build_complex.py":"34d9e96bdfaf18f688679b48dcf769be3e8c8315d594fc52c54ca6af7ae40e46","analysis/semantic/embed_descriptions.py":"bb91d0d72ec91bccf5c1d31cef3c87245ae4b003fff0190317bb32ddb709a857","analysis/semantic/compare_distances.py":"4add9670ae79ce85d9f514ee2f43d52496cf019f3bec4be7a15cb332ee303881","analysis/semantic/topology_compare.py":"7ad3bda53654460dc1f80740b14aa7754e59ea6bf41469c17371f013c1414670","analysis/tda/witnessed_tda.py":"89277ce9dd2789ef3f72138441017ad21e8e9b1109c9f672f2b7648a271d209f","analysis/tda/flag_tda.py":"a15fecb3caa8ad47c19d2560975005428b40bea41d8709bf7486498bee5af4fa","analysis/course_tda/ph_worker.py":"dd3d2c1b6ec5873e3e134150838d8068aca97330000cf0f700f5456739b90f7f","analysis/course_filtered/ph_worker.py":"8075f97eab5ccb75cce9b6abbc3133ad21c39de641c7577abfb740722f39e75d","analysis/course_filtered/prepare_inputs.py":"31b49802868f05438b71c0ccbacbe3f4e1389add4f1fc318fb512da939161fcb","analysis/course_explorer/prepare_geometry.py":"bd33c14341b2a49a4268217d9ae4fc525372a767e04cfbfc57b9b828a0fe96df","analysis/course_explorer/prepare_applied_math.py":"738801649dfb0df851849da29d8c8c4f6acebfa86cbf35506ef850e9e485a069","analysis/course_explorer/build_explorer.py":"2172a12aaadc04f829122fb672ca9bf58c424f7631e1cc6a99b856b0a6455559","output/northeastern-complex/programs.json":"89cee398d91c43c9737bf4d21e9798308bbe9040cb8ee87600eaf7421dcb64c3","output/northeastern-complex/summary.json":"30e4329400a591bc2729d42209191b347bb2f79211f0468dc3f6d885fc138e80","output/northeastern-complex/semantic/embedding_metadata.json":"76181b2e7feda090823d5f16b9036faaed68814b2e3e95710443207a9dfad192","output/northeastern-complex/tda/witnessed_summary.json":"a336d01e92b0b1c8c810cfdeef1d0bd5fa0bedc7301b642ad8b12a88c3496668","output/northeastern-complex/course-tda/topology_comparison.json":"f2d138ac7bfca8059f56586bcdc3821e46aa16352ba156ad24f71bddc9c0bc46","output/northeastern-complex/course-filtered/topology_comparison.json":"3ea943674d402344c58da352688ef36786754b921b5d9b0171891d510861644a","output/northeastern-complex/course-explorer/overview.json":"1ca01b849c2396672f2539dfa36fa6cc89ba76e5268c51e1eb69117a3b965272","output/northeastern-complex/course-explorer/applied-math.json":"103cc4b50e98562d27afd1cbe57dce5a6b834d7ecbefbb2282bd12849a258a8a","output/northeastern-complex/course-filtered/exclusion_manifest.json":"7932111464816caba43fca744123f1161dac2f2c00a20cef27b7ac574632cf3c","analysis/h2_features/program_features.py":"a6db4d6d004a74e839685898810c7b36e31bbf1325d84eb49b588a0303e908e1","analysis/h2_features/course_features.py":"9918c4ecae81f19c8b9fe1ab20317268c99a32b701fdf3f4b6c16c8864aa2a74","analysis/h2_features/independent_verify.py":"e27abe64ccc7eb8057b00c07a3899acd50c06a8521442ab8407d23cef1976207","analysis/h2_ui/build_panel.py":"2982244e4794971ad234cde2f93fafb8c48b65daa52af809d267abedf7efdcf7","analysis/h2_ui/h2_panel.html":"1fac76d126aa7e77748f86bcf1ed4447aab9fb9e801ac13123c4a072149052f8","output/northeastern-complex/h2-features/program_features.json":"f2c5ade0004e3369b6261a3290005d384a1e0bf857c8dcd4f5ecbae21485251f","output/northeastern-complex/h2-features/course_features.json":"7c2be3456315a57a55e0e963f67121c6ea126dfce4342ba278e23831516129d5","analysis/graduate_topology/embeddings.py":"9fe3f5cc7597afc9c36c2c1f4b18c1737c32a689887d1fb75294561518bc8bc2"},"actual_h2_features":{"coefficient_field":"F2","program_snapshots":13,"program_representatives":267,"course_snapshots":12,"course_representatives":18,"representative_type":"Static noncanonical original-vertex triangle cycles, not assigned persistence generators.","validation":"Zero boundary and nonboundary in the declared full ambient complex; exact boundary reduction or cocycle certificates.","applied_math_necessity":"Claimed only with a relative cocycle/deletion-image proof or a forced triangle containing an Applied Math course. Focused course scope is explicit.","basis_coverage":"Complete program H2 bases at selected snapshots; course global examples are selected representatives, not complete bases or claims of mutual independence.","drawing":"Combinatorial/spectral graph layout projected onto the screen; not similarity-distance geometry."}},"demo":{"scope":"Illustration only; no catalog vertices or project results","construction":"General simplex filtration, not a flag filtration: the 3-simplex is deliberately delayed until after its boundary.","coefficients":"F2","vertex_birth":0,"simplex_births":{"A":0,"B":0,"C":0,"D":0,"AB":1,"BC":1,"CD":1,"AD":1,"AC":2,"BD":2,"ABC":2,"ABD":2,"ACD":2,"BCD":2,"ABCD":3},"H1_interval":[1,2],"H2_interval":[2,3],"default_threshold":2.5,"explanation":"The tetrahedral boundary has beta2=1; adding the filled 3-simplex kills that class. A filled simplex itself has beta2=0."}}</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),names=['A','B','C','D'];
+const pairs=[[0,1,1],[0,2,2],[0,3,1],[1,2,1],[1,3,2],[2,3,1]],faces=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+const vertices=[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]],initialRotation={yaw:.75,pitch:.49};
+let yaw=initialRotation.yaw,pitch=initialRotation.pitch,drag=null;
+function project(){return vertices.map(([x,y,z])=>{const a=Math.cos(yaw)*x+Math.sin(yaw)*z,b=-Math.sin(yaw)*x+Math.cos(yaw)*z,c=Math.cos(pitch)*y-Math.sin(pitch)*b,d=Math.sin(pitch)*y+Math.cos(pitch)*b;return [180+74*a,160-74*c,d]})}
+function render(){
+ const t=Number($('threshold').value),regime=t<1?'isolates':t<2?'cycle':t<3?'shell':'solid';
+ const shell=regime==='shell',solid=regime==='solid',surface=t>=2,cycle=regime==='cycle',points=project();
+ const admitted=pairs.filter(p=>p[2]<=t),fvector=[4,admitted.length,surface?4:0,solid?1:0],betti=[t<1?4:1,cycle?1:0,shell?1:0,0];
+ $('threshold-value').textContent=t.toFixed(2);$('threshold').setAttribute('aria-valuetext',`${t.toFixed(2)}; ${betti[0]} components, ${betti[1]} loops, ${betti[2]} enclosed cavities`);
+ const colors=solid?['#d6ac55','#e8c979','#c39540','#f0dca5']:['#8ebbc2','#b3d4d8','#6fa6b0','#c1dce0'];
+ $('demo-faces').innerHTML=surface?faces.map((face,i)=>({face,i,depth:face.reduce((a,j)=>a+points[j][2],0)/3})).sort((a,b)=>a.depth-b.depth).map(({face,i})=>`<polygon class="state-face" data-face="${face.map(i=>names[i]).join('')}" points="${face.map(i=>points[i].slice(0,2).join(',')).join(' ')}" style="fill:${colors[i]};fill-opacity:${solid?.94:.28}"/>`).join(''):'';
+ $('demo-edges').innerHTML=admitted.map(([a,b])=>`<line class="state-edge" data-pair="${names[a]}${names[b]}" x1="${points[a][0]}" y1="${points[a][1]}" x2="${points[b][0]}" y2="${points[b][1]}" style="stroke:${solid?'#80571d':'#006b78'}"/>`).join('');
+ $('demo-nodes').innerHTML=points.map(([x,y],i)=>`<circle class="state-node" cx="${x}" cy="${y}" r="7.5"/><text x="${x+(x>180?14:-14)}" y="${y+(y>160?21:-14)}" text-anchor="middle" fill="#172b40" font-family="system-ui,sans-serif" font-size="22" font-weight="600">${names[i]}</text>`).join('');
+ for(let i=0;i<3;i++)$('beta'+i).textContent=betti[i];fvector.forEach((n,i)=>$('f'+i).textContent=n);$('total-faces').textContent=fvector.reduce((a,b)=>a+b,0);
+ const texts={isolates:['Four separate components','Only the four vertices are present. Each is a connected component; there are no loops or enclosed cavities.'],cycle:['One connected loop','AB, BC, CD, and DA form a four-edge cycle. No triangles are present to fill it, so β₁ = 1.'],shell:['A hollow tetrahedron boundary','All four triangular faces are present, but the three-dimensional interior is absent. The closed surface encloses one cavity: β₂ = 1.'],solid:['A filled three-dimensional simplex','The interior 3-simplex is now present. It fills the enclosed cavity, so β₂ becomes 0. The whole tetrahedron is contractible.']}[regime];
+ $('regime').textContent=texts[0];$('regime-text').textContent=texts[1];
+ $('projection-note').textContent=shell?'Hollow surface: four triangular faces enclose an empty interior. The 3-simplex is absent. Translucent faces let you inspect the whole boundary.':solid?'Filled solid: the same four triangular faces and the three-dimensional interior are included. The interior fills the cavity.':'Four vertices of a three-dimensional tetrahedron, projected onto the screen. Rotation changes only the drawing, not the simplices.';
+ $('complex-desc').textContent=`Illustrative non-flag filtration at ${t.toFixed(2)}: ${fvector[0]} vertices, ${fvector[1]} edges, ${fvector[2]} triangular faces, ${fvector[3]} filled tetrahedra; Betti numbers ${betti.join(', ')}. ${shell?'The tetrahedron boundary encloses an empty interior.':solid?'The filled three-dimensional simplex includes its interior.':''} Drag or use arrow keys to rotate this projection.`;
+ const x=38+188*t;$('barcode-cursor').setAttribute('x1',x);$('barcode-cursor').setAttribute('x2',x);$('barcode-dot').setAttribute('cx',x);
+ document.querySelectorAll('[data-threshold]').forEach(b=>b.setAttribute('aria-pressed',String(regime===['isolates','cycle','shell','solid'][Number(b.dataset.threshold)])));
+ window.methodDemo={threshold:t,regime,fvector,betti,edges:admitted.map(([a,b])=>[names[a],names[b]]),H1_interval:{birth:1,death:2},H2_interval:{birth:2,death:3},construction:'educational non-flag simplex filtration',illustration_only:true,rotation:{yaw,pitch},projected_vertices:points};
+}
+function resetView(){yaw=initialRotation.yaw;pitch=initialRotation.pitch;render()}
+$('threshold').addEventListener('input',render);document.querySelectorAll('[data-threshold]').forEach(b=>b.addEventListener('click',()=>{$('threshold').value=b.dataset.threshold;render()}));$('reset-view').addEventListener('click',resetView);
+const svg=$('complex-demo');
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);svg.classList.add('rotating')});
+svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;render()});
+function endDrag(e){if(drag&&drag.id===e.pointerId){drag=null;svg.classList.remove('rotating')}}
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);svg.addEventListener('lostpointercapture',()=>{drag=null;svg.classList.remove('rotating')});
+svg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){resetView();return}if(e.key==='ArrowLeft')yaw-=.15;if(e.key==='ArrowRight')yaw+=.15;if(e.key==='ArrowUp')pitch=Math.min(1.5,pitch+.15);if(e.key==='ArrowDown')pitch=Math.max(-1.5,pitch-.15);render()});render();
+})();
+</script>
+<!--NUPORTAL:scripts--><script>
+(() => {
+ const known={"index.html":"Home","pathway-review/executive-summary.html":"Executive summary","pathway-review/index.html":"Leadership briefing","course-review/index.html":"Course review","ms-review/index.html":"MS review","clustering/index.html":"Clustering","clustering/mapper.html":"TDA Mapper","clustering/mapper-consensus.html":"Mapper vs consensus","northeastern-complex/index.html":"Topology guide","northeastern-complex/explorer.html":"Program explorer","northeastern-complex/course-explorer.html":"Course explorer","northeastern-complex/tda.html":"Program TDA","northeastern-complex/semantic-comparison.html":"Semantic comparison","northeastern-complex/course-comparison.html":"Course analysis","northeastern-complex/course-filter-comparison.html":"Course filter","northeastern-complex/applied-math-curriculum.html":"Applied Math pilot","northeastern-complex/methods.html":"Mathematics & methods"},bar=document.getElementById('nu-bar'),key=bar.dataset.key;
+ document.body.dataset.nu=key;
+ const home=new URL(bar.querySelector('.nu-brand').href),root=new URL('./',home);
+ const byId=id=>document.getElementById(id),back=bar.parentNode.querySelector('.nu-back');
+ const canonical=href=>{
+  if(!href)return '';
+  const u=new URL(href,location.href);
+  if(!u.href.startsWith(root.href))return '';
+  const local=u.pathname.slice(root.pathname.length);
+  return [local,local+'.html',local+'index.html',local+'/index.html'].find(p=>Object.prototype.hasOwnProperty.call(known,p))||local||'index.html'
+ };
+ const menu=byId('nu-menu'),query=byId('nu-query');
+ const keywords={
+  'Tune 3D projections':'UMAP t-SNE parameters settings tuning',
+  'Compare with PCA':'UMAP t-SNE projections dimensionality reduction',
+  'TDA Mapper':'topological data analysis overlapping groups local clusters graph node edge cover lens programs courses',
+  'Mapper vs consensus':'agreement disagreement compare clustering methods cross-listing consolidation shared cores courses MS programs',
+  'Program TDA':'topological data analysis homology persistence barcodes Betti',
+  'Course TDA':'topological data analysis homology persistence Betti',
+  'Course filter':'generic topics capstone practicum',
+  'Semantic comparison':'embeddings TF-IDF',
+  'MS review cases':'shared core concentrations consolidation merger',
+  'Course review queue':'cross-listing retirement consolidation overlap',
+  'Executive summary':'Waleed ranked opportunities decisions priorities cross-listing consolidation shared MS cores next steps',
+  'Leadership briefing':'overview priorities',
+  'Mathematics & methods':'modeling formulas similarity TDA',
+  'Program explorer':'simplicial complex vertices 3D MS PhD',
+  'Course explorer':'simplicial complex vertices 3D'
+ };
+ const norm=s=>s.toLowerCase().replaceAll('β₂','beta2').replace(/[^a-z0-9]/g,'');
+ function filter(){
+  const words=query.value.trim().toLowerCase().split(/\s+/);
+  let count=0;
+  for(const col of menu.querySelectorAll('.nu-col')){
+   const head=col.querySelector('h3').textContent;
+   let shown=0;
+   for(const a of col.querySelectorAll('a')){
+    const text=norm(head+' '+a.textContent+' '+(keywords[a.textContent]||''));
+    a.hidden=!words.every(w=>text.includes(norm(w)));if(!a.hidden)shown++;
+   }
+   col.hidden=!shown;count+=shown
+  }
+  byId('nu-empty').hidden=!!count
+ }
+ byId('nu-browse').addEventListener('click',()=>{query.value='';filter();menu.showModal();menu.scrollTop=0;query.focus()});
+ byId('nu-close').addEventListener('click',()=>menu.close());
+ menu.addEventListener('click',ev=>{
+  if(ev.target.closest('a'))menu.close();
+  if(ev.target===menu){const r=menu.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)menu.close()}
+ });
+ window.addEventListener('pagehide',()=>{if(menu.open)menu.close()});
+ query.oninput=filter;
+ query.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();menu.close()}
+  if(e.key==='Enter')menu.querySelector('.nu-col a:not([hidden])')?.click()
+ };
+ byId('nu-top').onclick=()=>{window.scrollTo(0,0);bar.querySelector('a').focus({preventScroll:true})};
+ const prevKey='nu-curriculum-prev',currentPath=canonical(location.href);
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');
+  if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;
+  const to=canonical(a.href);
+  if(known[to]&&to!==currentPath){
+   try{sessionStorage.setItem(prevKey,JSON.stringify({to,from:currentPath,at:Date.now()}))}catch{}
+  }
+ });
+ if(key==='home')return;
+
+ // Same-project history only. A bookmark always has a safe parent.
+ const initial=back.href,defaultText=back.lastElementChild.textContent;
+ const quick=document.createElement('a');
+ quick.className='nu-quick';quick.textContent='← Back';quick.hidden=true;
+ byId('nu-browse').before(quick);
+ new IntersectionObserver(([entry])=>{
+   quick.hidden=entry.isIntersecting||scrollY<10;
+ },{rootMargin:'-54px 0px 0px'}).observe(back);
+ let from='';
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(prevKey)||'null');
+  if(saved&&saved.to===currentPath&&known[saved.from]&&Date.now()-saved.at<90000)from=saved.from;
+  sessionStorage.removeItem(prevKey);
+  if(history.state?.nuFrom)from=history.state.nuFrom;
+  if(from)history.replaceState({...history.state,nuFrom:from},'');
+ }catch{}
+ function previous(){
+  const api=window.navigation;
+  if(api?.currentEntry&&api.currentEntry.index>=0){
+   const entry=api.entries()[api.currentEntry.index-1];
+   const f=canonical(entry?.url);
+   return known[f]?{file:f,url:entry.url}:null
+  }
+  const f=from||canonical(document.referrer);
+  return history.length>1&&known[f]?{file:f,url:new URL(f,root).href}:null
+ }
+ let activeView='';
+ const stamp=(evt)=>{
+  const inside=window.__portalCanBack?.(),prior=previous();
+  const here=inside||prior?.file===currentPath;
+  const txt=here?'Back':prior?'Back to '+known[prior.file]:defaultText;
+  back.lastElementChild.textContent=txt;
+  back.href=prior?.url||initial;
+  back.setAttribute('aria-label',txt);
+  quick.href=back.href;
+  quick.setAttribute('aria-label',txt);
+  quick.title=txt;
+  if(evt?.detail?.label)activeView=evt.detail.label;
+  const trail=byId('nu-view'),label=(key==='clusters'&&activeView)||document.querySelector('header button[aria-current="page"]')?.textContent||activeView;
+  if(label)trail.textContent=' / '+label;
+  if(['ms','courses','brief'].includes(key)&&label)document.title=label+' · '+known[currentPath]+' · Northeastern';
+ };
+ for(const link of [back,quick])link.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(window.__portalCanBack?.()){e.preventDefault();window.__portalBack();return}
+  if(previous()){e.preventDefault();history.back()}
+ });
+ window.addEventListener('portalstate',stamp);
+ window.addEventListener('pageshow',()=>stamp());
+ window.addEventListener('popstate',()=>queueMicrotask(()=>stamp()));
+ window.addEventListener('hashchange',()=>stamp());
+ stamp();
+ if(key==='brief'){
+  const mast=document.querySelector('header .mast');
+  mast.querySelector('.brand').textContent='Leadership briefing';
+  mast.querySelectorAll('.small').forEach(el=>el.hidden=true);
+  const rename={courses:'Course priorities',ms:'MS priorities'};
+  for (const [id,name] of Object.entries(rename))document.querySelector('header [data-tab="'+id+'"]').textContent=name;
+  document.querySelector('footer span').textContent='Northeastern University · 13 December 2026 · Catalog evidence';
+  stamp()
+ }
+ if(key==='clusters'){
+  document.querySelector('header .strip').prepend(document.querySelector('header h1'));
+ }
+ // Open the requested record even when a long queue precedes it on mobile.
+ if(['brief','courses','ms'].includes(key)&&location.hash.includes('?')){
+  const nav=performance.getEntriesByType('navigation')[0];
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const dest=key==='brief'?document.querySelector('#results>details[open]'):
+    ['pair','program','course','case'].some(k=>params.has(k))&&innerWidth<=740?byId('evidence'):null;
+  if(dest&&(!nav||nav.type==='navigate'))requestAnimationFrame(()=>{
+   if(scrollY===0&&dest.getBoundingClientRect().top>innerHeight*.65)dest.scrollIntoView({block:'start'})
+  });
+ }
+ if(!['brief','courses','ms','clusters','mapper','agreement','executive'].includes(key)){
+  const header=document.querySelector('header');
+  for(const a of document.querySelectorAll('a[href="index.html"]')){
+   if(a.classList.contains('brand')||a.closest('#nu-menu,#nu-end,.nu-bar,#nu-trail'))continue;
+   if(a.textContent.trim().toLowerCase()==='project home'||a.textContent.trim().toLowerCase()==='project guide'){
+    a.textContent='Topology guide';a.setAttribute('aria-label','Topology guide')
+   }
+  }
+  const title=header.querySelector('h1'),actions=header.querySelector('.top-actions,nav');
+  if(title){
+   const exports=[...actions.querySelectorAll('button,a[href$=".pdf"]')];
+   const sub=document.createElement('div');
+   sub.className='nu-title';sub.append(title,...exports);
+   const links=[
+    ['index.html','Guide'],['explorer.html','Program explorer'],['tda.html','Program TDA'],
+    ['semantic-comparison.html','Embeddings'],['course-explorer.html','Course explorer'],
+    ['course-comparison.html','Course TDA'],['course-filter-comparison.html','Course filter'],
+    ['methods.html','Methods'],['applied-math-curriculum.html','Applied Math']
+   ];
+   const list=document.createElement('div');list.className='nu-tabs';list.setAttribute('role','navigation');list.setAttribute('aria-label','Topology pages');
+   for(const [u,n]of links){
+    const a=document.createElement('a');a.href=u;a.textContent=n;
+    if(u===currentPath.split('/').at(-1))a.setAttribute('aria-current','page');
+    list.append(a)
+   }
+   if(key==='program'||key==='course'){
+    const jumps=document.createElement('span');jumps.className='nu-jump';
+    jumps.innerHTML='<a href="#complex-canvas">Jump to 3D</a><a href="#h2-features">β₂ evidence</a>';
+    sub.insertBefore(jumps,exports[0])
+   }
+   const menu=document.createElement('select');
+   menu.className='nu-switch';menu.setAttribute('aria-label','Choose a topology page');
+   for(const a of list.children)menu.add(new Option(a.textContent,a.href,false,a.hasAttribute('aria-current')));
+   menu.addEventListener('change',()=>{location.assign(menu.value)});
+   window.addEventListener('pageshow',()=>{menu.value=list.querySelector('[aria-current]').href});
+   header.replaceChildren(sub,list,menu);
+  }else{
+   const brand=header.querySelector('.brand');
+   brand.textContent='Topology guide';brand.setAttribute('aria-label','Topology guide');
+   const local=header.querySelector('.header-nav a[href="index.html"]');local?.remove();
+   const add=(text,path)=>{const a=document.createElement('a');a.href=path;a.textContent=text;actions.append(a)};
+   if(key==='math'){add('MS review','../ms-review/index.html#applied-math');add('Cluster analysis','../clustering/index.html#applied-math')}
+   if(key==='model')add('Clustering methods','../clustering/index.html#methods');
+  }
+ }
+})();
+
+
+</script><!--/NUPORTAL--></body></html>

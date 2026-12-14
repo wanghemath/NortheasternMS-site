@@ -1,0 +1,127 @@
+{
+  "catalog_edition": "2026-2027",
+  "catalog_snapshot_date": "2026-10-05",
+  "snapshot_id": "programs.witnessed.q5",
+  "feature_id": "programs.witnessed.q5.h2.030",
+  "ambient_vertices": 133,
+  "ambient_beta2": 31,
+  "coefficient_field": "F2",
+  "source_sha256": {
+    "h2-features/program_features.json": "f2c5ade0004e3369b6261a3290005d384a1e0bf857c8dcd4f5ecbae21485251f",
+    "programs.json": "89cee398d91c43c9737bf4d21e9798308bbe9040cb8ee87600eaf7421dcb64c3",
+    "courses.json": "76dd7a176020c761059bda5f0c1aabcad6af1d578cbd3cc6ab2d6324519e4238"
+  },
+  "stage_scope": "Only the four selected program vertices; no full-complex Betti numbers are assigned to q4 or q6 here.",
+  "stages": {
+    "4": {
+      "q": 4,
+      "fvector": [
+        4,
+        6,
+        4,
+        1
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "triangles": [
+        [
+          "p004",
+          "p009",
+          "p032"
+        ],
+        [
+          "p004",
+          "p009",
+          "p127"
+        ],
+        [
+          "p004",
+          "p032",
+          "p127"
+        ],
+        [
+          "p009",
+          "p032",
+          "p127"
+        ]
+      ],
+      "tetrahedron": true
+    },
+    "5": {
+      "q": 5,
+      "fvector": [
+        4,
+        6,
+        4,
+        0
+      ],
+      "betti": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "triangles": [
+        [
+          "p004",
+          "p009",
+          "p032"
+        ],
+        [
+          "p004",
+          "p009",
+          "p127"
+        ],
+        [
+          "p004",
+          "p032",
+          "p127"
+        ],
+        [
+          "p009",
+          "p032",
+          "p127"
+        ]
+      ],
+      "tetrahedron": false
+    },
+    "6": {
+      "q": 6,
+      "fvector": [
+        4,
+        6,
+        3,
+        0
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "triangles": [
+        [
+          "p004",
+          "p009",
+          "p032"
+        ],
+        [
+          "p004",
+          "p009",
+          "p127"
+        ],
+        [
+          "p009",
+          "p032",
+          "p127"
+        ]
+      ],
+      "tetrahedron": false
+    }
+  },
+  "proposal_status": "Discussion proposals; not approved curriculum or enrollment advice."
+}

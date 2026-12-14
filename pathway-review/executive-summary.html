@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive summary for Waleed · Northeastern curriculum review</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:var(--nu-paper);font:16px/1.5 var(--nu-ui);color:var(--nu-ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,.pick h3,.ordinal{font-family:var(--nu-display);font-weight:500;line-height:1.1;letter-spacing:-.035em}
+p{text-wrap:pretty}
+h3{line-height:1.23;letter-spacing:-.02em}
+h4{font-size:15px}
+a{color:var(--nu-teal);font-weight:600;text-underline-offset:3px;text-decoration-color:#89afab}
+a:hover{color:#004d46;text-decoration-color:currentColor}
+.limit{width:min(91%,1260px);margin-inline:auto}
+.print{display:none}
+.opening{padding:25px 0 23px}
+.eyeline,.heading,.jumps,.sectionHead,.pickHead,.downloads{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.eyeline,.heading,.sectionHead{justify-content:space-between}
+.eyeline>span,.pre,.pickHead{color:var(--nu-wine);font-size:12px;line-height:1.45;text-transform:uppercase;letter-spacing:.112em;font-weight:730}
+.eyeline i{display:inline-block;width:25px;height:1px;background:currentColor;vertical-align:middle;margin:0 9px}
+.downloads{font-size:14px;gap:10px 19px}
+.downloads a{display:inline-flex;align-items:baseline;gap:9px;text-decoration:none}
+.downloads small{font-size:12px;letter-spacing:.03em}
+.downloads .pdf{background:var(--nu-wine);color:white;border-radius:5px;padding:9px 14px}
+.downloads a:first-child:hover{text-decoration:underline}
+.downloads .pdf:hover{background:#851027}
+.opening h1{font-size:clamp(40px,4.45vw,69px);letter-spacing:-.045em;margin:10px 0 12px}
+.intro{font-size:clamp(17px,1.38vw,20px);line-height:1.48;max-width:89ch;color:#36505a}
+.intro strong{font-weight:660;color:var(--nu-ink)}
+.attribution{font-size:13px;color:var(--nu-mute);margin-top:12px}
+.first{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px);margin-top:5px}
+.pick{display:flex;flex-direction:column;padding:clamp(19px,1.9vw,28px);background:white;border:1px solid var(--nu-line);border-radius:9px;border-top:4px solid var(--nu-teal);box-shadow:0 3px 9px #0a302d05}
+.pickHead{align-items:center;gap:14px;color:var(--nu-teal)}
+.ordinal{font-size:36px;font-variant-numeric:lining-nums;line-height:1;letter-spacing:-.05em}
+.pick h3{font-size:clamp(24px,2.14vw,33px);margin:17px 0 6px;text-wrap:balance;line-height:1.13}
+.code{font-weight:650;font-size:14px;color:var(--nu-teal)}
+.reason{margin:15px 0 20px;color:#40565f;font-size:15.5px;line-height:1.48}
+.reason b{color:var(--nu-ink)}
+.request{margin-top:auto;border-top:1px solid var(--nu-line);padding-top:15px;line-height:1.42;font-size:15px}
+.request b{display:block;margin-bottom:4px;font-size:14px}
+.jump{display:flex;align-items:center;gap:8px;margin-top:19px;text-decoration:none;align-self:flex-start;font-size:14px}
+.jump:hover{text-decoration:underline}
+.jump span{font-size:18px;line-height:1}
+.pick:first-child{background:#133a40;color:#fff;border-color:#133a40}
+.pick:first-child :is(.pickHead,.code,.jump){color:#9fe2d6}
+.pick:first-child .ordinal{color:#ffdb95}
+.pick:first-child .reason{color:#dfecea}
+.pick:first-child .reason b{color:white}
+.pick:first-child .request{border-color:#4b6b70}
+.rationale{font-size:15px;color:var(--nu-mute);padding:22px 0 24px}
+.rationale strong{color:var(--nu-ink)}
+.jumps{padding:17px 0 20px;color:var(--nu-mute);font-size:14px;border-top:1px solid var(--nu-line);gap:12px clamp(14px,2.4vw,37px)}
+.jumps a{text-decoration:none}
+.jumps a:hover{text-decoration:underline}
+.rankings{background:#fff;border-block:1px solid var(--nu-line);padding:45px 0}
+.pre{margin-bottom:7px}
+h2{font-size:clamp(33px,3.2vw,46px)}
+.hint{color:var(--nu-mute);margin:12px 0}
+#allEvidence{background:white;border:1px solid #92b6af;border-radius:5px;color:var(--nu-teal);font:600 14px/1.35 var(--nu-ui);padding:8px 13px;cursor:pointer}
+#allEvidence:hover{border-color:var(--nu-teal);background:#eef6f5}
+summary{cursor:pointer}
+.method{font-size:15px;max-width:1120px;color:#39515b}
+.method summary{color:var(--nu-teal);font-weight:600}
+.method summary:hover{text-decoration:underline}
+.method[open] summary{margin-bottom:14px}
+.method p+p,.method .facts+p{margin-top:12px}
+.category{margin-top:39px}
+.sectionHead{justify-content:flex-start;gap:6px 20px;margin-bottom:14px;align-items:baseline}
+.sectionHead h3{font:500 29px/1.2 var(--nu-display);letter-spacing:-.03em}
+.sectionHead p{color:var(--nu-mute);font-size:15px}
+.list{border-top:2px solid #326863;border-bottom:1px solid var(--nu-line)}
+.colnames,.case summary{display:grid;grid-template-columns:22px 1.02fr 1.45fr 1.22fr 27px;gap:clamp(12px,1.65vw,25px);align-items:start;padding:18px clamp(10px,1.5vw,20px)}
+.colnames{padding-block:10px;background:#eef4f3;font-size:13px;color:#486369;font-weight:650}
+.case+details{border-top:1px solid var(--nu-line)}
+.case summary{list-style:none;font-size:15px;line-height:1.48}
+.case summary::-webkit-details-marker{display:none}
+.case summary:hover,.case[open] summary{background:#f5f9f8}
+.case:target{box-shadow:inset 3px 0 0 var(--nu-wine)}
+.case:target summary{background:#faf6ef;box-shadow:inset 3px 0 0 var(--nu-wine)}
+.num{font:normal 25px/1.1 var(--nu-display);color:var(--nu-teal)}
+.identity strong{display:block;font-size:17px;line-height:1.29;letter-spacing:-.015em}
+.identity small{display:block;font-weight:550;font-size:14px;margin-top:4px;color:var(--nu-mute)}
+.signal{display:inline-flex;gap:7px;align-items:center;margin-top:10px;font-weight:600;font-size:12px;color:var(--nu-teal)}
+.signal::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.mixed{color:#925410}
+.low{color:#576974}
+.who b{display:block;margin-bottom:3px;font-size:14px}
+.why,.who{color:#344f58;text-wrap:pretty}
+.who b,.facts h4,.facts b{color:var(--nu-ink)}
+.expand{display:grid;place-content:center;border:1px solid #b6cfcb;border-radius:50%;height:27px;width:27px;color:var(--nu-teal)}
+.expand:after{content:'+';font-size:22px;font-weight:450;line-height:1}
+details[open] .expand:after{content:'−'}
+.inside{font-size:15px;border-top:1px dashed #ccd8d6;padding:18px 28px 23px 60px;color:#40565f}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+.facts h4{margin-bottom:4px}
+.pairCheck{border-block:1px solid var(--nu-line);margin-block:15px}
+.checkline{display:grid;align-items:baseline;gap:8px 22px;grid-template-columns:1fr auto minmax(182px,auto);font-size:14px;padding:12px 0}
+.checkline+.checkline{border-top:1px solid var(--nu-line)}
+.checkline .modelLink{text-align:right}
+.counts{display:flex;gap:5px 18px;flex-wrap:wrap}
+.counts span{white-space:nowrap}
+.sources{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;font-size:14px}
+.sources span{font-weight:450;color:var(--nu-mute)}
+.boundary{background:#eef5f3;margin-top:38px;padding:19px 22px;font-size:15px}
+.boundary h3{margin-bottom:6px}
+.heading a{font-size:15px}
+.guard{margin-block:22px 8px;font-size:15px;border-left:3px solid var(--nu-wine);padding-left:18px}
+footer.limit{font-size:14px;color:var(--nu-mute);padding:10px 0 30px}
+@media(max-width:1000px){
+ .limit{width:93%}
+ .pickHead{gap:8px}
+ .pick{padding:17px}
+ .checkline{grid-template-columns:1fr auto}
+ .checkline .recordLink{grid-column:1/-1}
+ .inside{padding-inline:48px 17px}
+ .identity strong{font-size:16px}
+ .case summary{font-size:14px}
+}
+@media(max-width:820px){
+ .limit{width:90%}
+ .first{grid-template-columns:1fr}
+ .pick{padding:21px}
+ .pick h3{font-size:28px;margin:12px 0 5px}
+ .pickHead{gap:12px}
+ .ordinal{font-size:29px}
+ .reason{margin:12px 0}
+ .jump{margin-top:14px}
+ .eyeline{gap:18px}
+ .opening h1{margin-top:19px}
+ .facts{grid-template-columns:1fr}
+ .colnames{display:none}
+ .case summary{grid-template-columns:21px 1fr 28px;gap:10px;font-size:15px;padding:18px 11px}
+ .why,.who{grid-column:2/-1}
+ .expand{grid-column:3;grid-row:1}
+ .inside{padding:16px}
+ .checkline{grid-template-columns:1fr}
+ .checkline .modelLink{text-align:left}
+ .signal{margin-top:5px}
+ .heading{align-items:start}
+ .identity strong{font-size:17px}
+ .category{margin-top:30px}
+ .rankings{padding:32px 0}
+}
+@media(max-width:530px){
+ .eyeline>span,.pre{font-size:10.5px}
+ .eyeline i{width:13px;margin-inline:3px}
+ .downloads{gap:8px 14px;font-size:13px}
+ .downloads a{gap:5px}
+ .downloads .pdf{padding:8px 10px}
+ .jumps span{display:none}
+ .opening{padding:18px 0}
+ .boundary{padding:15px}
+ .opening h1{font-size:clamp(36px,9.9vw,44px)}
+ .intro{font-size:16px}
+ .inside{font-size:14px}
+ .case summary{grid-template-columns:16px 1fr 25px;padding-inline:6px;gap:9px}
+ .expand{width:25px;height:25px}
+ .num{font-size:20px}
+ .checkline{font-size:13px}
+}
+@page{size:letter;margin:.46in .52in}
+@media print{
+ body{font:10pt/1.35 Arial,sans-serif;background:white;color:#152f39;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .web,.rankings,.downloads,.jump,.jumps,.rationale{display:none}
+ .print{display:block}
+ .limit{width:100%}
+ .opening{padding:0 0 10pt}
+ .eyeline>span{font:700 9pt/1.25 Arial,sans-serif;letter-spacing:1pt}
+ .opening h1{font-size:26pt;margin:6pt 0}
+ .intro{font-size:11pt;max-width:none}
+ .attribution{font-size:9pt;margin-top:5pt}
+ .first{display:block;margin:0;border-top:1.5pt solid #254f52}
+ .first .pick{color:#152f39;background:transparent;border:0;border-bottom:.6pt solid #a0b6b6;border-radius:0;box-shadow:none;display:grid;padding:14pt 0;gap:4pt 12pt;grid-template-columns:26% 38% 1fr;line-height:1.35}
+ .first .pick :is(.pickHead,.ordinal,.code,.reason b){color:#005e56}
+ .pickHead{gap:4pt;font:700 8pt/1.2 Arial,sans-serif;letter-spacing:.45pt}
+ .ordinal{font:bold 10pt/1.3 Arial,sans-serif;letter-spacing:0}
+ .pick h3{font-size:13pt;letter-spacing:-.3pt;margin:0;line-height:1.12}
+ .code{font:600 8.6pt/1.3 Arial,sans-serif}
+ .first .pick .reason,.first .pick .reason b,.request{margin:0;color:#152f39;border:0;font-size:10.5pt;padding:0;line-height:1.39}
+ .reason{grid-area:1/2/5/3}
+ .request{grid-area:1/3/5/4}
+ .request b{font-size:9.5pt;margin-bottom:2pt}
+ .support{font-size:8.1pt;color:#475f65;margin-top:1pt;white-space:nowrap;letter-spacing:-.08pt}
+ h2{font-size:18pt;letter-spacing:-.4pt}
+ .guard{padding-left:8pt;font-size:10pt;line-height:1.4;margin-block:18pt 14pt}
+ .reserves h2{margin:19pt 0 10pt}
+ .reserves div{padding:6pt 0;display:grid;grid-template-columns:21% 35% 1fr;border-top:.6pt solid #a0b6b6;font-size:9.8pt;column-gap:7pt}
+ footer.limit{border-top:1.3pt solid #254f52;margin-top:6pt;padding:9pt 0 0;font:9.5pt/1.4 Arial,sans-serif}
+}
+</style><!--NUPORTAL:css--><style>/* Shared reading and exploration controls. Kept inline for offline use. */
+:root{--nu-ink:#152f39;--nu-mute:#50636c;--nu-teal:#00675f;--nu-line:#cfdbda;--nu-wine:#a6142e;--nu-paper:#f7f7f3;--nu-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--nu-display:Georgia,"Times New Roman",serif;scroll-padding-top:74px}
+.nu-bound{box-sizing:border-box;width:min(93%,1440px);margin-inline:auto}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog){font:normal 14px/1.4 var(--nu-ui);letter-spacing:normal;color:var(--nu-ink);text-align:left;text-transform:none}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog) *{box-sizing:border-box}
+:where(#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,.nu-tabs,.nu-title):is(div,dialog) :is(a,button){display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;font:inherit;font-weight:600;letter-spacing:normal;color:var(--nu-teal);text-transform:none;line-height:1.38;text-decoration:none;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;cursor:pointer;white-space:normal}
+:where(#nu-trail,#nu-menu,#nu-end,.nu-cross,.nu-title) :is(a,button):hover,a.nu-detail:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #d39323!important;outline-offset:3px}
+#nu-bar{background:var(--nu-ink);color:#fff;position:sticky;z-index:23;top:0;width:100%;box-shadow:0 1px 4px #152f3912}
+#nu-bar>.nu-bound,#nu-bar .nu-primary{display:flex;align-items:center}
+#nu-bar>.nu-bound{justify-content:space-between;min-height:58px;gap:16px}
+#nu-bar a.nu-brand{color:white;font:600 21px/1.2 var(--nu-display);letter-spacing:-.65px;gap:11px;white-space:nowrap}
+#nu-bar svg{display:block;width:auto;flex-shrink:0}
+#nu-bar .nu-primary{align-self:stretch;gap:clamp(4px,1vw,18px)}
+#nu-bar .nu-primary a{height:100%;position:relative;padding:0 9px;color:#dfebed;font-size:14px;white-space:nowrap}
+#nu-bar .nu-primary a[aria-current]{color:white}
+#nu-bar .nu-primary a:hover,#nu-bar #nu-browse:hover{background:#ffffff14;color:white}
+#nu-bar .nu-primary a[aria-current]:after{content:"";height:3px;background:#81d5c7;position:absolute;bottom:0;left:8px;right:8px}
+#nu-bar #nu-browse{padding:7px 12px;gap:8px;border:1px solid #ffffff63;color:white;border-radius:6px;font-size:13px;white-space:nowrap;justify-content:center}
+#nu-menu{width:min(910px,94vw);max-height:89vh;max-height:89dvh;overflow:auto;margin:auto;border:0;border-radius:12px;box-sizing:border-box;background:#fff;padding:22px 28px 28px;box-shadow:0 24px 68px #03182055;overscroll-behavior:contain}
+#nu-menu::backdrop{background:#071d27a6}
+#nu-menu:not([open]),#nu-menu [hidden]{display:none!important}
+html:has(#nu-menu[open]){overflow:hidden}
+#nu-menu .nu-menu-head{display:flex;justify-content:space-between;align-items:center}
+#nu-menu h2{font:600 30px/1.2 var(--nu-display);color:var(--nu-ink);margin:0;letter-spacing:-.7px}
+#nu-menu #nu-close{border:1px solid var(--nu-line);font-size:24px;height:36px;width:36px;justify-content:center;border-radius:6px;text-decoration:none}
+#nu-menu #nu-query{width:100%;font:16px var(--nu-ui);padding:9px 12px;height:42px;margin:15px 0 0;background:#fff;color:var(--nu-ink);border:1px solid #91a8a9;border-radius:5px;box-shadow:none}
+#nu-directory{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;margin-top:21px}
+#nu-menu h3{font:700 14px/1.4 var(--nu-ui);color:var(--nu-ink);margin:0 0 5px;border-bottom:1px solid var(--nu-line);padding:0 0 7px;letter-spacing:normal}
+#nu-menu .nu-col a{display:block;font-weight:500;padding:5px 0}
+#nu-menu .nu-col a:focus,#nu-menu .nu-col a:hover,#nu-close:hover{background:#ecf6f4}
+#nu-trail{display:flex;align-items:center;gap:20px;padding:10px 0;font-size:13px}
+#nu-trail .nu-back{flex:none;border:1px solid #bccfcd;padding:4px 11px;border-radius:5px;background:white;text-decoration:none;min-height:32px}
+#nu-trail .nu-back:hover{border-color:var(--nu-teal);background:#eef8f5}
+#nu-trail .nu-back span:first-child{font-size:19px;line-height:1}
+#nu-trail .nu-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:3px 9px;color:var(--nu-mute)}
+#nu-trail .nu-crumbs i{font-style:normal;color:#72878a}
+#nu-view:empty{display:none}
+#nu-trail .nu-period{margin-left:auto;color:var(--nu-mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+#nu-end{background:#fff;border-top:1px solid var(--nu-line)}
+#nu-end>.nu-bound,#nu-end .nu-related{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#nu-end>.nu-bound{padding-block:24px 32px}
+#nu-end .nu-related a{font-weight:500}
+#nu-end #nu-top{color:var(--nu-mute)}
+.nu-cross{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin:10px 0 13px;background:#eef6f4;border-left:3px solid #4b9c93;padding:8px 12px;grid-column:1/-1}
+.nu-cross a,a.nu-detail{font:600 13px/1.5 var(--nu-ui);color:var(--nu-teal);text-decoration:none}
+a.nu-detail{margin-left:6px}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header{border-top:0;box-shadow:none;background:#fff;border-bottom:1px solid var(--nu-line)}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.mast.kicker,.strip>.eyebrow,.mast .small[hidden]),body[data-nu="ms"] header .brand{display:none}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .wrap{padding-block:9px 0}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.between,.strip,.mast){padding-block:0;margin-block:0;gap:8px}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(h1,.mast .brand){font:600 clamp(23px,2.15vw,32px)/1.18 var(--nu-display);letter-spacing:-.7px;color:var(--nu-ink);margin:0}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.lede,.deck){margin:4px 0 0;max-width:none;font-size:14px;color:var(--nu-mute)}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(nav:not(.header-nav),.nu-tabs){display:flex;gap:5px 18px;flex-wrap:wrap;align-items:stretch;margin:7px 0 -1px;padding:0;overflow:visible}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement),body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font:600 14px/1.4 var(--nu-ui);letter-spacing:0;text-transform:none;background:transparent;color:#4b6269;border:0;border-bottom:3px solid transparent;margin:0;border-radius:0;padding:9px 1px 10px;box-shadow:none}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement)[aria-current],body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a[aria-current]{color:var(--nu-wine);border-bottom-color:currentColor}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement):hover,body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a:hover{color:var(--nu-teal);border-bottom-color:#6eb3ac}
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top{display:block;min-height:0;padding:10px max(3.5%,calc((100% - 1440px)/2)) 0}
+body[data-nu="clusters"] :is(.nu-mapper,.nu-agreement){text-decoration:none}
+body[data-nu] .nu-title{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.nu-title h1{margin-right:auto!important}
+.nu-title .nu-jump{display:inline-flex;align-items:center;gap:15px}
+.nu-title>:is(button,a){border:1px solid var(--nu-line);border-radius:5px;padding:6px 11px}
+body[data-nu] .site-header .header-inner{min-height:0;padding-block:9px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+body[data-nu] .site-header .brand{font:600 21px/1.2 var(--nu-display);color:var(--nu-ink);letter-spacing:-.4px;white-space:nowrap}
+body[data-nu] .site-header .header-nav{flex-wrap:wrap;display:flex;gap:8px 18px;margin:0}
+body[data-nu] .site-header .header-nav a{font:600 14px/1.4 var(--nu-ui);color:var(--nu-teal)}
+body[data-nu] .toc{top:76px;max-height:calc(100vh - 92px)}
+body[data-nu="ms"] .left{top:70px}
+body[data-nu] .skip:focus{z-index:30}
+@media(max-width:1020px){
+ #nu-bar .nu-primary{gap:0}
+ #nu-bar .nu-primary a{font-size:13px;padding:0 7px}
+ #nu-bar a.nu-brand{font-size:19px;gap:7px}
+ #nu-bar #nu-browse{padding:6px 9px}
+ #nu-bar>.nu-bound{gap:6px}
+}
+@media(max-width:900px){
+ #nu-bar .nu-primary{display:none}
+ #nu-bar>.nu-bound{min-height:52px}
+ #nu-directory{grid-template-columns:repeat(2,1fr)}
+ #nu-trail{gap:10px}
+ #nu-trail .nu-period{display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(nav:not(.header-nav),.nu-tabs){gap:0 14px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement),body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a{font-size:13px;padding-block:7px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .strip{flex-wrap:wrap}
+ #nu-end .nu-related{order:3;width:100%;justify-content:flex-start}
+}
+@media(max-width:600px){
+ #nu-bar a.nu-brand{font-size:18px}
+ #nu-bar a.nu-brand svg{width:25px}
+ #nu-bar #nu-browse{font-size:12px;gap:5px}
+ #nu-menu{padding:15px 18px}
+ #nu-directory{grid-template-columns:1fr}
+ #nu-menu .nu-col a{font-size:15px;padding:7px 0}
+ #nu-trail{padding-block:7px;font-size:12px;flex-wrap:wrap}
+ #nu-trail .nu-back{padding:5px 8px}
+ #nu-trail .nu-crumbs>:is(a,i,#nu-view){display:none}
+ #nu-trail .nu-crumbs{margin-left:auto}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(.deck,.lede){display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header :is(h1,.mast .brand){font-size:22px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-tabs a,body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header nav:not(.header-nav)>:is(button,.nu-mapper,.nu-agreement){font-size:13px;min-height:36px}
+ body[data-nu] .nu-title{font-size:13px;gap:7px 12px}
+ body[data-nu] .nu-title h1{width:100%}
+ body[data-nu] .site-header .header-nav{gap:7px 14px}
+ #nu-end>.nu-bound{padding:18px 0 24px;gap:20px}
+}
+@media print{#nu-bar,#nu-menu,#nu-trail,#nu-end,.nu-cross,a.nu-detail,.nu-tabs,.nu-jump{display:none!important}}
+
+/* Local navigation is visually separate from chart controls. */
+body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-switch{display:none}
+#nu-bar .nu-quick[hidden]{display:none}
+#nu-bar .nu-quick{font-size:14px;color:#f6fffd;white-space:nowrap;font-weight:600}
+#nu-bar .nu-quick:hover{text-decoration:underline;text-underline-offset:4px}
+#nu-bar .nu-primary{margin-inline:auto}
+#nu-menu .nu-col a{color:var(--nu-teal);text-decoration:none}
+#nu-menu .nu-col a:hover{text-decoration:underline}
+#nu-bar svg{max-width:31px;max-height:31px}
+#nu-bar #nu-browse svg{max-width:16px;max-height:16px}
+@media(max-width:1050px){#nu-bar:has(.nu-quick:not([hidden])) .nu-primary a:first-child{display:none}}
+@media(max-width:900px){#nu-bar .nu-quick{margin-left:auto;margin-right:8px}}
+@media(max-width:395px){#nu-bar:has(.nu-quick:not([hidden])) .nu-brand svg{display:none}}
+@media(max-width:345px){#nu-bar:has(.nu-quick:not([hidden])) .nu-brand{font-size:15px}#nu-bar .nu-quick{font-size:12px;margin-right:3px}#nu-bar #nu-browse svg{display:none}}
+body[data-nu] .nu-cross a{font-size:13px;gap:4px;text-decoration:underline;text-decoration-color:#8fb5b1;text-underline-offset:3px}
+body[data-nu] .nu-cross a:hover{text-decoration-color:currentColor}
+body[data-nu] .nu-cross a:after{content:"↗";font-size:12px;line-height:1}
+body[data-nu] #nu-bar .nu-primary a,body[data-nu] #nu-bar #nu-browse{-webkit-font-smoothing:antialiased}
+body[data-nu] #nu-bar .nu-primary a{font-weight:550}
+@media(max-width:900px){
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top .nu-tabs{display:none}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header.top .nu-switch{width:100%;margin:9px 0;padding:7px 10px;display:block;height:auto;background:white;color:var(--nu-teal);font-size:14px;line-height:1.3;font-weight:600;border-radius:5px;border:1px solid #b5c9c9}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-title :is(button,a){font-size:13px}
+ body[data-nu]:where(:not([data-nu="mapper"],[data-nu="agreement"],[data-nu="executive"])) header .nu-title button{padding:5px 7px}
+ body[data-nu] #nu-view{display:none}
+ body[data-nu] :is(#layer,#threshold){width:100%}
+}
+@media print{header .nu-switch{display:none!important}}
+#nu-menu{padding-top:0;scroll-padding-top:126px}
+#nu-menu .nu-menu-tools{background:white;position:sticky;top:0;z-index:1;padding:20px 6px 10px;margin-inline:-6px}
+#nu-directory{margin-top:12px}
+@media(max-width:600px){#nu-menu .nu-menu-tools{padding-top:14px}}
+</style><!--/NUPORTAL--></head><body>
+<!--NUPORTAL:nav--><div class="nu-bar" id="nu-bar" data-key="executive" role="navigation" aria-label="Project sections"><div class="nu-bound"><a class="nu-brand" href="../index.html"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none"><path d="M4 23 13 5 28 12 23 27 4 23 28 12M13 5 23 27" stroke="#b8ece4" stroke-width="1.7" stroke-linejoin="round"/><circle cx="4" cy="23" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="13" cy="5" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="28" cy="12" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/><circle cx="23" cy="27" r="3.4" fill="#f5c577" stroke="#142f38" stroke-width="1"/></svg><span>Curriculum review</span></a><div class="nu-primary"><a href="../index.html" >Home</a><a href="index.html" aria-current="page">Briefing</a><a href="../course-review/index.html" >Courses</a><a href="../ms-review/index.html" >MS programs</a><a href="../clustering/index.html" >Clustering</a><a href="../northeastern-complex/index.html" >Topology</a></div><button id="nu-browse" type="button" aria-haspopup="dialog" aria-controls="nu-menu"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>All pages</button></div></div><dialog id="nu-menu" aria-labelledby="nu-pages-title"><div class="nu-menu-tools"><div class="nu-menu-head"><h2 id="nu-pages-title">All pages</h2><button type="button" id="nu-close" aria-label="Close page directory">×</button></div><input type="search" aria-label="Filter pages" id="nu-query" placeholder="Find a page or topic" autocomplete="off" autofocus></div><div id="nu-directory"><div class="nu-col"><h3>Portfolio review</h3><a href="../index.html" >Project home</a><a href="executive-summary.html" >Executive summary</a><a href="index.html" >Leadership briefing</a><a href="index.html#units" >Academic units</a><a href="index.html#courses" >Course priorities</a><a href="index.html#ms?kind=within" >Within-unit MS comparisons</a><a href="index.html#ms?kind=cross" >Cross-unit MS comparisons</a><a href="index.html#plan" >Review criteria</a></div><div class="nu-col"><h3>Course and degree evidence</h3><a href="../course-review/index.html#queue" >Course review queue</a><a href="../course-review/index.html#courses" >All course records</a><a href="../course-review/index.html#shared" >Shared teaching</a><a href="../ms-review/index.html#cases" >MS review cases</a><a href="../ms-review/index.html#pairs" >Compare MS pairs</a><a href="../ms-review/index.html#programs" >All MS programs</a></div><div class="nu-col"><h3>Clustering</h3><a href="../clustering/index.html#3d" >3D cluster map</a><a href="../clustering/index.html#tuning" >Tune 3D projections</a><a href="../clustering/index.html#projections" >Compare with PCA</a><a href="../clustering/index.html#consensus" >Consensus groups</a><a href="../clustering/mapper.html" >TDA Mapper</a><a href="../clustering/mapper-consensus.html" >Mapper vs consensus</a><a href="../clustering/index.html#pairs" >Pair tracker</a><a href="../clustering/index.html#comparison" >Method comparison</a><a href="../clustering/index.html#tree" >MS program tree</a><a href="../clustering/index.html#findings" >Findings</a></div><div class="nu-col"><h3>Topology</h3><a href="../northeastern-complex/index.html" >Topology guide</a><a href="../northeastern-complex/explorer.html" >Program explorer</a><a href="../northeastern-complex/course-explorer.html" >Course explorer</a><a href="../northeastern-complex/tda.html" >Program TDA</a><a href="../northeastern-complex/semantic-comparison.html" >Semantic comparison</a><a href="../northeastern-complex/course-comparison.html" >Course TDA</a><a href="../northeastern-complex/course-filter-comparison.html" >Course filter</a></div><div class="nu-col"><h3>Applied Mathematics</h3><a href="../northeastern-complex/course-explorer.html#am-connections" >Course connections</a><a href="../ms-review/index.html#applied-math" >MS curriculum options</a><a href="../clustering/index.html#applied-math" >Clustering results</a><a href="../northeastern-complex/explorer.html#h2-features" >Program β₂ evidence</a><a href="../northeastern-complex/course-explorer.html#h2-features" >Course β₂ evidence</a><a href="../northeastern-complex/applied-math-curriculum.html#proposals" >Curriculum pilot</a></div><div class="nu-col"><h3>Methods</h3><a href="../course-review/index.html#methods" >Course screening</a><a href="../ms-review/index.html#methods" >MS review criteria</a><a href="../clustering/index.html#methods" >Clustering and projection</a><a href="../northeastern-complex/methods.html" >Mathematics &amp; methods</a><a href="../northeastern-complex/methods.html#filtration-demo" >Interactive TDA example</a></div></div><p id="nu-empty" hidden>No matching pages. Try “courses” or “methods”.</p></dialog><div id="nu-trail" class="nu-bound"><a class="nu-back" href="index.html"><span aria-hidden="true">←</span> <span>Leadership briefing</span></a><div class="nu-crumbs" aria-label="Breadcrumb"><a href="../index.html" >Home</a><i>/</i><a href="index.html" >Briefing</a><i>/</i><span>Executive summary</span><span id="nu-view"></span></div><span class="nu-period">2026–27 catalog</span></div><!--/NUPORTAL--><header class="opening">
+ <div class="limit">
+  <div class="eyeline"><span>Executive summary <i></i> Prepared for Waleed</span>
+   <div class="downloads">
+    <a href="ranked-opportunities.csv" download>Review worksheet <small>CSV ↓</small></a>
+    <a class="pdf" href="../pdf/Curriculum-priorities.pdf" target="_blank" rel="noopener">One-page brief <small>PDF ↗</small></a>
+   </div>
+  </div>
+  <h1>Three priorities for faculty review</h1>
+  <p class="intro">The strongest opportunities are <strong>two graduate course pairs and one shared MS core.</strong> Faculty and the registrar can use the comparisons below to check how changes would affect student access and credit.</p>
+  <p class="attribution">He Wang &nbsp;·&nbsp; Northeastern University &nbsp;·&nbsp; 2026-27 catalog &nbsp;·&nbsp; December 13, 2026</p>
+ </div>
+</header>
+<main>
+ <section aria-label="Recommended review order" class="limit first">
+  <article class="pick">
+                 <div class="pickHead"><span class="ordinal">01</span><span>Consolidation</span></div>
+                 <h3>Strategic AI for Business</h3><div class="code">MISM 6250 + MISM 6450</div>
+                 <p class="reason"><b>13 curriculum pages.</b> The two four-hour courses have identical titles and descriptions. The Boston Product Management certificate lists 6450 and the MS lists 6250.</p>
+                 <div class="request"><b>Registrar and MISM faculty</b><p>Test how certificate credit counts toward the MS.</p></div>
+                 <a class="jump" href="#ai" aria-label="Review evidence for Strategic AI for Business">Review evidence <span>↓</span></a>
+                 <p class="print support">Mapper 162/162 · Consensus 36/36</p></article><article class="pick">
+                 <div class="pickHead"><span class="ordinal">02</span><span>Cross-listing</span></div>
+                 <h3>MEMS device design</h3><div class="code">EECE 7244 + ME 6260</div>
+                 <p class="reason"><b>2 campuses.</b> The Semiconductor Engineering MS accepts either course in Boston and Oakland. Both emphasize microelectromechanical systems design.</p>
+                 <div class="request"><b>Engineering chairs</b><p>Check for joint sections and compare lab access.</p></div>
+                 <a class="jump" href="#mems" aria-label="Review evidence for MEMS device design">Review evidence <span>↓</span></a>
+                 <p class="print support">Mapper 162/162 · Consensus 36/36</p></article><article class="pick">
+                 <div class="pickHead"><span class="ordinal">03</span><span>Shared MS cores</span></div>
+                 <h3>Finance and Quantitative Finance</h3><div class="code">FINA 6403 + FINA 6435</div>
+                 <p class="reason"><b>8 of 30 hours.</b> Both degrees require Investment Analytics and Derivatives and Risk Analysis. The other seven shared listings include optional courses.</p>
+                 <div class="request"><b>Finance program directors</b><p>Check seat access and test one common assessment.</p></div>
+                 <a class="jump" href="#finance" aria-label="Review evidence for Finance and Quantitative Finance">Review evidence <span>↓</span></a>
+                 <p class="print support">Mapper 141/162 · Consensus 36/36</p></article>
+ </section>
+ <p class="limit rationale"><strong>Why this order?</strong> Start with a credit decision that could affect 13 curriculum pages. Next, test whether two departments could share a lab section. In Finance the courses are already required, so the question is how well the current arrangement serves students.</p>
+ <nav class="limit jumps" aria-label="Sections of the executive summary"><span>Rankings</span><a href="#cross-listing">Cross-listing</a><a href="#consolidation">Consolidation</a><a href="#cores">Shared MS cores</a></nav>
+ <section class="rankings" id="rankings">
+  <div class="limit">
+   <div class="pre">Faculty review list</div>
+   <div class="heading"><h2>Ranked opportunities</h2><button type="button" id="allEvidence" aria-expanded="false" aria-controls="groups">Expand all evidence</button></div>
+   <p class="hint"><strong>All eight course pairs on this list pass both clustering tests.</strong> Of 13 MS pairs with shared requirements, four pass both tests, six pass only consensus, one passes only Mapper and two pass neither. The required courses matter even when the models miss them.</p>
+   <p class="hint">Rank 1 is the first review in each category. Select a row for the catalog evidence and scores from both methods.</p>
+   <details class="method" id="basis"><summary>How we chose and ranked the 12 opportunities</summary>
+    <div class="facts">
+     <div><h4>Which records qualify?</h4><p>We include <b>4,005 course codes numbered above 5000</b>. Of these, 2,582 meet the criteria for comparison. Of 94 MS families, 85 enter the general review. We set aside seven doctoral pathways and two future admissions programs.</p>
+     <p>The <a href="../clustering/mapper-consensus-review.csv" download>comparison worksheet</a> identifies five cross-listing pairs, three consolidation pairs and 13 shared-core pairs. Ten pairs describe the same five-degree pharmaceutical foundation. Counting it once gives 12 opportunities. We use the full course population and exclude repeat rows for the MS-listed subset.</p></div>
+     <div><h4>What moves a case up?</h4><p>These are judgments about where to start. Explicit alternatives, matching hours and comparable assessments support cross-listing. For consolidation, identical descriptions and a clear test of degree credit come first. Prerequisite conflicts and different entry requirements lower priority.</p>
+     <p>For MS cores we count academic codes required on every reviewed route, excluding EESC 6500. We consider common hours, agreement, the number of programs served and the effort to coordinate them. Professional programs with supervision or certification questions need separate review. <a href="../ms-review/index.html#methods">MS review criteria →</a></p></div>
+    </div>
+    <p><b>How to read the methods.</b> A pair passes Mapper if it shares a local cluster in at least 135 of 162 settings. It passes consensus if it clusters together in at least 30 of 36 partitions. The methods reuse the same data. These counts measure how often results repeat across settings. They cannot establish equivalence, demand or savings. Description cosine measures text similarity. Skill labels come from catalog wording.</p>
+    <p>Engineering Management and Industrial Engineering share eight required hours. They pass consensus (34/36) but fall nine settings short of the Mapper cutoff (126/162). <a href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Engineering+Management&amp;other=Industrial+Engineering">Inspect the split →</a></p>
+   </details>
+   <div id="groups"><section class="category" id="cross-listing">
+          <div class="sectionHead"><h3>Cross-listing</h3><p>Keep both codes and test whether one section can serve both groups.</p></div>
+          <div class="list">
+          <div class="colnames" aria-hidden="true"><span>#</span><span>Opportunity</span><span>Evidence for review</span><span>Proposed lead and first step</span></div>
+          <details class="case" id="mems">
+              <summary><span class="num">1</span>
+              <span class="identity"><strong>MEMS device design</strong><small>EECE 7244 + ME 6260</small><span class="signal pass">Both methods</span></span>
+              <span class="why">The Semiconductor Engineering MS accepts either four-hour course in Boston and Oakland. Both dedicate the final third of the term to device design.</span><span class="who"><b>Engineering chairs</b>Check joint sections, lab access and project grading at each campus.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>4 semester hours each</b> · Description cosine 0.996. 2 curriculum pages list these codes as alternatives. The analysis assigns both courses shared skill labels including MEMS design, Microfabrication and Sensing and actuation.</p></div>
+    <div><h4>What to verify</h4><p>If the two codes already meet together, document the arrangement. Otherwise, test dual registration at one campus only if both groups can use the lab and meet the same design specifications.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=EECE+7244~ME+6260" aria-label="Course comparison for EECE 7244 and ME 6260"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>36/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=EECE+7244&amp;other=ME+6260" aria-label="Clustering evidence for EECE 7244 and ME 6260">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/eece/" target="_blank" rel="noopener">EECE 7244 · Introduction to Microelectromechanical Systems (MEMS) ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/me/" target="_blank" rel="noopener">ME 6260 · Introduction to Microelectromechanical Systems (MEMS) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/electrical-computer/semiconductor-engineering-ms/" target="_blank" rel="noopener">Semiconductor Engineering, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/electrical-computer/semiconductor-engineering-ms-oak/" target="_blank" rel="noopener">Semiconductor Engineering, MS (Oakland) ↗</a></div></div></details><details class="case" id="analytics">
+              <summary><span class="num">2</span>
+              <span class="identity"><strong>Data Management for Analytics</strong><small>DADS 6700 + IE 6700</small><span class="signal pass">Both methods</span></span>
+              <span class="why">The online Data Analytics Engineering MS and certificate accept either code. All six skill labels match.</span><span class="who"><b>Analytics directors and registrar</b>Test enrollment in IE 6750 under both codes before sharing a section.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>4 semester hours each</b> · Description cosine 0.999. 2 curriculum pages list these codes as alternatives. The analysis assigns both courses shared skill labels including Data analysis, Data management and Data mining.</p></div>
+    <div><h4>What to verify</h4><p>IE 6750 lists IE 6700 or DADS 6400. DADS 6700 does not appear in that rule. Have faculty confirm the intended preparation and grade thresholds before changing access.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=DADS+6700~IE+6700" aria-label="Course comparison for DADS 6700 and IE 6700"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>36/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=DADS+6700&amp;other=IE+6700" aria-label="Clustering evidence for DADS 6700 and IE 6700">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/dads/" target="_blank" rel="noopener">DADS 6700 · Data Management for Analytics ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/ie/" target="_blank" rel="noopener">IE 6700 · Data Management for Analytics ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/data-analytics-engineering-graduate-certificate-online/" target="_blank" rel="noopener">Data Analytics Engineering, Graduate Certificate (Online) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/data-analytics-engineering-online-ms/" target="_blank" rel="noopener">Data Analytics Engineering, MS (Online) ↗</a></div></div></details><details class="case" id="biomaterials">
+              <summary><span class="num">3</span>
+              <span class="identity"><strong>Biomaterials</strong><small>BIOE 5820 + CHME 5631</small><span class="signal pass">Both methods</span></span>
+              <span class="why">Seven curriculum pages accept either code. Both cover tissue engineering and device design. Only BIOE specifies an entry condition.</span><span class="who"><b>Bioengineering and chemical engineering faculty</b>Compare chemistry preparation and drug delivery work. Protect entry to BIOE 5850.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>4 semester hours each</b> · Description cosine 0.975. 7 curriculum pages list these codes as alternatives. The analysis assigns both courses shared skill labels including Device design and Tissue engineering.</p></div>
+    <div><h4>What to verify</h4><p>BIOE 5820 specifies chemistry preparation or graduate admission. Check whether both groups can meet a common standard. If the content differs, pilot one shared lab.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=BIOE+5820~CHME+5631" aria-label="Course comparison for BIOE 5820 and CHME 5631"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>36/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=BIOE+5820&amp;other=CHME+5631" aria-label="Clustering evidence for BIOE 5820 and CHME 5631">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/bioe/" target="_blank" rel="noopener">BIOE 5820 · Biomaterials ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/chme/" target="_blank" rel="noopener">CHME 5631 · Biomaterials Principles and Applications ↗</a><a href="https://catalog.northeastern.edu/undergraduate/engineering/bioengineering/bioengineering-bsbioe/" target="_blank" rel="noopener">Bioengineering, BSBioE (Boston) ↗</a><a href="https://catalog.northeastern.edu/undergraduate/engineering/bioengineering/bioengineering-minor/" target="_blank" rel="noopener">Bioengineering, Minor ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/bioengineering/bioengineering-msbioe/" target="_blank" rel="noopener">Bioengineering, MSBioE (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/bioengineering/bioengineering-msbioe-connect-bos/" target="_blank" rel="noopener">Bioengineering, MSBioE—Connect (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/science/physics/nanomedicine-ms/" target="_blank" rel="noopener">Nanomedicine, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/science/physics/nanomedicine-ms-vtl/" target="_blank" rel="noopener">Nanomedicine, MS (Online) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/chemical/pharmaceutical-engineering-ms/" target="_blank" rel="noopener">Pharmaceutical Engineering, MS (Boston) ↗</a></div></div></details><details class="case" id="visualization">
+              <summary><span class="num">4</span>
+              <span class="identity"><strong>Computation and Visualization for Analytics</strong><small>DADS 6600 + IE 6600</small><span class="signal pass">Both methods</span></span>
+              <span class="why">The online analytics MS and certificate accept either four-hour course. Both use Python and R for visualization.</span><span class="who"><b>Analytics faculty</b>Compare graded projects and test the prerequisites for IE 7615.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>4 semester hours each</b> · Description cosine 0.925. 2 curriculum pages list these codes as alternatives. The analysis assigns both courses shared skill labels including Data mining and Python.</p></div>
+    <div><h4>What to verify</h4><p>IE 7615 lists IE 6600 among its prerequisites. Confirm what DADS students need to progress and preserve the separate IE 7275 requirement.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=DADS+6600~IE+6600" aria-label="Course comparison for DADS 6600 and IE 6600"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>34/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=DADS+6600&amp;other=IE+6600" aria-label="Clustering evidence for DADS 6600 and IE 6600">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/dads/" target="_blank" rel="noopener">DADS 6600 · Computation and Visualization for Analytics ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/ie/" target="_blank" rel="noopener">IE 6600 · Computation and Visualization for Analytics ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/data-analytics-engineering-graduate-certificate-online/" target="_blank" rel="noopener">Data Analytics Engineering, Graduate Certificate (Online) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/data-analytics-engineering-online-ms/" target="_blank" rel="noopener">Data Analytics Engineering, MS (Online) ↗</a></div></div></details><details class="case" id="innovation">
+              <summary><span class="num">5</span>
+              <span class="identity"><strong>Innovation planning</strong><small>EEBA 6408 + HRMG 6480</small><span class="signal pass">Both methods</span></span>
+              <span class="why">Industry experts assess implementation plans in both courses. No reviewed curriculum page explicitly offers the two codes as alternatives.</span><span class="who"><b>MBA directors</b>Try one joint assignment across the online and Boston routes first.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>2 semester hours each</b> · Description cosine 0.916. No reviewed curriculum page lists these codes as alternatives. The analysis assigns both courses shared skill labels including Innovation planning and Persuasion.</p></div>
+    <div><h4>What to verify</h4><p>Check timing, audience and rubrics for Innovation Behaviors and Behavioral Aspects of Innovation. Keep separate sections if either cohort needs a different format.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=EEBA+6408~HRMG+6480" aria-label="Course comparison for EEBA 6408 and HRMG 6480"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>34/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=EEBA+6408&amp;other=HRMG+6480" aria-label="Clustering evidence for EEBA 6408 and HRMG 6480">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/eeba/" target="_blank" rel="noopener">EEBA 6408 · Innovation Behaviors ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/hrmg/" target="_blank" rel="noopener">HRMG 6480 · Behavioral Aspects of Innovation ↗</a></div></div></details></div></section><section class="category" id="consolidation">
+          <div class="sectionHead"><h3>Consolidation</h3><p>Consider one course code only if the work, audience and credit rules match.</p></div>
+          <div class="list">
+          <div class="colnames" aria-hidden="true"><span>#</span><span>Opportunity</span><span>Evidence for review</span><span>Proposed lead and first step</span></div>
+          <details class="case" id="ai">
+              <summary><span class="num">1</span>
+              <span class="identity"><strong>Strategic AI for Business</strong><small>MISM 6250 + MISM 6450</small><span class="signal pass">Both methods</span></span>
+              <span class="why">Identical four-hour descriptions appear under two codes. Three curriculum pages list 6250 and ten others list 6450.</span><span class="who"><b>Registrar and MISM faculty</b>Check code history, cohorts and graded work. Test the Boston certificate-to-MS route.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>4 semester hours each</b> · Description cosine 1.000. No reviewed curriculum page lists these codes as alternatives. The analysis assigns both courses shared skill labels including Machine learning, Reinforcement learning and Strategic planning.</p></div>
+    <div><h4>What to verify</h4><p>The Boston Product Management certificate lists 6450 and the MS lists 6250. Test how a certificate student’s credit would appear in the MS audit. If both codes are active and equivalent, map all 13 pages to one approved code while preserving prior catalog rights.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=MISM+6250~MISM+6450" aria-label="Course comparison for MISM 6250 and MISM 6450"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>36/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=MISM+6250&amp;other=MISM+6450" aria-label="Clustering evidence for MISM 6250 and MISM 6450">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/mism/" target="_blank" rel="noopener">MISM 6250 · Strategic AI for Business ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/mism/" target="_blank" rel="noopener">MISM 6450 · Strategic AI for Business ↗</a><a href="https://catalog.northeastern.edu/graduate/university-interdisciplinary-programs/product-management-ms-bos/" target="_blank" rel="noopener">Product Management, MS (Boston) · MISM 6250 ↗</a><a href="https://catalog.northeastern.edu/graduate/university-interdisciplinary-programs/product-management-graduate-certificate-bos/" target="_blank" rel="noopener">Product Management, Graduate Certificate (Boston) · MISM 6450 ↗</a></div></div></details><details class="case" id="fund">
+              <summary><span class="num">2</span>
+              <span class="identity"><strong>Fund Management for Analysts</strong><small>FINA 6360 + FINA 6460</small><span class="signal pass">Both methods</span></span>
+              <span class="why">Both one-hour entries have the same description and repeat policy. The follow-on courses use different prerequisite combinations.</span><span class="who"><b>Finance faculty and registrar</b>Test progression to FINA 6361 and 6461, including repeat credit.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>1 semester hour each</b> · Description cosine 1.000. No reviewed curriculum page lists these codes as alternatives. The analysis assigns both courses the skill label Investment portfolio management.</p></div>
+    <div><h4>What to verify</h4><p>FINA 6361 requires 6360. FINA 6461 requires 6460 and also names 6360 in a separate condition. Retain both codes until every affected pathway works in the degree audit.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=FINA+6360~FINA+6460" aria-label="Course comparison for FINA 6360 and FINA 6460"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>162/162</b></span><span>Consensus <b>35/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=FINA+6360&amp;other=FINA+6460" aria-label="Clustering evidence for FINA 6360 and FINA 6460">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/fina/" target="_blank" rel="noopener">FINA 6360 · Fund Management for Analysts ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/fina/" target="_blank" rel="noopener">FINA 6460 · Fund Management for Analysts ↗</a></div></div></details><details class="case" id="database">
+              <summary><span class="num">3</span>
+              <span class="identity"><strong>Database design</strong><small>DAMG 5210 + DAMG 6210</small><span class="signal pass">Both methods</span></span>
+              <span class="why">Both cover relational design, normalization and SQL. Only 6210 appears in the reviewed tables, on 28 pages. Five courses depend on it.</span><span class="who"><b>Data management faculty</b>Compare assignment depth and all five prerequisites before considering a common code.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>4 semester hours each</b> · Description cosine 0.940. No reviewed curriculum page lists these codes as alternatives. The analysis assigns both courses shared skill labels including Data management, Data normalization and Database design.</p></div>
+    <div><h4>What to verify</h4><p>5210 carries an introductory title. Check actual offerings and whether students enter at different levels. If expectations differ, share an exercise and keep the courses separate.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../course-review/index.html#queue?pair=DAMG+5210~DAMG+6210" aria-label="Course comparison for DAMG 5210 and DAMG 6210"><strong>Course comparison</strong> →</a>
+      <div class="counts"><span>Mapper <b>159/162</b></span><span>Consensus <b>35/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=courses&amp;item=DAMG+5210&amp;other=DAMG+6210" aria-label="Clustering evidence for DAMG 5210 and DAMG 6210">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/course-descriptions/damg/" target="_blank" rel="noopener">DAMG 5210 · Introduction to Data Management and Database Design ↗</a><a href="https://catalog.northeastern.edu/course-descriptions/damg/" target="_blank" rel="noopener">DAMG 6210 · Data Management and Database Design ↗</a></div></div></details></div></section><section class="category" id="cores">
+          <div class="sectionHead"><h3>Shared MS cores</h3><p>Coordinate courses that every reviewed route already requires. Keep degree-specific outcomes intact.</p></div>
+          <div class="list">
+          <div class="colnames" aria-hidden="true"><span>#</span><span>Opportunity</span><span>Evidence for review</span><span>Proposed lead and first step</span></div>
+          <details class="case" id="finance">
+              <summary><span class="num">1</span>
+              <span class="identity"><strong>Finance and Quantitative Finance</strong><small>8 of 30 hours each</small><span class="signal pass">Both methods</span></span>
+              <span class="why">Both Boston degrees require FINA 6403 and FINA 6435. These eight hours cover 27% of each 30-hour degree.</span><span class="who"><b>Finance program directors</b>Check current sections and test one investment and risk assessment.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>Finance + Quantitative Finance</b> share 9 listed courses. Both require FINA 6403 and FINA 6435 on every reviewed route.</p></div>
+    <div><h4>What to verify</h4><p>Compare seat access, sequencing and a sample of graded work. Retain separate strategy, programming and econometrics requirements. Seven other shared listings do not qualify as common requirements.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=118-198" aria-label="MS requirements for Finance and Quantitative Finance"><strong>MS requirements</strong> →</a>
+      <div class="counts"><span>Mapper <b>141/162</b></span><span>Consensus <b>36/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Finance&amp;other=Quantitative+Finance" aria-label="Clustering evidence for Finance and Quantitative Finance">Both · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/graduate/business/master-science/finance-msf/" target="_blank" rel="noopener">Finance, MSF (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/business/master-science/quantitative-finance-msf/" target="_blank" rel="noopener">Quantitative Finance, MSF (Boston) ↗</a></div></div></details><details class="case" id="pharma">
+              <summary><span class="num">2</span>
+              <span class="identity"><strong>Pharmaceutical sciences</strong><small>4 hours in five degrees</small><span class="signal mixed">3 of 10 pairs pass both</span></span>
+              <span class="why">Five MS programs require PHSC 5100 and 5102. Three also require PHSC 6214 and 6216, bringing their shared total to eight hours.</span><span class="who"><b>Health Sciences and Engineering deans</b>Check seat access across five programs. Coordinate labs and timetables where needed.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>All five degrees</b> require PHSC 5100 and 5102 (4 hours). <b>Biomedical Science, Pharmaceutics and Drug Delivery and Pharmacology</b> also require PHSC 6214 and 6216 (8 of 33 hours in total). The other two are Medicinal Chemistry and Drug Discovery and Pharmaceutical Engineering.</p></div>
+    <div><h4>What to verify</h4><p>The Pharmacology catalog already describes a departmental core. Check waitlists and time to enrollment in the two introductory courses first. Protect specialist laboratories and thesis supervision.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=29-181" aria-label="MS requirements for Biomedical Science and Pharmaceutics and Drug Delivery"><strong>Biomedical Science + Pharmaceutics and Drug Delivery</strong> · 8 required hours →</a>
+      <div class="counts"><span>Mapper <b>137/162</b></span><span>Consensus <b>30/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Biomedical+Science&amp;other=Pharmaceutics+and+Drug+Delivery" aria-label="Clustering evidence for Biomedical Science and Pharmaceutics and Drug Delivery">Both · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=29-182" aria-label="MS requirements for Biomedical Science and Pharmacology"><strong>Biomedical Science + Pharmacology</strong> · 8 required hours →</a>
+      <div class="counts"><span>Mapper <b>132/162</b></span><span>Consensus <b>30/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Biomedical+Science&amp;other=Pharmacology" aria-label="Clustering evidence for Biomedical Science and Pharmacology">Consensus only · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=29-168" aria-label="MS requirements for Biomedical Science and Medicinal Chemistry and Drug Discovery"><strong>Biomedical Science + Medicinal Chemistry and Drug Discovery</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>136/162</b></span><span>Consensus <b>29/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Biomedical+Science&amp;other=Medicinal+Chemistry+and+Drug+Discovery" aria-label="Clustering evidence for Biomedical Science and Medicinal Chemistry and Drug Discovery">Mapper only · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=29-180" aria-label="MS requirements for Biomedical Science and Pharmaceutical Engineering"><strong>Biomedical Science + Pharmaceutical Engineering</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>132/162</b></span><span>Consensus <b>29/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Biomedical+Science&amp;other=Pharmaceutical+Engineering" aria-label="Clustering evidence for Biomedical Science and Pharmaceutical Engineering">Neither · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=181-182" aria-label="MS requirements for Pharmaceutics and Drug Delivery and Pharmacology"><strong>Pharmaceutics and Drug Delivery + Pharmacology</strong> · 8 required hours →</a>
+      <div class="counts"><span>Mapper <b>111/162</b></span><span>Consensus <b>32/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Pharmaceutics+and+Drug+Delivery&amp;other=Pharmacology" aria-label="Clustering evidence for Pharmaceutics and Drug Delivery and Pharmacology">Consensus only · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=168-181" aria-label="MS requirements for Medicinal Chemistry and Drug Discovery and Pharmaceutics and Drug Delivery"><strong>Medicinal Chemistry and Drug Discovery + Pharmaceutics and Drug Delivery</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>156/162</b></span><span>Consensus <b>35/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Medicinal+Chemistry+and+Drug+Discovery&amp;other=Pharmaceutics+and+Drug+Delivery" aria-label="Clustering evidence for Medicinal Chemistry and Drug Discovery and Pharmaceutics and Drug Delivery">Both · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=180-181" aria-label="MS requirements for Pharmaceutical Engineering and Pharmaceutics and Drug Delivery"><strong>Pharmaceutical Engineering + Pharmaceutics and Drug Delivery</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>123/162</b></span><span>Consensus <b>35/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Pharmaceutical+Engineering&amp;other=Pharmaceutics+and+Drug+Delivery" aria-label="Clustering evidence for Pharmaceutical Engineering and Pharmaceutics and Drug Delivery">Consensus only · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=168-182" aria-label="MS requirements for Medicinal Chemistry and Drug Discovery and Pharmacology"><strong>Medicinal Chemistry and Drug Discovery + Pharmacology</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>135/162</b></span><span>Consensus <b>33/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Medicinal+Chemistry+and+Drug+Discovery&amp;other=Pharmacology" aria-label="Clustering evidence for Medicinal Chemistry and Drug Discovery and Pharmacology">Both · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=180-182" aria-label="MS requirements for Pharmaceutical Engineering and Pharmacology"><strong>Pharmaceutical Engineering + Pharmacology</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>99/162</b></span><span>Consensus <b>31/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Pharmaceutical+Engineering&amp;other=Pharmacology" aria-label="Clustering evidence for Pharmaceutical Engineering and Pharmacology">Consensus only · Inspect pair →</a>
+    </div><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=168-180" aria-label="MS requirements for Medicinal Chemistry and Drug Discovery and Pharmaceutical Engineering"><strong>Medicinal Chemistry and Drug Discovery + Pharmaceutical Engineering</strong> · 4 required hours →</a>
+      <div class="counts"><span>Mapper <b>120/162</b></span><span>Consensus <b>34/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Medicinal+Chemistry+and+Drug+Discovery&amp;other=Pharmaceutical+Engineering" aria-label="Clustering evidence for Medicinal Chemistry and Drug Discovery and Pharmaceutical Engineering">Consensus only · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/graduate/health-sciences/pharmacy/biomedical-sciences-ms/" target="_blank" rel="noopener">Biomedical Science, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/health-sciences/pharmacy/pharmaceutics-drug-delivery-ms/" target="_blank" rel="noopener">Pharmaceutics and Drug Delivery, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/health-sciences/pharmacy/pharmacology-ms/" target="_blank" rel="noopener">Pharmacology, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/health-sciences/pharmacy/medicinal-chemistry-drug-discovery-ms/" target="_blank" rel="noopener">Medicinal Chemistry and Drug Discovery, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/chemical/pharmaceutical-engineering-ms/" target="_blank" rel="noopener">Pharmaceutical Engineering, MS (Boston) ↗</a></div></div></details><details class="case" id="engineering">
+              <summary><span class="num">3</span>
+              <span class="identity"><strong>Engineering Management and Industrial Engineering</strong><small>8 of 32 hours each</small><span class="signal mixed">Consensus only</span></span>
+              <span class="why">Both require IE 6200 and OR 6205. Mapper falls nine settings short of the cutoff despite eight shared hours.</span><span class="who"><b>Engineering program directors</b>Check Boston seat demand and trial a shared optimization exercise.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>Engineering Management + Industrial Engineering</b> share 33 listed courses. Both require IE 6200 and OR 6205 on every reviewed route.</p></div>
+    <div><h4>What to verify</h4><p>Retain the online Engineering Management route and its management requirements. Check whether reserving seats changes waitlists or the term in which students complete the pair.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=110-131" aria-label="MS requirements for Engineering Management and Industrial Engineering"><strong>MS requirements</strong> →</a>
+      <div class="counts"><span>Mapper <b>126/162</b></span><span>Consensus <b>34/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Engineering+Management&amp;other=Industrial+Engineering" aria-label="Clustering evidence for Engineering Management and Industrial Engineering">Consensus only · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/engineering-management-msem/" target="_blank" rel="noopener">Engineering Management, MSEM (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/engineering-management-online-msem/" target="_blank" rel="noopener">Engineering Management, MSEM (Online) ↗</a><a href="https://catalog.northeastern.edu/graduate/engineering/mechanical-industrial/industrial-engineering-msie/" target="_blank" rel="noopener">Industrial Engineering, MSIE (Boston) ↗</a></div></div></details><details class="case" id="methods">
+              <summary><span class="num">4</span>
+              <span class="identity"><strong>Social science methods</strong><small>8 of 32 hours each</small><span class="signal low">Neither method</span></span>
+              <span class="why">Both degrees require INSH 6300 and INSH 6500 in Arlington, Boston and online. Neither clustering method flags the pair.</span><span class="who"><b>Social science program directors</b>Compare a common methods rubric using distinct research datasets.</span>
+              <span class="expand" aria-hidden="true"></span></summary><div class="inside">
+    <div class="facts"><div><h4>What the catalog shows</h4><p><b>Applied Quantitative Methods and Social Analysis + Criminology and Criminal Justice</b> share 10 listed courses. Both require INSH 6300 and INSH 6500 on every reviewed route.</p></div>
+    <div><h4>What to verify</h4><p>Coordinate instruction only where assessment standards align. Check delivery separately for each location and the online programs. Urban Planning and Policy also requires INSH 6300.</p></div></div>
+    <div class="pairCheck"><div class="checkline">
+      <a class="recordLink" href="../ms-review/index.html#pairs?pair=8-75" aria-label="MS requirements for Applied Quantitative Methods and Social Analysis and Criminology and Criminal Justice"><strong>MS requirements</strong> →</a>
+      <div class="counts"><span>Mapper <b>71/162</b></span><span>Consensus <b>20/36</b></span></div>
+      <a class="modelLink" href="../clustering/mapper-consensus.html#compare?dataset=programs&amp;item=Applied+Quantitative+Methods+and+Social+Analysis&amp;other=Criminology+and+Criminal+Justice" aria-label="Clustering evidence for Applied Quantitative Methods and Social Analysis and Criminology and Criminal Justice">Neither · Inspect pair →</a>
+    </div></div>
+    <div class="sources"><h4>Catalog sources <span>· Online</span></h4><a href="https://catalog.northeastern.edu/graduate/social-sciences-humanities/interdisciplinary/applied-quantitative-methods-social-analysis-ms-arl/" target="_blank" rel="noopener">Applied Quantitative Methods and Social Analysis, MS (Arlington) ↗</a><a href="https://catalog.northeastern.edu/graduate/social-sciences-humanities/interdisciplinary/applied-quantitative-methods-social-analysis-ms/" target="_blank" rel="noopener">Applied Quantitative Methods and Social Analysis, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/social-sciences-humanities/interdisciplinary/applied-quantitative-methods-social-analysis-ms-vtl/" target="_blank" rel="noopener">Applied Quantitative Methods and Social Analysis, MS (Online) ↗</a><a href="https://catalog.northeastern.edu/graduate/social-sciences-humanities/criminology-criminal-justice/criminology-criminal-justice-ms-arl/" target="_blank" rel="noopener">Criminology and Criminal Justice, MS (Arlington) ↗</a><a href="https://catalog.northeastern.edu/graduate/social-sciences-humanities/criminology-criminal-justice/criminal-justice-mscj/" target="_blank" rel="noopener">Criminology and Criminal Justice, MS (Boston) ↗</a><a href="https://catalog.northeastern.edu/graduate/social-sciences-humanities/criminology-criminal-justice/criminology-criminal-justice-ms-vtl/" target="_blank" rel="noopener">Criminology and Criminal Justice, MS (Online) ↗</a></div></div></details></div></section></div>
+   <aside class="boundary"><h3>Where to keep choices open</h3>
+    <p><a href="../ms-review/index.html#pairs?pair=5-215">Applied Mathematics and Statistics</a> list 19 courses in common, yet share no course that every route requires. Pilot joint advising for MATH 7342 and 7343 as an option. Keep nursing and psychology comparisons with the faculty who oversee professional requirements.</p>
+   </aside>
+  </div>
+ </section>
+ <section class="print reserves">
+  <h2>Next in each category</h2>
+  <div><strong>Cross-listing</strong><span>2. DADS 6700 and IE 6700</span><span>3. BIOE 5820 and CHME 5631</span></div>
+  <div><strong>Consolidation</strong><span>2. FINA 6360 and 6460</span><span>3. DAMG 5210 and 6210</span></div>
+  <div><strong>Shared MS cores</strong><span>2. Pharmaceutical sciences</span><span>3. Engineering Management and Industrial Engineering</span></div>
+ </section>
+ <p class="limit guard">The catalog alone cannot establish duplicate sections or savings. No MS pair met the study’s merger criteria.</p>
+</main>
+<footer class="limit">
+ <p class="web">Based on the <a href="https://catalog.northeastern.edu/" target="_blank" rel="noopener">2026-27 Northeastern catalog ↗</a>. Explore the <a href="index.html">leadership briefing</a> or <a href="../clustering/mapper-consensus.html">Mapper vs consensus</a>. Catalog links require internet access.</p>
+ <p class="print"><b>Evidence.</b> We compared 2,582 of 4,005 courses numbered above 5000 and clustered 94 MS families, including 85 in the general review. All three pairs clustered together in at least 135/162 Mapper settings and 30/36 consensus partitions. The interactive summary ranks 12 opportunities by catalog evidence and readiness for review.</p>
+</footer><!--NUPORTAL:bottom--><div id="nu-end"><div class="nu-bound"><a href="../index.html" >← Project home</a><div class="nu-related"><a href="index.html" >Leadership briefing</a><a href="../clustering/mapper-consensus.html" >Mapper vs consensus</a><a href="../course-review/index.html" >Course review</a><a href="../ms-review/index.html" >MS review</a></div><button id="nu-top" type="button">Back to top ↑</button></div></div><!--/NUPORTAL-->
+<script>(() => {
+ const rows=[...document.querySelectorAll('details.case')], all=document.getElementById('allEvidence');
+ const sync=()=>{
+  const open=rows.every(r=>r.open);
+  all.textContent=open?'Collapse all evidence':'Expand all evidence';
+  all.setAttribute('aria-expanded',String(open));
+ };
+ all.addEventListener('click',()=>{
+  const open=!rows.every(row=>row.open);
+  for (const r of rows) r.open=open;
+  sync();
+ });
+ for (const row of rows) row.addEventListener('toggle',sync);
+ function reveal(hash){
+  const target=document.getElementById(hash.slice(1));
+  if(!target?.matches('details'))return;
+  target.open=true;
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+ }
+ for(const a of document.querySelectorAll('.jump'))a.addEventListener('click',()=>reveal(a.hash));
+ addEventListener('hashchange',()=>reveal(location.hash));
+ // Remember expanded evidence on return from a catalog comparison, even without the back-forward cache.
+ function remember(){
+  const summary={open:rows.filter(row=>row.open).map(row=>row.id),basis:document.getElementById('basis').open,y:scrollY};
+  history.replaceState({...history.state,summary},'');
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('a[href]:not([download]):not([target]):not([href^="#"])'))remember();
+ },true);
+ const saved=history.state?.summary;
+ if(saved && performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+  for(const r of rows)r.open=saved.open.includes(r.id);
+  document.getElementById('basis').open=saved.basis;
+  requestAnimationFrame(()=>scrollTo(0,saved.y));
+ }else reveal(location.hash);
+ sync();
+})();
+</script><!--NUPORTAL:scripts--><script>
+(() => {
+ const known={"index.html":"Home","pathway-review/executive-summary.html":"Executive summary","pathway-review/index.html":"Leadership briefing","course-review/index.html":"Course review","ms-review/index.html":"MS review","clustering/index.html":"Clustering","clustering/mapper.html":"TDA Mapper","clustering/mapper-consensus.html":"Mapper vs consensus","northeastern-complex/index.html":"Topology guide","northeastern-complex/explorer.html":"Program explorer","northeastern-complex/course-explorer.html":"Course explorer","northeastern-complex/tda.html":"Program TDA","northeastern-complex/semantic-comparison.html":"Semantic comparison","northeastern-complex/course-comparison.html":"Course analysis","northeastern-complex/course-filter-comparison.html":"Course filter","northeastern-complex/applied-math-curriculum.html":"Applied Math pilot","northeastern-complex/methods.html":"Mathematics & methods"},bar=document.getElementById('nu-bar'),key=bar.dataset.key;
+ document.body.dataset.nu=key;
+ const home=new URL(bar.querySelector('.nu-brand').href),root=new URL('./',home);
+ const byId=id=>document.getElementById(id),back=bar.parentNode.querySelector('.nu-back');
+ const canonical=href=>{
+  if(!href)return '';
+  const u=new URL(href,location.href);
+  if(!u.href.startsWith(root.href))return '';
+  const local=u.pathname.slice(root.pathname.length);
+  return [local,local+'.html',local+'index.html',local+'/index.html'].find(p=>Object.prototype.hasOwnProperty.call(known,p))||local||'index.html'
+ };
+ const menu=byId('nu-menu'),query=byId('nu-query');
+ const keywords={
+  'Tune 3D projections':'UMAP t-SNE parameters settings tuning',
+  'Compare with PCA':'UMAP t-SNE projections dimensionality reduction',
+  'TDA Mapper':'topological data analysis overlapping groups local clusters graph node edge cover lens programs courses',
+  'Mapper vs consensus':'agreement disagreement compare clustering methods cross-listing consolidation shared cores courses MS programs',
+  'Program TDA':'topological data analysis homology persistence barcodes Betti',
+  'Course TDA':'topological data analysis homology persistence Betti',
+  'Course filter':'generic topics capstone practicum',
+  'Semantic comparison':'embeddings TF-IDF',
+  'MS review cases':'shared core concentrations consolidation merger',
+  'Course review queue':'cross-listing retirement consolidation overlap',
+  'Executive summary':'Waleed ranked opportunities decisions priorities cross-listing consolidation shared MS cores next steps',
+  'Leadership briefing':'overview priorities',
+  'Mathematics & methods':'modeling formulas similarity TDA',
+  'Program explorer':'simplicial complex vertices 3D MS PhD',
+  'Course explorer':'simplicial complex vertices 3D'
+ };
+ const norm=s=>s.toLowerCase().replaceAll('β₂','beta2').replace(/[^a-z0-9]/g,'');
+ function filter(){
+  const words=query.value.trim().toLowerCase().split(/\s+/);
+  let count=0;
+  for(const col of menu.querySelectorAll('.nu-col')){
+   const head=col.querySelector('h3').textContent;
+   let shown=0;
+   for(const a of col.querySelectorAll('a')){
+    const text=norm(head+' '+a.textContent+' '+(keywords[a.textContent]||''));
+    a.hidden=!words.every(w=>text.includes(norm(w)));if(!a.hidden)shown++;
+   }
+   col.hidden=!shown;count+=shown
+  }
+  byId('nu-empty').hidden=!!count
+ }
+ byId('nu-browse').addEventListener('click',()=>{query.value='';filter();menu.showModal();menu.scrollTop=0;query.focus()});
+ byId('nu-close').addEventListener('click',()=>menu.close());
+ menu.addEventListener('click',ev=>{
+  if(ev.target.closest('a'))menu.close();
+  if(ev.target===menu){const r=menu.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)menu.close()}
+ });
+ window.addEventListener('pagehide',()=>{if(menu.open)menu.close()});
+ query.oninput=filter;
+ query.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();menu.close()}
+  if(e.key==='Enter')menu.querySelector('.nu-col a:not([hidden])')?.click()
+ };
+ byId('nu-top').onclick=()=>{window.scrollTo(0,0);bar.querySelector('a').focus({preventScroll:true})};
+ const prevKey='nu-curriculum-prev',currentPath=canonical(location.href);
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');
+  if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;
+  const to=canonical(a.href);
+  if(known[to]&&to!==currentPath){
+   try{sessionStorage.setItem(prevKey,JSON.stringify({to,from:currentPath,at:Date.now()}))}catch{}
+  }
+ });
+ if(key==='home')return;
+
+ // Same-project history only. A bookmark always has a safe parent.
+ const initial=back.href,defaultText=back.lastElementChild.textContent;
+ const quick=document.createElement('a');
+ quick.className='nu-quick';quick.textContent='← Back';quick.hidden=true;
+ byId('nu-browse').before(quick);
+ new IntersectionObserver(([entry])=>{
+   quick.hidden=entry.isIntersecting||scrollY<10;
+ },{rootMargin:'-54px 0px 0px'}).observe(back);
+ let from='';
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(prevKey)||'null');
+  if(saved&&saved.to===currentPath&&known[saved.from]&&Date.now()-saved.at<90000)from=saved.from;
+  sessionStorage.removeItem(prevKey);
+  if(history.state?.nuFrom)from=history.state.nuFrom;
+  if(from)history.replaceState({...history.state,nuFrom:from},'');
+ }catch{}
+ function previous(){
+  const api=window.navigation;
+  if(api?.currentEntry&&api.currentEntry.index>=0){
+   const entry=api.entries()[api.currentEntry.index-1];
+   const f=canonical(entry?.url);
+   return known[f]?{file:f,url:entry.url}:null
+  }
+  const f=from||canonical(document.referrer);
+  return history.length>1&&known[f]?{file:f,url:new URL(f,root).href}:null
+ }
+ let activeView='';
+ const stamp=(evt)=>{
+  const inside=window.__portalCanBack?.(),prior=previous();
+  const here=inside||prior?.file===currentPath;
+  const txt=here?'Back':prior?'Back to '+known[prior.file]:defaultText;
+  back.lastElementChild.textContent=txt;
+  back.href=prior?.url||initial;
+  back.setAttribute('aria-label',txt);
+  quick.href=back.href;
+  quick.setAttribute('aria-label',txt);
+  quick.title=txt;
+  if(evt?.detail?.label)activeView=evt.detail.label;
+  const trail=byId('nu-view'),label=(key==='clusters'&&activeView)||document.querySelector('header button[aria-current="page"]')?.textContent||activeView;
+  if(label)trail.textContent=' / '+label;
+  if(['ms','courses','brief'].includes(key)&&label)document.title=label+' · '+known[currentPath]+' · Northeastern';
+ };
+ for(const link of [back,quick])link.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(window.__portalCanBack?.()){e.preventDefault();window.__portalBack();return}
+  if(previous()){e.preventDefault();history.back()}
+ });
+ window.addEventListener('portalstate',stamp);
+ window.addEventListener('pageshow',()=>stamp());
+ window.addEventListener('popstate',()=>queueMicrotask(()=>stamp()));
+ window.addEventListener('hashchange',()=>stamp());
+ stamp();
+ if(key==='brief'){
+  const mast=document.querySelector('header .mast');
+  mast.querySelector('.brand').textContent='Leadership briefing';
+  mast.querySelectorAll('.small').forEach(el=>el.hidden=true);
+  const rename={courses:'Course priorities',ms:'MS priorities'};
+  for (const [id,name] of Object.entries(rename))document.querySelector('header [data-tab="'+id+'"]').textContent=name;
+  document.querySelector('footer span').textContent='Northeastern University · 13 December 2026 · Catalog evidence';
+  stamp()
+ }
+ if(key==='clusters'){
+  document.querySelector('header .strip').prepend(document.querySelector('header h1'));
+ }
+ // Open the requested record even when a long queue precedes it on mobile.
+ if(['brief','courses','ms'].includes(key)&&location.hash.includes('?')){
+  const nav=performance.getEntriesByType('navigation')[0];
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const dest=key==='brief'?document.querySelector('#results>details[open]'):
+    ['pair','program','course','case'].some(k=>params.has(k))&&innerWidth<=740?byId('evidence'):null;
+  if(dest&&(!nav||nav.type==='navigate'))requestAnimationFrame(()=>{
+   if(scrollY===0&&dest.getBoundingClientRect().top>innerHeight*.65)dest.scrollIntoView({block:'start'})
+  });
+ }
+ if(!['brief','courses','ms','clusters','mapper','agreement','executive'].includes(key)){
+  const header=document.querySelector('header');
+  for(const a of document.querySelectorAll('a[href="index.html"]')){
+   if(a.classList.contains('brand')||a.closest('#nu-menu,#nu-end,.nu-bar,#nu-trail'))continue;
+   if(a.textContent.trim().toLowerCase()==='project home'||a.textContent.trim().toLowerCase()==='project guide'){
+    a.textContent='Topology guide';a.setAttribute('aria-label','Topology guide')
+   }
+  }
+  const title=header.querySelector('h1'),actions=header.querySelector('.top-actions,nav');
+  if(title){
+   const exports=[...actions.querySelectorAll('button,a[href$=".pdf"]')];
+   const sub=document.createElement('div');
+   sub.className='nu-title';sub.append(title,...exports);
+   const links=[
+    ['index.html','Guide'],['explorer.html','Program explorer'],['tda.html','Program TDA'],
+    ['semantic-comparison.html','Embeddings'],['course-explorer.html','Course explorer'],
+    ['course-comparison.html','Course TDA'],['course-filter-comparison.html','Course filter'],
+    ['methods.html','Methods'],['applied-math-curriculum.html','Applied Math']
+   ];
+   const list=document.createElement('div');list.className='nu-tabs';list.setAttribute('role','navigation');list.setAttribute('aria-label','Topology pages');
+   for(const [u,n]of links){
+    const a=document.createElement('a');a.href=u;a.textContent=n;
+    if(u===currentPath.split('/').at(-1))a.setAttribute('aria-current','page');
+    list.append(a)
+   }
+   if(key==='program'||key==='course'){
+    const jumps=document.createElement('span');jumps.className='nu-jump';
+    jumps.innerHTML='<a href="#complex-canvas">Jump to 3D</a><a href="#h2-features">β₂ evidence</a>';
+    sub.insertBefore(jumps,exports[0])
+   }
+   const menu=document.createElement('select');
+   menu.className='nu-switch';menu.setAttribute('aria-label','Choose a topology page');
+   for(const a of list.children)menu.add(new Option(a.textContent,a.href,false,a.hasAttribute('aria-current')));
+   menu.addEventListener('change',()=>{location.assign(menu.value)});
+   window.addEventListener('pageshow',()=>{menu.value=list.querySelector('[aria-current]').href});
+   header.replaceChildren(sub,list,menu);
+  }else{
+   const brand=header.querySelector('.brand');
+   brand.textContent='Topology guide';brand.setAttribute('aria-label','Topology guide');
+   const local=header.querySelector('.header-nav a[href="index.html"]');local?.remove();
+   const add=(text,path)=>{const a=document.createElement('a');a.href=path;a.textContent=text;actions.append(a)};
+   if(key==='math'){add('MS review','../ms-review/index.html#applied-math');add('Cluster analysis','../clustering/index.html#applied-math')}
+   if(key==='model')add('Clustering methods','../clustering/index.html#methods');
+  }
+ }
+})();
+
+
+</script><!--/NUPORTAL--></body></html>
